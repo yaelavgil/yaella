@@ -5,7 +5,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="שיטהד · משחק הקלפים">
 <meta property="og:description" content="מול המחשב או מול חברים מרחוק. קבוצות קבועות, הזמנות וטבלת מנצחים.">
-<meta property="og:image" content="https://yaelavgil.github.io/yaella/shithead/og.jpg">
+<meta property="og:image" content="https://yaelavgil.github.io/yaella/shithead/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://yaelavgil.github.io/yaella/shithead/">
@@ -14,146 +14,174 @@
 <link rel="apple-touch-icon" href="/yaella/apple-touch-icon.png">
 <meta name="description" content="שיטהד — משחק הקלפים, עם חוקי הבית, מול המחשב או מול חברים">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: one-screen card table — opponents on top, pile in the middle, your cards at the bottom. Deliberately single dark "felt" look. */
+/* Layout: one-screen card table on a butter-yellow dotted tablecloth — sticker-style cards, chunky ink outlines, a mint rug for the pile. Deliberately one light, playful look. */
 :root {
-  --felt: #12372e; --felt-2: #0b2620; --felt-3: #1b4a3e; --line: #2d5f51;
-  --brass: #e0b04f; --brass-ink: #2a1d05; --text: #eef3ee; --muted: #9dbbb0;
-  --card: #fbf7ee; --card-edge: #d8cfbb; --ink: #1d1d1f; --red: #c62f3a;
-  --fire: #ff7a2f; --bad: #e0646b; --good: #6fd39b;
-  --f-display: "Secular One", "Rubik", system-ui, sans-serif;
+  --bg: #fff3d1; --dot: #f6dd9c; --paper: #ffffff; --ink: #2a1f3d; --muted: #6e6585;
+  --mint: #8fdcbf; --mint-2: #64c7a1; --pink: #ff6b9a; --pink-2: #ffd1df; --orange: #ff9f43; --sky: #6cc4ff;
+  --purple: #8e6cff; --suit-red: #e5383b; --poop: #9a5b2c; --good: #2fae74; --bad: #e5383b;
+  --f-display: "Fredoka", "Rubik", system-ui, sans-serif;
   --f-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color-scheme: dark;
+  --line: 3px solid var(--ink); --pop: 4px 4px 0 var(--ink);
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; }
 html, body { height: 100%; }
-body { background: radial-gradient(120% 80% at 50% 40%, var(--felt-3), var(--felt) 55%, var(--felt-2)); background-color: var(--felt); color: var(--text); font-family: var(--f-body); font-size: 15px; direction: rtl; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background-color: var(--bg); background-image: radial-gradient(var(--dot) 2.2px, transparent 2.6px); background-size: 22px 22px; color: var(--ink); font-family: var(--f-body); font-size: 15px; direction: rtl; -webkit-tap-highlight-color: transparent; }
 #app { min-height: 100%; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 24px; max-width: 760px; margin: 0 auto; }
 button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; text-wrap: balance; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; margin: 0; text-wrap: balance; }
 .muted { color: var(--muted); }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.stack { display: grid; gap: 12px; }
+.stack { display: grid; gap: 16px; }
 
-/* buttons */
-.btn { border: 0; border-radius: 12px; padding: 12px 18px; background: var(--brass); color: var(--brass-ink); font-weight: 700; font-size: 16px; }
-.btn:disabled { opacity: .35; cursor: default; }
-.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 500; }
-.btn.small { padding: 7px 12px; font-size: 14px; border-radius: 10px; }
-.btn.fire { background: var(--fire); color: #2b0d00; animation: pulse 1s ease-in-out infinite; }
-@keyframes pulse { 50% { transform: scale(1.06); } }
+/* buttons: chunky stickers that squish when pressed */
+.btn { border: var(--line); border-radius: 14px; padding: 11px 18px; background: var(--pink); color: var(--ink); font-family: var(--f-display); font-weight: 700; font-size: 17px; box-shadow: var(--pop); transition: transform .08s, box-shadow .08s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn:disabled { opacity: .4; cursor: default; box-shadow: none; transform: translate(2px, 2px); }
+.btn.ghost { background: var(--paper); font-weight: 600; }
+.btn.small { padding: 6px 12px; font-size: 14px; border-radius: 11px; box-shadow: 3px 3px 0 var(--ink); border-width: 2.5px; }
+.btn.fire { background: var(--orange); animation: jiggle .6s ease-in-out infinite; }
+@keyframes jiggle { 25% { transform: rotate(-3deg) scale(1.05); } 75% { transform: rotate(3deg) scale(1.05); } }
 
 /* home */
-.hero { display: grid; gap: 6px; padding-block: 18px 8px; }
-.hero h1 { font-size: clamp(44px, 12vw, 72px); line-height: .9; letter-spacing: -.5px; }
-.hero h1 span { color: var(--brass); }
-.hero p { margin: 0; color: var(--muted); max-width: 46ch; }
-.panel { background: color-mix(in srgb, var(--felt-2) 70%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 14px; }
-.panel h2 { font-size: 22px; }
-.label { font-size: 12px; letter-spacing: .06em; color: var(--muted); }
-.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--felt-2); border-radius: 12px; padding: 4px; gap: 4px; }
-.seg button { border: 0; background: transparent; border-radius: 9px; padding: 10px 8px; color: var(--muted); font-size: 14px; line-height: 1.3; }
-.seg button[aria-pressed="true"] { background: var(--felt-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--brass); }
-.seg b { display: block; color: var(--text); font-size: 15px; }
+.hero { display: grid; gap: 6px; padding-block: 18px 4px; justify-items: start; }
+.hero h1 { font-size: clamp(54px, 15vw, 88px); line-height: .9; letter-spacing: -1px; }
+.hero h1 .poo { display: inline-block; font-size: .8em; animation: wobble 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes wobble { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg) translateY(-4px); } }
+.hero p { margin: 0; color: var(--muted); max-width: 44ch; font-size: 16px; line-height: 1.45; }
+.hero .tag { font-family: var(--f-display); font-weight: 600; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 999px; padding: 3px 12px; font-size: 13px; transform: rotate(-2deg); box-shadow: 2px 2px 0 var(--ink); }
+.panel { background: var(--paper); border: var(--line); border-radius: 20px; padding: 16px; display: grid; gap: 14px; box-shadow: 5px 5px 0 var(--ink); }
+.panel h2 { font-size: 23px; }
+.panel.tilt-a { transform: rotate(-.6deg); } .panel.tilt-b { transform: rotate(.5deg); }
+.label { font-family: var(--f-display); font-weight: 600; font-size: 14px; color: var(--muted); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seg button { border: 2.5px solid var(--ink); background: var(--paper); border-radius: 14px; padding: 10px 8px; color: var(--muted); font-size: 13px; line-height: 1.3; box-shadow: 2px 2px 0 var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--mint); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: translate(-1px, -1px); }
+.seg b { display: block; color: var(--ink); font-family: var(--f-display); font-size: 16px; }
 .seat { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
-.seat .num { width: 26px; height: 26px; border-radius: 50%; background: var(--felt-2); display: grid; place-items: center; font-size: 13px; color: var(--muted); }
-input[type=text], input[type=password] { width: 100%; min-width: 0; background: var(--felt-2); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 10px 12px; font: inherit; }
-.typebtn { border: 1px solid var(--line); background: var(--felt-2); border-radius: 10px; padding: 8px 10px; font-size: 14px; white-space: nowrap; }
+.seat .num { width: 34px; height: 34px; border-radius: 50%; background: var(--pink-2); border: 2.5px solid var(--ink); display: grid; place-items: center; font-size: 18px; }
+input[type=text], input[type=password] { width: 100%; min-width: 0; background: var(--paper); border: 2.5px solid var(--ink); color: var(--ink); border-radius: 12px; padding: 10px 12px; font: inherit; }
+.typebtn { border: 2.5px solid var(--ink); background: var(--bg); border-radius: 12px; padding: 8px 10px; font-size: 14px; white-space: nowrap; box-shadow: 2px 2px 0 var(--ink); }
 .stepper { display: flex; align-items: center; gap: 10px; }
-.stepper button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--felt-2); font-size: 20px; line-height: 1; }
-.stepper output { font-family: var(--f-display); font-size: 24px; min-width: 1.2em; text-align: center; }
-details.rules summary { cursor: pointer; font-family: var(--f-display); font-size: 20px; list-style: none; }
-details.rules summary::after { content: " ＋"; color: var(--brass); }
-details.rules[open] summary::after { content: " －"; }
+.stepper button { width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--sky); font-size: 22px; line-height: 1; box-shadow: 2px 2px 0 var(--ink); font-family: var(--f-display); font-weight: 700; }
+.stepper output { font-family: var(--f-display); font-weight: 700; font-size: 28px; min-width: 1.2em; text-align: center; }
+details.rules summary { cursor: pointer; font-family: var(--f-display); font-weight: 700; font-size: 21px; list-style: none; }
+details.rules summary::after { content: " 👇"; }
+details.rules[open] summary::after { content: " 👆"; }
 .rulelist { display: grid; gap: 8px; margin-top: 12px; }
 .rulelist div { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: start; line-height: 1.45; }
-.rulelist .k { font-family: var(--f-display); color: var(--brass); font-size: 18px; text-align: center; background: var(--felt-2); border-radius: 8px; padding: 2px 0; }
+.rulelist .k { font-family: var(--f-display); font-weight: 700; font-size: 17px; text-align: center; background: var(--bg); border: 2px solid var(--ink); border-radius: 9px; padding: 1px 0; }
 table.lb { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-table.lb th { font-weight: 500; color: var(--muted); font-size: 12px; text-align: start; padding: 4px 6px; }
-table.lb td { padding: 8px 6px; border-top: 1px solid var(--line); }
-table.lb td.n { text-align: center; }
-.empty { color: var(--muted); font-size: 14px; }
-.banner { background: var(--brass); color: var(--brass-ink); border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-weight: 500; }
-.banner .btn { background: var(--brass-ink); color: var(--brass); }
-.grouprow { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: var(--felt-2); }
-.code { font-family: var(--f-display); font-size: 28px; letter-spacing: .15em; direction: ltr; color: var(--brass); }
-.err { color: var(--bad); font-size: 14px; }
+table.lb th { font-weight: 600; color: var(--muted); font-size: 12px; text-align: start; padding: 4px 6px; }
+table.lb td { padding: 9px 6px; border-top: 2px dashed #e6dcc6; }
+table.lb td.n { text-align: center; font-family: var(--f-display); font-weight: 600; }
+table.lb tr:first-child td:first-child::before { content: "👑 "; }
+.empty { color: var(--muted); font-size: 14px; margin: 0; }
+.banner { background: var(--sky); border: var(--line); border-radius: 16px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-weight: 600; box-shadow: var(--pop); }
+.banner .btn { background: var(--paper); }
+.grouprow { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: var(--bg); border: 2.5px solid var(--ink); }
+.code { font-family: var(--f-display); font-weight: 700; font-size: 34px; letter-spacing: .15em; direction: ltr; background: var(--bg); border: var(--line); border-radius: 12px; padding: 2px 14px; display: inline-block; justify-self: center; }
+.err { color: var(--bad); font-size: 14px; margin: 0; }
 
-/* cards */
-.card { --w: 62px; width: var(--w); height: calc(var(--w) * 1.42); flex: none; border-radius: calc(var(--w) * .12); background: var(--card); border: 1px solid var(--card-edge); color: var(--ink); position: relative; padding: 0; display: grid; place-items: center; box-shadow: 0 2px 0 rgba(0,0,0,.25), 0 6px 14px rgba(0,0,0,.25); transition: transform .15s ease, box-shadow .15s ease, opacity .15s; direction: ltr; }
-.card.red { color: var(--red); }
-.card .cr { position: absolute; top: 4%; left: 9%; font-weight: 700; font-size: calc(var(--w) * .27); line-height: 1; text-align: center; }
+/* cards: stickers with a little tilt */
+.card { --w: 62px; --rot: 0deg; width: var(--w); height: calc(var(--w) * 1.42); flex: none; border-radius: calc(var(--w) * .14); background: var(--paper); border: 2.5px solid var(--ink); color: var(--ink); position: relative; padding: 0; display: grid; place-items: center; box-shadow: 3px 3px 0 var(--ink); transform: rotate(var(--rot)); transition: transform .15s ease, box-shadow .15s ease, opacity .15s; direction: ltr; }
+.card.red { color: var(--suit-red); }
+.card .cr { position: absolute; top: 4%; left: 9%; font-family: var(--f-display); font-weight: 700; font-size: calc(var(--w) * .28); line-height: 1; text-align: center; }
 .card .cr small { display: block; font-size: .8em; }
 .card .big { font-size: calc(var(--w) * .46); line-height: 1; margin-top: 18%; }
-.card.joker .big { font-size: calc(var(--w) * .2); font-family: var(--f-display); color: #6b3fb4; text-align: center; margin: 0; }
-.card.joker .cr { color: #6b3fb4; }
-.card.back { background: repeating-linear-gradient(45deg, #7d2530 0 6px, #94303c 6px 12px); border: 3px solid var(--card); }
-.card.back::after { content: "☠"; color: rgba(255,255,255,.55); font-size: calc(var(--w) * .38); }
-.card.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px var(--brass), 0 10px 18px rgba(0,0,0,.35); }
-.card.dim { opacity: .45; }
-.card.legal { box-shadow: 0 0 0 2px rgba(224,176,79,.55), 0 6px 14px rgba(0,0,0,.25); }
-.card.mini { --w: 30px; box-shadow: 0 1px 0 rgba(0,0,0,.3); border-width: 1px; }
+.card.joker { background: linear-gradient(135deg, #fff0a8, #ffd1df 50%, #c9f0ff); }
+.card.joker .big { font-size: calc(var(--w) * .38); margin: 10% 0 0; }
+.card.joker .cr { color: var(--purple); }
+.card.back { background: repeating-linear-gradient(-45deg, var(--pink) 0 7px, #ff8fb2 7px 14px); }
+.card.back::after { content: "💩"; font-size: calc(var(--w) * .42); filter: drop-shadow(0 2px 0 rgba(0,0,0,.25)); }
+button.card.back:not(:disabled) { animation: wiggle 1.4s ease-in-out infinite; }
+@keyframes wiggle { 0%, 100% { transform: rotate(var(--rot)); } 50% { transform: rotate(calc(var(--rot) * -1 + 3deg)) translateY(-3px); } }
+
+.card.dim { opacity: .4; }
+.card.legal { box-shadow: 0 0 0 3px var(--mint-2), 3px 3px 0 var(--ink); }
+button.card.legal:hover { transform: translateY(-6px) rotate(0deg); }
+.card.mini { --w: 30px; box-shadow: 1.5px 1.5px 0 var(--ink); border-width: 2px; border-radius: 6px; }
 .card.mini .big { display: none; }
 .card.mini .cr { position: static; font-size: 12px; }
-.card.mini.back { border-width: 2px; }
-.card.mini.back::after { font-size: 12px; }
+.card.mini.back::after { font-size: 13px; }
 button.card:disabled { cursor: default; }
+.card.sel, .card.sel.legal { transform: translateY(-18px) rotate(0deg) scale(1.08); box-shadow: 0 0 0 4px var(--pink), 5px 5px 0 var(--ink); z-index: 2; }
 
 /* table */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .topbar h1 { font-size: 26px; }
-.opps { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
-.opp { background: color-mix(in srgb, var(--felt-2) 75%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: grid; gap: 6px; min-width: 0; }
-.opp.turn { border-color: var(--brass); box-shadow: 0 0 0 1px var(--brass), 0 0 18px rgba(224,176,79,.25); }
+.opps { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.opp { background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; padding: 8px 10px; display: grid; gap: 6px; min-width: 0; box-shadow: 3px 3px 0 var(--ink); transition: transform .2s; }
+.opp.turn { background: #fff8e1; box-shadow: 0 0 0 3px var(--orange), 3px 3px 0 var(--ink); transform: rotate(-1deg) scale(1.02); }
 .opp.out { opacity: .55; }
-.opp .nm { display: flex; justify-content: space-between; gap: 6px; font-weight: 500; }
-.opp .nm span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--felt-2); color: var(--muted); white-space: nowrap; }
-.chip.turn { background: var(--brass); color: var(--brass-ink); }
+.opp .nm { display: flex; justify-content: space-between; gap: 6px; font-weight: 600; align-items: center; }
+.opp .nm span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ava { font-size: 20px; margin-inline-end: 4px; }
+.chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--bg); border: 2px solid var(--ink); white-space: nowrap; font-weight: 600; }
+.chip.turn { background: var(--orange); }
+.thinking::after { content: "…"; display: inline-block; animation: dots 1s steps(3) infinite; width: 1ch; overflow: hidden; vertical-align: bottom; }
+@keyframes dots { from { width: 0; } to { width: 1.1ch; } }
 .slots { display: flex; gap: 4px; direction: ltr; justify-content: flex-end; }
 .slot { position: relative; }
 .slot .card + .card { position: absolute; top: -5px; left: 3px; }
-.center { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 18px 0 8px; }
-.deckbox, .burnbox { display: grid; justify-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
-.burnbox .pit { width: 46px; height: 64px; border-radius: 8px; border: 1px dashed var(--line); display: grid; place-items: center; font-size: 22px; }
-.pile { display: grid; justify-items: center; gap: 8px; min-width: 0; }
-.pilecards { position: relative; height: 112px; width: 160px; direction: ltr; }
-.pilecards .card { --w: 74px; position: absolute; top: 4px; }
-.pilecards .card.new { animation: drop .28s ease-out; }
-@keyframes drop { from { transform: translateY(-30px) scale(1.08); opacity: 0; } }
-.pilecards .emptyp { position: absolute; inset: 4px 43px; border: 2px dashed var(--line); border-radius: 9px; display: grid; place-items: center; color: var(--muted); font-size: 12px; text-align: center; }
-.hint { font-size: 13px; color: var(--brass); text-align: center; min-height: 1.2em; }
-.status { text-align: center; font-size: 15px; min-height: 1.4em; margin-block: 4px 10px; }
-.status b { color: var(--brass); }
-.me { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 12px; }
+.rug { margin: 18px 0 8px; background: var(--mint); border: var(--line); border-radius: 26px; box-shadow: 5px 5px 0 var(--ink); padding: 12px; position: relative; }
+.rug::before { content: ""; position: absolute; inset: 7px; border: 2px dashed rgba(42,31,61,.35); border-radius: 19px; pointer-events: none; }
+.center { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; position: relative; }
+.deckbox, .burnbox { display: grid; justify-items: center; gap: 4px; font-size: 12px; font-weight: 600; }
+.burnbox .pit { width: 46px; height: 64px; border-radius: 10px; border: 2.5px dashed var(--ink); display: grid; place-items: center; font-size: 24px; background: rgba(255,255,255,.5); }
+.burnbox .pit.hot { animation: flame .5s ease-in-out 3; }
+@keyframes flame { 50% { transform: scale(1.35) rotate(-8deg); background: var(--orange); } }
+.pile { display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.pilecards { position: relative; height: 116px; width: 160px; direction: ltr; }
+.pilecards .card { --w: 74px; position: absolute; top: 6px; }
+.pilecards .card.new { animation: slap .3s cubic-bezier(.3,1.6,.6,1); }
+@keyframes slap { from { transform: translateY(-40px) rotate(-20deg) scale(1.2); opacity: 0; } }
+.pilecards .emptyp { position: absolute; inset: 6px 40px; border: 2.5px dashed var(--ink); border-radius: 12px; display: grid; place-items: center; font-size: 13px; text-align: center; font-weight: 600; background: rgba(255,255,255,.45); padding: 4px; }
+.hint { font-size: 13px; font-weight: 700; text-align: center; min-height: 1.2em; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; }
+.hint:empty { display: none; }
+.status { text-align: center; font-size: 17px; min-height: 1.4em; margin-block: 8px 10px; font-family: var(--f-display); font-weight: 600; }
+.status b { background: var(--orange); border: 2px solid var(--ink); border-radius: 8px; padding: 0 6px; }
+.me { border-top: 3px dashed var(--ink); padding-top: 14px; display: grid; gap: 12px; }
 .mytable { display: flex; gap: 14px; justify-content: center; direction: ltr; }
 .mytable .slot .card { --w: 54px; }
 .mytable .slot .card + .card { top: -8px; left: 5px; }
-.hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; direction: ltr; padding-top: 16px; min-height: 104px; }
+.hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 6px; direction: ltr; padding-top: 18px; min-height: 104px; }
 .hand.many .card { --w: 52px; }
-.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; position: sticky; bottom: 0; padding-block: 10px max(10px, env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--felt-2) 30%); }
-.logbox { font-size: 13px; color: var(--muted); display: grid; gap: 3px; max-height: 180px; overflow: auto; }
-.zonehelp { text-align: center; font-size: 13px; color: var(--muted); }
+.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; position: sticky; bottom: 0; padding-block: 12px max(12px, env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--bg) 35%); }
+.logbox { font-size: 13px; color: var(--muted); display: grid; gap: 3px; max-height: 180px; overflow: auto; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 10px; }
+.zonehelp { text-align: center; font-size: 14px; font-weight: 600; }
+.shake { animation: shake .35s; }
+@keyframes shake { 20% { transform: translateX(-6px) rotate(-1deg); } 40% { transform: translateX(6px) rotate(1deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 
-#toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); transform: translate(-50%, -200%); background: var(--card); color: var(--ink); padding: 10px 16px; border-radius: 12px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: transform .25s ease; z-index: 50; max-width: min(92vw, 520px); text-align: center; }
-#toast.show { transform: translate(-50%, 0); }
-#toast.burn { background: var(--fire); color: #2b0d00; }
-#toast.joker { background: #6b3fb4; color: #fff; }
+/* toast = speech bubble */
+#toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); transform: translate(-50%, -220%) rotate(-2deg); background: var(--paper); color: var(--ink); padding: 11px 18px; border-radius: 18px; font-family: var(--f-display); font-weight: 600; font-size: 17px; border: var(--line); box-shadow: var(--pop); transition: transform .3s cubic-bezier(.3,1.5,.6,1); z-index: 50; max-width: min(92vw, 520px); text-align: center; }
+#toast.show { transform: translate(-50%, 0) rotate(-2deg); }
+#toast.burn { background: var(--orange); }
+#toast.joker { background: #d9ccff; }
+#toast.pick { background: var(--pink-2); }
+#toast.skip { background: #d6efff; }
+#toast.over, #toast.start { background: var(--mint); }
 #toast.err { background: var(--bad); color: #fff; }
-#cover { position: fixed; inset: 0; background: var(--felt-2); z-index: 40; display: grid; place-items: center; text-align: center; padding: 24px; }
-#cover h2 { font-size: 34px; margin-bottom: 8px; }
+#cover { position: fixed; inset: 0; background-color: var(--pink-2); background-image: radial-gradient(#ffb3c9 2.2px, transparent 2.6px); background-size: 22px 22px; z-index: 40; display: grid; place-items: center; text-align: center; padding: 24px; }
+#cover h2 { font-size: 36px; margin-bottom: 4px; }
+#cover .eyes { font-size: 64px; animation: wobble 1.6s ease-in-out infinite; display: inline-block; }
 
-.over { display: grid; gap: 14px; text-align: center; padding-top: 20px; }
-.over h2 { font-size: 40px; }
-.podium { display: grid; gap: 6px; max-width: 360px; margin: 0 auto; width: 100%; }
-.podium div { display: flex; justify-content: space-between; background: var(--felt-2); border-radius: 10px; padding: 10px 14px; }
-.podium div.loser { background: #4a2a1b; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-@media (max-width: 420px) { .card { --w: 54px; } .pilecards .card { --w: 66px; } .hand.many .card { --w: 46px; } }
+.over { display: grid; gap: 16px; text-align: center; padding-top: 24px; }
+.over .crown { font-size: 90px; line-height: 1; display: inline-block; animation: wobble 1.8s ease-in-out infinite; }
+.over h2 { font-size: 40px; line-height: 1.1; }
+.over .quip { margin: 0; color: var(--muted); font-size: 16px; }
+.podium { display: grid; gap: 8px; max-width: 380px; margin: 0 auto; width: 100%; }
+.podium div { display: flex; justify-content: space-between; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px; padding: 10px 14px; box-shadow: 3px 3px 0 var(--ink); font-weight: 600; }
+.podium div.win { background: #fff0a8; }
+.podium div.loser { background: #e9cfb7; }
+.confetti { position: fixed; top: -40px; font-size: 26px; pointer-events: none; z-index: 45; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .confetti { display: none; } }
+@media (max-width: 420px) { .card { --w: 54px; } .pilecards .card { --w: 66px; } .hand.many .card { --w: 46px; } .rug { padding: 10px 6px; } }
 </style>
 
 <div id="app"></div>
@@ -204,9 +232,9 @@ const SH = (() => {
   function zone(p) { if (p.place) return null; if (p.hand.length) return 'hand'; if (p.up.length) return 'up'; if (p.down.length) return 'down'; return null; }
   const activeCount = (s) => s.players.filter((p) => !p.place).length;
 
-  function log(s, text, type = 'play') {
+  function log(s, text, type = 'play', extra = {}) {
     s.log.push(text); if (s.log.length > 40) s.log.shift();
-    s.event = { type, text, seq: s.seq };
+    s.event = { type, text, seq: s.seq, ...extra };
   }
 
   function nextActive(s, from, steps = 1) {
@@ -271,7 +299,7 @@ const SH = (() => {
         const last = s.players.find((x) => !x.place);
         if (last) { last.place = s.players.length; s.loser = last.id; }
         s.status = 'over';
-        log(s, '💩 ' + (last ? last.name : '') + ' השיטהד!', 'over');
+        log(s, '💩 ' + (last ? last.name : '') + ' השיטהד!', 'over', { who: last ? last.name : '' });
       }
       return true;
     }
@@ -301,8 +329,8 @@ const SH = (() => {
       if (s.pile.length) {
         const k = s.pile.length;
         victim.hand.push(...s.pile); s.pile = [];
-        log(s, prefix + '🃏 ' + p.name + ' שם ג׳וקר — ' + victim.name + ' לוקח/ת ' + k + ' קלפים', 'joker');
-      } else log(s, prefix + '🃏 ' + p.name + ' שם ג׳וקר — ' + victim.name + ' מדולג/ת', 'joker');
+        log(s, prefix + '🃏 ' + p.name + ' שם ג׳וקר — ' + victim.name + ' לוקח/ת ' + k + ' קלפים', 'joker', { who: p.name, victim: victim.name, k });
+      } else log(s, prefix + '🃏 ' + p.name + ' שם ג׳וקר — ' + victim.name + ' מדולג/ת', 'joker', { who: p.name, victim: victim.name, k: 0 });
       s.turn = nextActive(s, i, 1 + n);
       return;
     }
@@ -316,12 +344,14 @@ const SH = (() => {
     const out = checkOut(s, i);
     if (s.status === 'over') return;
     let again = false;
-    if (r === 10) { burn(s); again = true; log(s, prefix + '🔥 ' + p.name + ' שרף/ה עם ' + names + (out ? '' : ' — עוד תור'), 'burn'); }
-    else if (topRun(s.pile) >= 4) { burn(s); again = true; log(s, prefix + '🔥 רביעייה! ' + p.name + ' שרף/ה' + (out ? '' : ' — עוד תור'), 'burn'); }
+    if (r === 10) { burn(s); again = true; log(s, prefix + '🔥 ' + p.name + ' שרף/ה עם ' + names + (out ? '' : ' — עוד תור'), 'burn', { who: p.name }); }
+    else if (topRun(s.pile) >= 4) { burn(s); again = true; log(s, prefix + '🔥 רביעייה! ' + p.name + ' שרף/ה' + (out ? '' : ' — עוד תור'), 'burn', { who: p.name, four: true }); }
     if (again) { s.turn = p.place ? nextActive(s, i, 1) : i; return; }
     if (r === 8) {
+      const skipped = [];
+      for (let j = 1; j <= n; j++) { const q = s.players[nextActive(s, i, j)]; if (q !== p && !skipped.includes(q.name)) skipped.push(q.name); }
       s.turn = nextActive(s, i, 1 + n);
-      log(s, prefix + p.name + ' שם/ה ' + names + ' — דילוג על ' + n + (n > 1 ? ' תורות' : ' תור'), 'skip');
+      log(s, prefix + p.name + ' שם/ה ' + names + ' — דילוג על ' + n + (n > 1 ? ' תורות' : ' תור'), 'skip', { who: p.name, victim: skipped.join(' ו') || p.name, n });
       return;
     }
     s.turn = nextActive(s, i, 1);
@@ -361,7 +391,7 @@ const SH = (() => {
     if (z === 'up') { extra = ' + ' + p.up.length + ' גלויים'; p.hand.push(...p.up); p.up = []; }
     s.seq++;
     s.turn = nextActive(s, i, 1);
-    log(s, '😩 ' + p.name + ' לקח/ה את הערמה (' + k + extra + ')', 'pick');
+    log(s, '😩 ' + p.name + ' לקח/ה את הערמה (' + k + extra + ')', 'pick', { who: p.name, k });
     return s;
   }
 
@@ -375,7 +405,7 @@ const SH = (() => {
     const n = s.pile.length;
     p.hand.push(...s.pile, c); s.pile = [];
     s.turn = nextActive(s, i, 1);
-    log(s, '🎲 ' + p.name + ' הפך/ה ' + cardName(c) + ' — לא מתאים, לוקח/ת ' + (n + 1), 'pick');
+    log(s, '🎲 ' + p.name + ' הפך/ה ' + cardName(c) + ' — לא מתאים, לוקח/ת ' + (n + 1), 'pick', { who: p.name, k: n + 1, blind: cardName(c) });
     return s;
   }
 
@@ -405,7 +435,7 @@ const SH = (() => {
     if (s.status === 'over') return s;
     burn(s);
     s.turn = out ? nextActive(s, i, 1) : i;
-    log(s, '🔥 ' + p.name + ' השלים/ה רביעייה ושרף/ה!' + (out ? '' : ' עוד תור'), 'burn');
+    log(s, '🔥 ' + p.name + ' השלים/ה רביעייה ושרף/ה!' + (out ? '' : ' עוד תור'), 'burn', { who: p.name, four: true, steal: true });
     return s;
   }
 
@@ -426,7 +456,7 @@ const SH = (() => {
     s.status = 'play';
     for (const r of START_ORDER) {
       const i = s.players.findIndex((p) => p.hand.some((c) => c.r === r));
-      if (i >= 0) { s.turn = i; log(s, '▶️ ל' + s.players[i].name + ' יש ' + rankName(r) + ' — מתחיל/ה', 'start'); return; }
+      if (i >= 0) { s.turn = i; log(s, '▶️ ל' + s.players[i].name + ' יש ' + rankName(r) + ' — מתחיל/ה', 'start', { who: s.players[i].name, rank: rankName(r) }); return; }
     }
     s.turn = 0;
   }
@@ -507,12 +537,45 @@ const App = {
   fb: null, user: null, groups: [], err: '',
 };
 
-/* ---------- toast ---------- */
+/* ---------- toast + jokes ---------- */
 let toastT;
 function toast(text, type = '') {
   const t = $('#toast'); t.textContent = text; t.className = 'show ' + type;
-  clearTimeout(toastT); toastT = setTimeout(() => (t.className = type), 2600);
+  clearTimeout(toastT); toastT = setTimeout(() => (t.className = type), 2800);
 }
+const QUIPS = {
+  burn: ['🔥 {who} הצית/ה את הערמה! מישהו הביא מרשמלו?', '🔥 בום! {who} שרף/ה הכל ומקבל/ת עוד תור', '🔥 הערמה עלתה לגן עדן של הקלפים. תודה, {who}', '🧯 קריאה לכבאים: {who} שוב שורף/ת'],
+  four: ['🔥 רביעייה! {who} שורף/ת כמו מקצוען/ית', '🎯 ארבעה זהים! {who} מוחק/ת את הערמה'],
+  steal: ['🥷 {who} התגנב/ה באמצע ושרף/ה! לא תורך? לא משנה', '⚡ חטיפה! {who} השלים/ה רביעייה בלי לשאול אף אחד'],
+  joker: ['🃏 {who} תקע/ה ג׳וקר! {victim} אוסף/ת {k} קלפים של זבל', '🎁 הפתעה ל{victim}: ערמה שלמה, באדיבות {who}', '🤡 {who} שלף/ה ג׳וקר. {victim}, תתחיל/י לסדר מקום ביד'],
+  jokerEmpty: ['🃏 {who} שלף/ה ג׳וקר על ערמה ריקה. {victim} פשוט מדלג/ת 😴'],
+  skip: ['😴 {victim} — לך/י תכין/י קפה, דילגו עליך', '⏭ סליחה {victim}, לא הפעם', '🙈 {victim} נשאר/ה מאחור. באדיבות {who}'],
+  pick: ['😩 {who} לוקח/ת הביתה {k} קלפים. בתיאבון', '📦 משלוח של {k} קלפים ל{who}. לחתום כאן', '😬 {who} אוסף/ת את הערמה. זה הולך לכאוב', '🧹 {who} מנקה את השולחן… לתוך היד'],
+  blind: ['🎲 {who} הימר/ה בעיוורון על {blind} — ופספס/ה. {k} קלפים ליד 🙃'],
+  start: ['🎬 ל{who} יש {rank} — פותח/ת! בלי לחץ', '🎬 {who} מתחיל/ה. שכולם יתכוננו נפשית'],
+  over: ['💩 {who} השיטהד! תמונה למשפחה בבקשה', '👑💩 יש לנו שיטהד: {who}!'],
+};
+function quip(ev) {
+  let key = ev.type;
+  if (key === 'burn' && ev.steal) key = 'steal'; else if (key === 'burn' && ev.four) key = 'four';
+  if (key === 'joker' && !ev.k) key = 'jokerEmpty';
+  if (key === 'pick' && ev.blind) key = 'blind';
+  const bank = QUIPS[key]; if (!bank || !ev.who) return ev.text;
+  const t = bank[ev.seq % bank.length];
+  return t.replace(/\{(\w+)\}/g, (_, k) => (ev[k] != null ? ev[k] : ''));
+}
+function confetti(chars) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 28; i++) {
+    const e = document.createElement('span'); e.className = 'confetti';
+    e.textContent = chars[i % chars.length];
+    e.style.left = Math.random() * 100 + 'vw'; e.style.animationDuration = 2 + Math.random() * 2 + 's'; e.style.animationDelay = Math.random() * .6 + 's';
+    document.body.appendChild(e); setTimeout(() => e.remove(), 5000);
+  }
+}
+const AVAS = ['🦊', '🐸', '🐼', '🐙', '🦄', '🐵', '🐷', '🐔'];
+const avatar = (s, p) => (p.bot ? '🤖' : AVAS[s.players.indexOf(p) % AVAS.length]);
+const tilt = (id, amp = 3) => { let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) % 997; return ((h % 9) - 4) / 4 * amp; };
 
 /* ---------- cards ---------- */
 function cardHTML(c, opts = {}) {
@@ -522,10 +585,10 @@ function cardHTML(c, opts = {}) {
   const tag = opts.btn ? 'button' : 'div';
   const attrs = opts.btn ? ` data-act="${opts.btn}" data-id="${c ? c.id : ''}" ${opts.k != null ? `data-k="${opts.k}"` : ''} ${opts.disabled ? 'disabled' : ''}` : '';
   if (!c) return `<${tag} class="${cls.join(' ')} back"${attrs} aria-label="קלף הפוך"></${tag}>`;
-  if (c.r === 0) return `<${tag} class="${cls.join(' ')} joker"${attrs} aria-label="ג׳וקר"><span class="cr">★</span><span class="big">JOKER</span></${tag}>`;
+  if (c.r === 0) return `<${tag} class="${cls.join(' ')} joker" style="--rot:${tilt(c.id).toFixed(1)}deg"${attrs} aria-label="ג׳וקר"><span class="cr">★</span><span class="big">🤡</span></${tag}>`;
   if (c.s === 'H' || c.s === 'D') cls.push('red');
   const r = SH.rankName(c.r), g = SH.SG[c.s];
-  return `<${tag} class="${cls.join(' ')}"${attrs} aria-label="${r}${g}"><span class="cr">${r}<small>${g}</small></span><span class="big">${g}</span></${tag}>`;
+  return `<${tag} class="${cls.join(' ')}" style="--rot:${(opts.rot != null ? opts.rot : tilt(c.id)).toFixed(1)}deg"${attrs} aria-label="${r}${g}"><span class="cr">${r}<small>${g}</small></span><span class="big">${g}</span></${tag}>`;
 }
 
 /* ---------- current game helpers ---------- */
@@ -554,7 +617,7 @@ async function act(pid, a) {
     }
     App.sel = [];
   } catch (e) {
-    if (e && e.game) toast(e.message, 'err'); else { console.error(e); toast('משהו השתבש — נסו שוב', 'err'); }
+    if (e && e.game) { toast('🙅 ' + e.message, 'err'); const h = $('.hand'); if (h) { h.classList.remove('shake'); void h.offsetWidth; h.classList.add('shake'); } } else { console.error(e); toast('משהו השתבש — נסו שוב', 'err'); }
   }
 }
 
@@ -562,7 +625,9 @@ function afterChange() {
   const s = S(); if (!s) return;
   if (s.event && s.event.seq > App.lastEvt) {
     App.lastEvt = s.event.seq;
-    if (['burn', 'joker', 'skip', 'pick', 'over', 'start'].includes(s.event.type)) toast(s.event.text, s.event.type);
+    if (['burn', 'joker', 'skip', 'pick', 'over', 'start'].includes(s.event.type)) toast(quip(s.event), s.event.type);
+    App.fx = s.event.type;
+    if (s.event.type === 'over') setTimeout(() => confetti(['💩', '🎉', '🃏', '👑', '✨']), 300);
   }
   if (s.status === 'over') recordStats(s);
   render();
@@ -645,19 +710,20 @@ function renderHome(app) {
       <button class="typebtn" data-act="seatType" data-k="${i}" aria-label="החלפה בין שחקן למחשב">${p.bot ? '🤖 מחשב' : '🧑 שחקן'}</button>
     </div>`).join('');
   const stats = Object.entries(LS.get('stats', {})).sort((a, b) => b[1].wins - a[1].wins || a[1].shit - b[1].shit);
-  const lb = stats.length ? `<table class="lb"><thead><tr><th>שחקן</th><th>משחקים</th><th>🏆 ניצחונות</th><th>💩 שיטהד</th></tr></thead><tbody>${stats.map(([n, e]) => `<tr><td>${esc(n)}</td><td class="n">${e.games}</td><td class="n">${e.wins}</td><td class="n">${e.shit}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">עוד אין משחקים במכשיר הזה. הטבלה תתמלא אחרי המשחק הראשון.</p>';
+  const lb = stats.length ? `<table class="lb"><thead><tr><th>שחקן</th><th>משחקים</th><th>🏆 ניצחונות</th><th>💩 שיטהד</th></tr></thead><tbody>${stats.map(([n, e]) => `<tr><td>${esc(n)}</td><td class="n">${e.games}</td><td class="n">${e.wins}</td><td class="n">${e.shit}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">עוד אין פה אף שיטהד. מישהו חייב להיות הראשון 😏</p>';
   const resume = App.local && App.local.s && App.local.s.status !== 'over';
   app.innerHTML = `
   <div class="stack">
     <header class="hero">
-      <h1>שיט<span>הד</span></h1>
-      <p>מי שנשאר אחרון עם קלפים — הוא השיטהד. חוקי הבית כמו שהם, עם הגדרות לכל משפחה.</p>
+      <span class="tag">המשחק שהורס חברויות מאז ומעולם</span>
+      <h1>שיט<span class="poo" aria-hidden="true">💩</span>הד</h1>
+      <p>מי שנשאר אחרון עם קלפים ביד מקבל את התואר המכובד. חוקי הבית כמו שהם, עם הגדרות לכל משפחה.</p>
     </header>
     ${Online.inviteBanner()}
-    ${resume ? `<div class="banner"><span>יש משחק פתוח במכשיר הזה</span><button class="btn small" data-act="resume">להמשיך לשחק</button></div>` : ''}
+    ${resume ? `<div class="banner"><span>🃏 יש משחק באמצע. הקלפים מחכים לך</span><button class="btn small" data-act="resume">להמשיך</button></div>` : ''}
 
-    <section class="panel" aria-labelledby="h-rules">
-      <h2 id="h-rules">חוקי הבית</h2>
+    <section class="panel tilt-a" aria-labelledby="h-rules">
+      <h2 id="h-rules">🏠 חוקי הבית</h2>
       <div class="label">מה עושה ה-2?</div>
       <div class="seg" role="group">
         <button data-act="two" data-k="suit" aria-pressed="${st.twoMode === 'suit'}"><b>רק באותו סמל</b>על 2♣ שמים רק ♣</button>
@@ -670,27 +736,27 @@ function renderHome(app) {
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="h-local">
-      <h2 id="h-local">מול המחשב או על מכשיר אחד</h2>
+    <section class="panel tilt-b" aria-labelledby="h-local">
+      <h2 id="h-local">🤖 מול המחשב או על טלפון אחד</h2>
       <div class="row" style="justify-content:space-between">
         <span class="label">כמה משתתפים?</span>
         <div class="stepper"><button data-act="seats-" aria-label="פחות">−</button><output>${App.seats.length}</output><button data-act="seats+" aria-label="יותר">+</button></div>
       </div>
       <div class="stack" style="gap:8px">${seatsHTML}</div>
-      <p class="muted" style="margin:0;font-size:13px">כמה שחקנים על אותו טלפון? המסך מסתיר את הקלפים בין תור לתור.</p>
-      <button class="btn" data-act="startLocal">מחלקים קלפים</button>
+      <p class="muted" style="margin:0;font-size:13px">כמה שחקנים על אותו טלפון? המסך מסתיר את הקלפים בין תור לתור. בלי להציץ 🙈</p>
+      <button class="btn" data-act="startLocal">🃏 מחלקים! יאללה</button>
     </section>
 
     ${Online.homePanel()}
 
     <section class="panel" aria-labelledby="h-lb">
-      <h2 id="h-lb">טבלת מנצחים · במכשיר הזה</h2>
+      <h2 id="h-lb">🏆 היכל התהילה (והבושה)</h2>
       ${lb}
     </section>
 
     <section class="panel">
       <details class="rules">
-        <summary>איך משחקים</summary>
+        <summary>📜 איך משחקים</summary>
         <p class="muted" style="line-height:1.55">2–5 שחקנים. לכל אחד 3 קלפים הפוכים על השולחן ו-6 ביד. בוחרים 3 חזקים ושמים אותם גלויים על ההפוכים. כל עוד יש קופה — משלימים ל-3 ביד. מי שיש לו 4 מתחיל (אין? 5, וכן הלאה). מותר לשים זוגות ושלשות. כשהקופה והיד נגמרות משחקים מהגלויים, ואז מההפוכים — בעיוורון.</p>
         <div class="rulelist">${RULES(st.twoMode).map(([k, t]) => `<div><span class="k">${k}</span><span>${t}</span></div>`).join('')}</div>
       </details>
@@ -706,7 +772,7 @@ function renderGame(app, s) {
   if (App.mode === 'local' && humans.length > 1 && s.status !== 'over' && vid !== App.viewerShown) {
     App.coverUntilClick = true;
     const c = $('#cover');
-    c.innerHTML = `<div class="stack"><h2>תור של ${esc(me ? me.name : '')}</h2><p class="muted">העבירו את הטלפון. שאר השחקנים — לא להציץ.</p><button class="btn" data-act="uncover" data-id="${esc(vid)}">אני ${esc(me ? me.name : '')}, להראות קלפים</button></div>`;
+    c.innerHTML = `<div class="stack" style="justify-items:center"><span class="eyes" aria-hidden="true">🙈</span><h2>תור של ${esc(me ? me.name : '')}</h2><p class="muted" style="margin:0">העבירו את הטלפון. כל השאר: עיניים לתקרה.</p><button class="btn" data-act="uncover" data-id="${esc(vid)}">זה אני, ${esc(me ? me.name : '')}! להראות קלפים</button></div>`;
     c.hidden = false;
   } else $('#cover').hidden = true;
 
@@ -719,13 +785,13 @@ function renderGame(app, s) {
   const opps = order.map((p) => {
     const turn = s.status === 'play' && s.players[s.turn].id === p.id;
     const slots = [0, 1, 2].map((k) => (p.down[k] || p.up[k]) ? `<div class="slot">${p.down[k] ? cardHTML(null, { mini: true }) : ''}${p.up[k] ? cardHTML(p.up[k], { mini: true }) : ''}</div>` : '').join('');
-    const chip = p.place ? `<span class="chip">${p.place === n ? '💩' : '🏁 ' + p.place}</span>` : turn ? '<span class="chip turn">בתור</span>' : s.status === 'setup' ? `<span class="chip">${p.ready ? 'מוכן/ה' : 'בוחר/ת…'}</span>` : '';
-    return `<div class="opp ${turn ? 'turn' : ''} ${p.place ? 'out' : ''}"><div class="nm"><span>${p.bot ? '🤖 ' : ''}${esc(p.name)}</span>${chip}</div>
+    const chip = p.place ? `<span class="chip">${p.place === n ? '💩' : p.place === 1 ? '👑' : '🏁 ' + p.place}</span>` : turn ? `<span class="chip turn ${p.bot ? 'thinking' : ''}">${p.bot ? 'חושב' : 'בתור'}</span>` : s.status === 'setup' ? `<span class="chip">${p.ready ? 'מוכן/ה ✓' : 'מתלבט/ת…'}</span>` : '';
+    return `<div class="opp ${turn ? 'turn' : ''} ${p.place ? 'out' : ''}"><div class="nm"><span><span class="ava" aria-hidden="true">${avatar(s, p)}</span>${esc(p.name)}</span>${chip}</div>
       <div class="row" style="justify-content:space-between"><span class="chip">✋ ${p.hand.length}</span><div class="slots">${slots}</div></div></div>`;
   }).join('');
 
   const pileTop = s.pile.slice(-4);
-  const pileHTML = pileTop.length ? pileTop.map((c, i) => cardHTML(c, { extra: i === pileTop.length - 1 ? 'new' : '' }).replace('class="card', `style="left:${(160 - 74 - 26 * (pileTop.length - 1)) / 2 + i * 26}px" class="card`)).join('') : '<div class="emptyp">ערמה ריקה</div>';
+  const pileHTML = pileTop.length ? pileTop.map((c, i) => cardHTML(c, { extra: i === pileTop.length - 1 && App.fx === 'play' ? 'new' : '', rot: tilt(c.id + 'p', 10) }).replace('class="card', `style="left:${(160 - 74 - 26 * (pileTop.length - 1)) / 2 + i * 26}px" class="card`)).join('') : '<div class="emptyp">ריק פה. תפציצ/י 💣</div>';
   const myTurn = me && s.status === 'play' && s.players[s.turn].id === me.id;
   const z = me ? SH.zone(me) : null;
   const legal = me && myTurn ? SH.legalGroups(s, me).flat().map((c) => c.id) : [];
@@ -735,10 +801,10 @@ function renderGame(app, s) {
   const cur = s.players[s.turn];
 
   let status = '';
-  if (s.status === 'setup') status = 'מחכים שכולם יבחרו קלפים גלויים…';
-  else if (me && me.place) status = `סיימת במקום ${me.place} 🎉 — צופים בהמשך`;
-  else if (myTurn) status = z === 'down' ? '<b>התור שלך</b> — הפוך/י קלף מהשולחן' : legal.length ? '<b>התור שלך</b> — בחר/י קלפים ולחצ/י לשים' : '<b>התור שלך</b> — אין מה לשים, לוקחים את הערמה';
-  else status = `התור של <b>${esc(cur.name)}</b>`;
+  if (s.status === 'setup') status = 'מחכים שכולם יבחרו קלפים גלויים… ⏳';
+  else if (me && me.place) status = me.place === 1 ? 'יצאת ראשון/ה! 👑 עכשיו רק צופים ונהנים' : `סיימת במקום ${me.place} 🎉 צופים מהיציע`;
+  else if (myTurn) status = z === 'down' ? '<b>תורך</b> הפוך/י קלף בעיוורון. בהצלחה 🤞' : legal.length ? '<b>תורך!</b> בלי פאדיחות 😬' : '<b>תורך</b> אין מה לשים… הערמה שלך 😩';
+  else status = cur.bot ? `${esc(cur.name)} חושב/ת <span class="thinking"></span> 🤔` : `מחכים ל<b>${esc(cur.name)}</b>`;
 
   const handCards = me ? [...me.hand].sort((a, b) => order2(a) - order2(b)) : [];
   const handActive = myTurn && z === 'hand';
@@ -758,29 +824,29 @@ function renderGame(app, s) {
   <div>
     <div class="topbar">
       <button class="btn ghost small" data-act="exit">${App.confirmExit ? 'לצאת? לחצו שוב' : '→ יציאה'}</button>
-      <h1>שיט<span style="color:var(--brass)">הד</span></h1>
+      <h1>שיט💩הד</h1>
       <span class="chip">${s.settings.twoMode === 'suit' ? '2 לפי סמל' : '2 מאפס'} · ${s.settings.jokers ? 'עם ★' : 'בלי ★'}${App.mode === 'online' ? ' · ' + esc(App.online.code) : ''}</span>
     </div>
     <div class="opps">${opps}</div>
-    <div class="center">
-      <div class="deckbox">${s.deck.length ? cardHTML(null, { mini: false }).replace('class="card', 'style="--w:46px" class="card') : '<div class="pit" style="width:46px;height:64px;border:1px dashed var(--line);border-radius:8px"></div>'}<span>קופה · ${s.deck.length}</span></div>
-      <div class="pile"><div class="pilecards" aria-label="ערמה">${pileHTML}</div><div class="hint">${s.status === 'play' ? esc(SH.hint(s)) : ''}</div><span class="muted" style="font-size:12px">${s.pile.length} בערמה</span></div>
-      <div class="burnbox"><div class="pit">🔥</div><span>נשרפו · ${s.burned}</span></div>
-    </div>
+    <div class="rug"><div class="center">
+      <div class="deckbox">${s.deck.length ? cardHTML(null, { mini: false }).replace('class="card', 'style="--w:46px" class="card') : '<div class="burnbox"><div class="pit">🫥</div></div>'}<span>קופה · ${s.deck.length}</span></div>
+      <div class="pile"><div class="pilecards" aria-label="ערמה">${pileHTML}</div><div class="hint">${s.status === 'play' ? esc(SH.hint(s)) : ''}</div><span style="font-size:12px;font-weight:600">${s.pile.length} בערמה</span></div>
+      <div class="burnbox"><div class="pit ${App.fx === 'burn' ? 'hot' : ''}">🔥</div><span>נשרפו · ${s.burned}</span></div>
+    </div></div>
     <div class="status">${status}</div>
     ${me ? `<div class="me">
       <div class="mytable">${mySlots}</div>
-      ${upActive ? '<div class="zonehelp">היד ריקה — משחקים מהגלויים</div>' : downActive ? '<div class="zonehelp">נשארו רק הפוכים — בחר/י אחד בעיוורון</div>' : ''}
+      ${upActive ? '<div class="zonehelp">היד ריקה! משחקים מהגלויים 👇</div>' : downActive ? '<div class="zonehelp">רק הפוכים נשארו. בחר/י אחד ותתפלל/י 🙏</div>' : ''}
       <div class="hand ${handCards.length > 8 ? 'many' : ''}">${handHTML || (z === 'hand' ? '' : '')}</div>
     </div>` : ''}
     <div class="actions">
-      ${burnOpt ? `<button class="btn fire" data-act="burnIn">🔥 משלים/ה רביעייה!</button>` : ''}
-      ${myTurn && z !== 'down' ? `<button class="btn" data-act="play" ${canPlaySel ? '' : 'disabled'}>לשים${selCards.length > 1 ? ' ' + selCards.length : ''}</button>
-      <button class="btn ghost" data-act="pickUp" ${legal.length ? 'disabled' : ''}>לקחת את הערמה</button>` : ''}
-      <button class="btn ghost small" data-act="log">${App.logOpen ? 'להסתיר יומן' : 'יומן'}</button>
+      ${burnOpt ? `<button class="btn fire" data-act="burnIn">🔥 רביעייה! לשרוף</button>` : ''}
+      ${myTurn && z !== 'down' ? `<button class="btn" data-act="play" ${canPlaySel ? '' : 'disabled'}>${selCards.length > 1 ? 'יאללה, ' + selCards.length + '!' : 'יאללה, לשים!'}</button>
+      <button class="btn ghost" data-act="pickUp" ${legal.length ? 'disabled' : ''}>לקחת הכל 😩</button>` : ''}
+      <button class="btn ghost small" data-act="log">${App.logOpen ? 'להסתיר' : '📜 מה קרה?'}</button>
     </div>
     ${App.logOpen ? `<div class="logbox">${s.log.slice().reverse().map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''}
-  </div>`;
+  </div>`;  App.fx = null;
 }
 const ORD = { 3: 13.1, 10: 14.2, 2: 14.5, 0: 15 };
 const order2 = (c) => (ORD[c.r] ?? c.r - 4) * 10 + 'SHDC'.indexOf(c.s);
@@ -790,11 +856,11 @@ function renderSetup(app, s, me) {
   app.innerHTML = `
   <div class="stack" style="padding-top:12px">
     <div class="topbar"><button class="btn ghost small" data-act="exit">${App.confirmExit ? 'לצאת? לחצו שוב' : '→ יציאה'}</button><h1>${esc(me.name)}</h1><span></span></div>
-    <h2 style="font-size:26px;text-align:center">בחר/י 3 קלפים חזקים לשים גלויים</h2>
-    <p class="muted" style="text-align:center;margin:0">הם יישבו על 3 הקלפים ההפוכים. כדאי 2, 10, 3 או קלפים גבוהים.</p>
+    <h2 style="font-size:27px;text-align:center">בחר/י 3 קלפים חזקים 💪</h2>
+    <p class="muted" style="text-align:center;margin:0">הם יישבו גלויים על 3 ההפוכים (שאסור להציץ בהם!). טיפ: 2, 10, 3 או קלפים גבוהים.</p>
     <div class="mytable" style="margin-top:6px">${me.down.map(() => `<div class="slot">${cardHTML(null, { extra: '' }).replace('class="card', 'style="--w:46px" class="card')}</div>`).join('')}</div>
     <div class="hand">${me.hand.slice().sort((a, b) => order2(a) - order2(b)).map((c) => cardHTML(c, { btn: 'pick', extra: ids.includes(c.id) ? 'sel' : '' })).join('')}</div>
-    <div class="actions"><button class="btn" data-act="choose" ${ids.length === 3 ? '' : 'disabled'}>אלה הגלויים שלי (${ids.length}/3)</button></div>
+    <div class="actions"><button class="btn" data-act="choose" ${ids.length === 3 ? '' : 'disabled'}>${ids.length === 3 ? 'סגור, אלה שלי ✓' : 'בחר/י עוד ' + (3 - ids.length)}</button></div>
   </div>`;
 }
 
@@ -803,10 +869,12 @@ function renderOver(app, s) {
   const loser = s.players.find((p) => p.id === s.loser);
   app.innerHTML = `
   <div class="over">
-    <h2>💩 ${esc(loser ? loser.name : '')}<br><span style="color:var(--brass)">השיטהד!</span></h2>
-    <div class="podium">${ranked.map((p) => `<div class="${p.id === s.loser ? 'loser' : ''}"><span>${p.place === 1 ? '🏆' : p.id === s.loser ? '💩' : p.place + '.'} ${esc(p.name)}</span><span class="muted">${p.place === 1 ? 'מנצח/ת' : p.id === s.loser ? 'אחרון/ה' : 'מקום ' + p.place}</span></div>`).join('')}</div>
+    <div><span class="crown" aria-hidden="true">💩</span></div>
+    <h2>${esc(loser ? loser.name : '')} השיטהד!</h2>
+    <p class="quip">${['תואר לכל החיים (או עד המשחק הבא)', 'מגיע לו/ה מחיאות כפיים. בערך.', 'מי מחלק/ת בסיבוב הבא? רמז: השיטהד'][s.seq % 3]}</p>
+    <div class="podium">${ranked.map((p) => `<div class="${p.id === s.loser ? 'loser' : p.place === 1 ? 'win' : ''}"><span>${p.place === 1 ? '👑' : p.id === s.loser ? '💩' : p.place + '.'} ${esc(p.name)}</span><span class="muted">${p.place === 1 ? 'אלוף/ת' : p.id === s.loser ? 'השיטהד' : 'מקום ' + p.place}</span></div>`).join('')}</div>
     <div class="row" style="justify-content:center">
-      ${App.mode === 'local' ? '<button class="btn" data-act="again">עוד סיבוב</button>' : Online.againButton()}
+      ${App.mode === 'local' ? '<button class="btn" data-act="again">🔁 נקמה! עוד סיבוב</button>' : Online.againButton()}
       <button class="btn ghost" data-act="home">למסך הראשי</button>
     </div>
   </div>`;
