@@ -359,7 +359,8 @@ const tiltC = document.getElementById('tiltC');
 function fit(c, h){
   const dpr = Math.min(window.devicePixelRatio||1, 2);
   const w = c.clientWidth || 300;
-  const H = h || +c.getAttribute('height') || 150;
+  if(!c.dataset.h) c.dataset.h = c.getAttribute('height') || 150;
+  const H = h || +c.dataset.h;
   if(c._w!==w || c._h!==H || c._d!==dpr){
     c.width = Math.round(w*dpr); c.height = Math.round(H*dpr);
     c.style.height = H+'px';
