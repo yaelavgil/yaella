@@ -1036,7 +1036,7 @@ function digitPad(q, host, list, maxLen, boxed){
     t.value=String(t.value).slice(0,-1); fireInput(t); focusInput(q,t);
   });
   pad.appendChild(del);
-  pad.appendChild(el('div','padcap','לוחצים על ספרה והיא נכנסת לתיבה המסומנת. Enter או לחיצה עוברים לתיבה הבאה.'));
+  pad.appendChild(el('div','padcap','לוחצים על ספרה והיא נכנסת לתיבה המסומנת. Enter או לחיצה עוברים לתיבה הבאה, ואפשר לחזור לכל תיבה ולשנות — <b>רק ״בדוק״ בודק</b>.'));
   host.appendChild(pad);
 }
 /* ⚠️ כתיבה בקוד ל-`input.value` **אינה** משדרת אירוע `input` — זה
@@ -1060,7 +1060,12 @@ function typeDigit(q, d, maxLen){
   var t=q._active;
   if(!t || t.disabled){ t=firstOpen(q); setActive(q,t) }
   if(!t) return;
-  if(maxLen && String(t.value).length >= maxLen) return;
+  /* 🔴 תיבה מלאה איננה תיבה נעולה. קודם לחיצה על ספרה בתיבה
+     שהגיעה לאורך המקסימלי פשוט לא עשתה כלום — ובמכשיר שבו ממלאים
+     באריחים ולא במקלדת זה נראה בדיוק כמו תיבה שננעלה, עוד לפני
+     שנלחץ ״בדוק״. עכשיו הספרה מתחילה את הערך מחדש, ולכן אפשר
+     לחזור לתיבה שכבר מולאה ולכתוב בה מספר אחר. */
+  if(maxLen && String(t.value).length >= maxLen) t.value='';
   t.value = String(t.value) + d;
   fireInput(t);
   try{ t.focus() }catch(e){}
@@ -1749,15 +1754,24 @@ function render(){
           saveProgress();
         });
       });
+      /* 🔴 Enter מזיז בין התיבות בלבד — הוא לעולם לא בודק.
+         יעל, 1.12: ״צריך לאפשר לשנות את הערכים שגור סימן בתיבות
+         עד שהוא לוחץ לבדוק.״ וזה היה המקום שנועל מוקדם: Enter
+         בתיבה האחרונה הריץ את onCheck, ו-onCheck מדליק `disabled`
+         על כל שורה שנסגרה. גור לוחץ Enter כניווט — בדיוק כמו
+         שהכיתוב של אריחי הספרות מבטיח לו — ולכן השאלה נסגרה לו
+         באמצע בלי שנגע ב״בדוק״ בכלל.
+         מהתיבה האחרונה Enter חוזר לראשונה (או לריקה הראשונה),
+         כדי שאפשר יהיה להסתובב בין התיבות ולתקן עד הבדיקה. */
       q._ui.body.addEventListener('keydown',function(e){
         if(e.key!=='Enter') return;
         e.preventDefault();
         var all=Array.prototype.filter.call(q._ui.body.querySelectorAll('input,textarea'),function(i){ return !i.disabled });
+        if(!all.length) return;
         var at=all.indexOf(e.target);
         if(at>-1&&at<all.length-1){ focusInput(q,all[at+1]); return }
         var empty=all.filter(function(i){ return !String(i.value).trim() })[0];
-        if(empty){ focusInput(q,empty); return }
-        onCheck(q);
+        focusInput(q, empty || all[0]);
       });
       setActive(q, firstOpen(q));
     });
