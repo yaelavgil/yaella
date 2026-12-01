@@ -91,6 +91,17 @@ header p{margin:0; color:#cfe2fb; font-size:.95rem; font-weight:300}
   padding:16px 16px 14px; margin-bottom:12px; box-shadow:var(--shadow)}
 .q.ok{border-color:var(--green)}
 .q.bad{border-color:var(--red)}
+.q-h{display:flex; align-items:flex-start; gap:10px}
+.q-h .q-t{flex:1; min-width:0}
+/* ניקוי סעיף — שקט, בראש הכרטיס, ורחוק מ״בדוק״ שבתחתיתו */
+.qrst{font:inherit; font-weight:700; font-size:.78rem; white-space:nowrap; cursor:pointer; flex:none;
+  color:var(--soft); background:transparent; border:2px solid var(--line);
+  border-radius:9px; padding:4px 9px; margin-top:-1px}
+.qrst:hover{border-color:var(--red); color:var(--red)}
+.qrst.arm{border-color:var(--red); color:var(--red); background:var(--redbg)}
+.qrstask{margin:8px 0 10px; padding:8px 11px; border-radius:9px;
+  background:var(--redbg); color:var(--ink); font-size:.86rem; line-height:1.5}
+.qrstask b{font-weight:900}
 .q-t{font-weight:700; margin:0 0 4px; font-size:1.02rem; line-height:1.4}
 .q-s{margin:0 0 12px; color:var(--soft); font-size:.88rem}
 .q-s span{display:block}
@@ -572,7 +583,11 @@ var PARTS = [
 /* ============ engine ============ */
 var SLOTS = [], QL = [];
 function addSlot(o){
-  o.tries=0; o.locked=false; o.got=0; o.firstOk=false; o.last=null; o.why=''; o.spellNote=''; o.failHtml='';
+  /* `lockedOk` מבדיל בין שורה שנסגרה **כנכונה** לשורה שמתה אחרי שני
+     ניסיונות. בלעדיו אי אפשר להבחין ביניהן: שורה לא-מנוקדת שצדקה
+     ושורה שמתה שתיהן עם got===0. רק שורה שנסגרה כנכונה נפתחת מחדש
+     כשהמצב שעליו היא נשענה משתנה (ראו releaseStale). */
+  o.tries=0; o.locked=false; o.lockedOk=false; o.got=0; o.firstOk=false; o.last=null; o.why=''; o.spellNote=''; o.failHtml='';
   o.scored = (o.scored !== false);
   if(!o.write && o.el) o.write = function(v){ o.el.value = v };
   if(!o.label) o.label = '';
@@ -585,8 +600,8 @@ var SKEY = 'mivne-asroni-v2';
 function saveProgress(){
   try{
     var data = SLOTS.map(function(s){
-      return {v:s.read(), t:s.tries, l:s.locked?1:0, g:s.got, f:s.firstOk?1:0,
-              w:s.why, sn:s.spellNote, fh:s.failHtml};
+      return {v:s.read(), t:s.tries, l:s.locked?1:0, lok:s.lockedOk?1:0, g:s.got, f:s.firstOk?1:0,
+              w:s.why, sn:s.spellNote, fh:s.failHtml, rs:s.q._reset?1:0};
     });
     localStorage.setItem(SKEY, JSON.stringify({at:Date.now(), d:data}));
   }catch(e){}
@@ -602,6 +617,10 @@ function loadProgress(){
     var d = saved.d[i]; if(!d) return;
     if(d.v && s.write) s.write(d.v);
     s.tries=d.t||0; s.locked=!!d.l; s.got=d.g||0; s.firstOk=!!d.f;
+    /* `lok` נוסף ב-2.12. במצב שמור ישן הוא חסר, ואז מסיקים אותו —
+       לא מדויק לשורה לא-מנוקדת שמתה, אבל זה מצב של פתיחה אחת. */
+    s.lockedOk = (d.lok!=null) ? !!d.lok : (s.locked && (s.got>0 || !s.scored));
+    if(d.rs) s.q._reset=true;
     s.why=d.w||''; s.spellNote=d.sn||''; s.failHtml=d.fh||'';
     s.last = s.tries ? s.read() : null;
     if(s.el){
@@ -611,6 +630,9 @@ function loadProgress(){
     }
   });
   QL.forEach(function(q){
+    /* גם מצב ששמור מאתמול נבדק מחדש: ✓ שהתיישן בגרסה הקודמת של הדף
+       נפתח כבר בעליית הדף, ולא ממתין ללחיצה על ״בדוק״. */
+    releaseStale(q);
     paintGroups(q);
     if(qDone(q)){
       var mine=q._slots.filter(function(s){ return s.scored });
@@ -852,7 +874,15 @@ function say(q,cls,title,html){
 }
 function mkCard(q){
   var c=el('div','q'); c.id='c-'+q.id;
-  c.appendChild(el('p','q-t', q.title));
+  /* הכותרת וכפתור ניקוי הסעיף יושבים יחד בראש הכרטיס — רחוק ככל
+     האפשר מ״בדוק״ שבתחתיתו. */
+  var head=el('div','q-h');
+  head.appendChild(el('p','q-t', q.title));
+  var rst=el('button','qrst','↺ לנקות את הסעיף'); rst.type='button';
+  rst.setAttribute('aria-label','לנקות את הסעיף הזה ולהתחיל אותו מחדש');
+  head.appendChild(rst);
+  c.appendChild(head);
+  var rstAsk=el('div','qrstask'); rstAsk.hidden=true; c.appendChild(rstAsk);
   if(q.sub) c.appendChild(el('p','q-s', q.sub));
   var body=el('div'); c.appendChild(body);
   var act=el('div','act');
@@ -861,8 +891,9 @@ function mkCard(q){
   act.appendChild(btn); act.appendChild(mark);
   c.appendChild(act);
   var note=el('div'); c.appendChild(note);
-  q._ui={card:c, body:body, btn:btn, mark:mark, note:note};
+  q._ui={card:c, body:body, btn:btn, mark:mark, note:note, rst:rst, rstAsk:rstAsk};
   q._slots=[]; QL.push(q);
+  wireQrst(q);
   return c;
 }
 function paintGroups(q){
@@ -901,6 +932,135 @@ function totals(){
   return t;
 }
 function qDone(q){ return q._slots.every(function(s){ return s.locked }) }
+
+/* ============================================================
+   ✓ שכבר איננו נכון — נפתח מחדש
+   ============================================================
+   יעל, 2.12: ״טעיתי בסעיפים 3 ו-4 ואז תיקנתי את המספר אבל זה לא נתן
+   לי לתקן גם את הטקסט משמאל ואז זה סימן לי שצדקתי למרות שזה לא תואם
+   בכלל את המספרים.״
+
+   מה שקרה באמת, ואימתתי אותו בקוד ובדפדפן ולא הנחתי: בשאלות הקלפים
+   ה-`ev` של תיבת המילים **כן** קוראת את תיבת המספר הנוכחית
+   (`nIn.value`) — אין כאן שום ערך מאוחסן. הכשל הוא **בנעילה**:
+   בבדיקה הראשונה ״תשעים ושלוש״ נשפטו מול 93 שהיה אז בתיבה, יצאו
+   נכונות וננעלו. אחר כך המספר תוקן ל-390, ו-onCheck שופט רק שורות
+   פתוחות — ולכן המילים לא נשפטו שוב לעולם. מכאן שני התסמינים יחד:
+   ✓ על צמד שלא תואם, ותיבת טקסט שאי אפשר לערוך.
+
+   ולכן התיקון איננו נקודתי לשאלת הקלפים. אותו דפוס קיים בעוד חמש
+   שאלות: בתעודת הזהות כל עשר השורות נשענות על המספר שנבחר למעלה ·
+   בסדר העולה כל מספר נשען על זה שלפניו · במטבעות הצירוף נשען על
+   העודף שנכתב בסעיף א · בשאלה 4 סעיף ג נשען על ב · ובישר המספרים
+   שלושת המספרים חייבים להיות שונים זה מזה והקו נבדק מול המספר.
+
+   🔴 הכלל, בלי להכריז תלויות ביד בכל שאלה: **שורה שנסגרה כנכונה
+   נשפטת מחדש, ואם היא כבר לא נכונה — היא נפתחת.** כל `ev` בדף היא
+   פונקציה טהורה שקוראת רק את מה שעל המסך, ולכן מותר להריץ אותה שוב
+   בכל רגע — וזה בדיוק מה שמקיים את הדרישה שהבדיקה תמיד נגזרת מהמצב
+   שעל המסך ולא ממה שהיה נכון פעם.
+
+   ⚠️ ורק שורה שנסגרה **כנכונה**. שורה שמתה אחרי שני ניסיונות נשארת
+   מתה: הרמז שלה כבר הציג את התשובה, ושחרור שלה היה הופך שינוי בשורה
+   שכנה לדרך להחיות אותה.
+   ============================================================ */
+function releaseStale(q){
+  var n=0, ctx={vals:q._slots.map(function(s){ return s.read() })};
+  q._slots.forEach(function(s){
+    if(!s.locked || !s.lockedOk || !s.ev) return;
+    var r;
+    try{ r=s.ev(ctx,q) }catch(e){ return }   /* ev שנפלה על נתון חלקי — לא נוגעים */
+    if(r && r.ok) return;
+    s.locked=false; s.lockedOk=false; s.got=0; s.firstOk=false;
+    s.why=''; s.spellNote=''; s.failHtml=''; s.pending=false;
+    if(s.el){
+      s.el.disabled=false;
+      s.el.className=String(s.el.className).replace(/ ?(good|wrong|half)/g,'');
+    }
+    n++;
+  });
+  if(!n) return 0;
+  reopenCard(q);
+  paintGroups(q);
+  paintBar();
+  return n;
+}
+/* שאלה שהייתה סגורה וחזרה להיות פתוחה — הכרטיס, הציון והכפתור חוזרים
+   למצב עבודה. גם לוח התוצאות נסגר, אחרת היה נשאר על המסך ציון סופי
+   שכבר אינו מתאר את מה שכתוב בשאלות. */
+function reopenCard(q){
+  q._ui.card.className='q';
+  setMark(q,'','');
+  q._ui.note.innerHTML='';
+  q._ui.btn.disabled=false;
+  if(q.unlockExtras) q.unlockExtras();
+  var res=document.getElementById('result');
+  if(res && !res.hidden) res.hidden=true;
+}
+
+/* ============================================================
+   ↺ לנקות את הסעיף
+   ============================================================
+   יעל, 2.12: ״תאפשר לגור גם לעשות reset לכל הסעיף.״
+
+   **״סעיף״ כאן הוא כרטיס שאלה אחד**, וזו הפרשנות שדפי העבודה עצמם
+   מכתיבים: הכותרות הן ״א. כתבו את המספרים בספרות״, ״ב. כתבו במילים״,
+   ״שאלה 3 · סדרות המספרים״ — כלומר כל כרטיס *הוא* סעיף ממוספר בדף,
+   ולכל אחד כבר יש ״בדוק״ משלו ושורת ניקוד משלו. ״↺ מהתחלה״ שבסרגל
+   הדביק ממשיך לנקות את כל התרגול, והכפתור הזה נוגע בסעיף אחד בלבד.
+
+   הוא יושב בראש הכרטיס ו״בדוק״ בתחתיתו, כדי שלא ייגע בו בטעות אחרי
+   שמילא הכול. ולחיצה אחת רק *שואלת* — ניקוי סעיף מלא הוא אובדן עבודה
+   אמיתי, וזה בדיוק ההיגיון של האיפוס הגדול.
+   ============================================================ */
+function qChecked(q){ return q._slots.some(function(s){ return s.tries || s.locked }) }
+function qTouched(q){
+  return q._slots.some(function(s){
+    return s.tries || s.locked || String(s.read()).replace(/\|$/,'').trim();
+  });
+}
+function qReset(q){
+  /* ניקוי של סעיף שכבר נבדק הוא תיקון, ולכן מכאן ואילך שורות הסעיף
+     שוות חצי נקודה. בלי זה היה אפשר לקרוא את התשובה ברמז, לנקות,
+     ולהקליד אותה מחדש ״בניסיון ראשון״ לנקודה מלאה. */
+  if(qChecked(q)) q._reset=true;
+  q._slots.forEach(function(s){
+    s.tries=0; s.locked=false; s.lockedOk=false; s.got=0; s.firstOk=false;
+    s.last=null; s.why=''; s.spellNote=''; s.failHtml=''; s.pending=false;
+    if(s.write) s.write('');
+    else if(s.el) s.el.value='';
+    if(s.el){
+      s.el.disabled=false;
+      s.el.className=String(s.el.className).replace(/ ?(good|wrong|half|active)/g,'');
+    }
+  });
+  reopenCard(q);
+  paintGroups(q);
+  setActive(q, firstOpen(q));
+  paintBar();
+}
+function wireQrst(q){
+  var btn=q._ui.rst, ask=q._ui.rstAsk, t=null;
+  function calm(){
+    if(t){ clearTimeout(t); t=null }
+    btn.className='qrst'; btn.textContent='↺ לנקות את הסעיף';
+    btn._armed=false; ask.hidden=true; ask.innerHTML='';
+  }
+  btn.addEventListener('click',function(){
+    if(btn._armed){ calm(); qReset(q); return }
+    btn._armed=true;
+    btn.className='qrst arm'; btn.textContent='בטוח? לחצו שוב';
+    ask.innerHTML =
+      (qTouched(q)
+        ? 'כל התיבות בסעיף הזה יתרוקנו ואפשר יהיה להתחיל אותו מחדש. <b>שאר השאלות לא ייגעו.</b>'
+        : 'הסעיף הזה עוד ריק — אין כאן מה לנקות.') +
+      (qChecked(q)
+        ? '<br>הסעיף כבר נבדק, ולכן שורות שתענה בו שוב שוות <b>חצי נקודה</b> — כמו כל תיקון.'
+        : '');
+    ask.hidden=false;
+    t=setTimeout(calm, 9000);     /* שאלה שנשארה פתוחה נסגרת לבד */
+  });
+}
 function paintBar(){
   var t=totals(), done=QL.filter(qDone).length;
   document.getElementById('scoreTxt').textContent=(Math.round(t.got*10)/10)+' / '+t.pts;
@@ -911,6 +1071,10 @@ function paintBar(){
   if(done===QL.length && QL.length) showResult();
 }
 function onCheck(q){
+  /* 🔴 לפני הכול — לשחרר ✓ שכבר איננו נכון.
+     בלי השורה הזאת שאלה שנסגרה כולה הייתה יוצאת כאן מיד ב-return,
+     ו-✓ שגוי היה נשאר על המסך לנצח. */
+  releaseStale(q);
   if(qDone(q)) return;
   var open=q._slots.filter(function(s){ return !s.locked });
   var gaps=open.filter(isEmpty);
@@ -936,15 +1100,19 @@ function onCheck(q){
     LRN.att(q, s, q._slots.indexOf(s), r);
     s.last=s.read();
     if(r.ok){
-      if(s.tries===0 && !r.half){ s.firstOk=true; s.got=s.scored?1:0 }
+      /* `!q._reset` — סעיף שנוקה אחרי שכבר נבדק נחשב תיקון, ולכן
+         שווה חצי נקודה בדיוק כמו תיקון בניסיון שני. בלי זה אפשר היה
+         לראות את התשובה הנכונה ברמז, לנקות את הסעיף, ולהקליד אותה
+         מחדש ״בניסיון ראשון״ לנקודה מלאה. */
+      if(s.tries===0 && !r.half && !q._reset){ s.firstOk=true; s.got=s.scored?1:0 }
       else s.got=s.scored?0.5:0;
-      s.locked=true; s.why=''; s.spellNote=r.half?(r.note||''):'';
+      s.locked=true; s.lockedOk=true; s.why=''; s.spellNote=r.half?(r.note||''):'';
       if(s.el){ s.el.className=String(s.el.className).replace(/ ?(good|wrong|half|active)/g,'')+(r.half?' half':' good'); s.el.disabled=true }
     }else{
       s.why=r.why||''; s.tries++;
       if(s.el) s.el.className=String(s.el.className).replace(/ ?(good|wrong|half)/g,'')+' wrong';
       if(s.tries>=2){
-        s.got=0; s.locked=true;
+        s.got=0; s.locked=true; s.lockedOk=false;
         s.failHtml=s.failFn?s.failFn(s.read()):(s.sol?'הנכון: <b>'+esc(s.sol)+'</b>':'');
         if(s.el) s.el.disabled=true;
       }
@@ -1190,6 +1358,9 @@ function renderKbd(q){
       else t.value=String(t.value)+b.getAttribute('data-k');
       try{ t.focus() }catch(e){}
       if(q._redraw) q._redraw();
+      /* המקלדת שעל המסך כותבת ל-value בלי לשדר `input` (ראו fireInput),
+         ולכן המאזין שמשחרר ✓ שהתיישן לא רץ מכאן מעצמו. */
+      releaseStale(q);
       saveProgress();
     });
   });
@@ -1328,7 +1499,12 @@ function buildChoice(q){
   });
   m.row.appendChild(chips); finishRow(m);
   function rd(){ var s=chips.querySelector('.chip[aria-pressed="true"]'); return s?s.dataset.v:'' }
-  function wr(v){ var b=chips.querySelector('.chip[data-v="'+v+'"]'); if(b) b.setAttribute('aria-pressed','true') }
+  /* ערך ריק מנקה את כל הגלולות — זה מה שמאפשר לניקוי הסעיף לבטל בחירה */
+  function wr(v){
+    Array.prototype.forEach.call(chips.querySelectorAll('.chip'),function(x){ x.setAttribute('aria-pressed','false') });
+    var b=v?chips.querySelector('.chip[data-v="'+v+'"]'):null;
+    if(b) b.setAttribute('aria-pressed','true');
+  }
   addSlot({q:q, el:null, group:m.g, read:rd, write:wr, label:'התשובה שנבחרה', sol:String(q.a),
     failFn:function(v){ return 'הנכון: <b>'+esc(q.a)+'</b>' + (q.solNote ? ' — ' + q.solNote : '') },
     ev:function(){
@@ -1338,6 +1514,7 @@ function buildChoice(q){
       return {ok:false, why:q.why?q.why(v):''};
     }});
   q.lockExtras=function(){ Array.prototype.forEach.call(chips.querySelectorAll('.chip'),function(x){ x.disabled=true }) };
+  q.unlockExtras=function(){ Array.prototype.forEach.call(chips.querySelectorAll('.chip'),function(x){ x.disabled=false }) };
 }
 
 function buildAsc(q){
@@ -1449,7 +1626,11 @@ function buildId(q){
   });
   mp.row.appendChild(chips); finishRow(mp);
   function rdPar(){ var s=chips.querySelector('.chip[aria-pressed="true"]'); return s?s.dataset.par:'' }
-  function wrPar(v){ var b=chips.querySelector('.chip[data-par="'+v+'"]'); if(b) b.setAttribute('aria-pressed','true') }
+  function wrPar(v){
+    Array.prototype.forEach.call(chips.querySelectorAll('.chip'),function(x){ x.setAttribute('aria-pressed','false') });
+    var b=v?chips.querySelector('.chip[data-par="'+v+'"]'):null;
+    if(b) b.setAttribute('aria-pressed','true');
+  }
   addSlot({q:q, el:null, group:mp.g, read:rdPar, write:wrPar, label:'זוגי או אי־זוגי', sol:'',
     failFn:function(){ var n=+pickVal(); return 'הנכון: <b>'+((n%2===0)?'זוגי':'אי‑זוגי')+'</b> — לפי ספרת היחידות.' },
     ev:function(){
@@ -1458,6 +1639,7 @@ function buildId(q){
       return {ok:v===want, why:'זוגיות נקבעת <b>רק לפי ספרת היחידות</b> — הספרה הימנית ביותר.'};
     }});
   q.lockExtras=function(){ Array.prototype.forEach.call(chips.querySelectorAll('.chip'),function(x){ x.disabled=true }) };
+  q.unlockExtras=function(){ Array.prototype.forEach.call(chips.querySelectorAll('.chip'),function(x){ x.disabled=false }) };
   q._ui.body.appendChild(rows);
 }
 
@@ -1741,8 +1923,14 @@ function render(){
       Array.prototype.forEach.call(q._ui.body.querySelectorAll('input,textarea'),function(i){
         i.addEventListener('focus',function(){ setActive(q,i) });
         /* a box for numbers takes only digits; a box for words takes only Hebrew */
+        /* 🔴 כל הקלדה בודקת אם ✓ שכבר ניתן בשאלה הזאת עדיין נכון —
+           ולכן תיבה שנשענת על תיבה אחרת נפתחת **מיד** כשזו משתנה, ולא
+           רק בלחיצה הבאה על ״בדוק״. זה מה שמאפשר לתקן את שתי התיבות
+           של אותה שורה באותה נשימה, וזה בדיוק מה שחסר ליעל.
+           ⚠️ והקריאה יושבת *אחרי* הסינון ולא לפניו: תו שהסינון מוחק
+           היה נראה לרגע כשינוי בתיבה שאחרות נשענות עליה. */
         i.addEventListener('input',function(){
-          if(i.dataset.free){ saveProgress(); return }
+          if(i.dataset.free){ releaseStale(q); saveProgress(); return }
           var isT = i.getAttribute('inputmode')==='text';
           var was = i.value;
           var now = isT ? was.replace(/[0-9A-Za-z]/g,'') : was.replace(/[^0-9]/g,'');
@@ -1751,6 +1939,7 @@ function render(){
             i.value=now;
             try{ i.setSelectionRange(Math.max(0,at-1), Math.max(0,at-1)) }catch(e){}
           }
+          releaseStale(q);
           saveProgress();
         });
       });
