@@ -77,6 +77,28 @@ tr.best td{background:rgba(232,184,109,.07)}
 .buy:hover{text-decoration:underline}
 .scroller{overflow-x:auto; -webkit-overflow-scrolling:touch}
 
+/* ── תמונות ההצגות ─────────────────────────────────────────────────── */
+.shot{margin:0 0 14px; border-radius:12px; overflow:hidden; background:var(--panel2); border:1px solid var(--line)}
+.shot img{width:100%; height:auto; display:block}
+.gal{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:7px; margin:0 0 14px}
+.gal img{width:100%; height:112px; object-fit:cover; border-radius:8px; border:1px solid var(--line)}
+.cast{display:flex; flex-wrap:wrap; gap:12px; margin:0 0 14px}
+.cast figure{margin:0; width:74px; text-align:center}
+.cast img{width:74px; height:74px; object-fit:cover; object-position:50% 18%;
+          border-radius:50%; border:2px solid var(--line)}
+.cast figcaption{font-size:.68rem; color:var(--soft); margin-top:5px; line-height:1.3}
+.more{display:inline-flex; align-items:center; gap:5px; color:var(--gold); text-decoration:none;
+      font-size:.84rem; font-weight:700; border:1px solid var(--line); border-radius:999px;
+      padding:7px 14px; margin-top:4px}
+.more:hover{border-color:var(--gold)}
+.hallwrap{margin:14px 0 0}
+.hallwrap summary{cursor:pointer; font-size:.86rem; font-weight:700; color:var(--gold);
+  list-style:none; padding:9px 13px; border:1px solid var(--line); border-radius:8px; background:var(--panel2)}
+.hallwrap summary::-webkit-details-marker{display:none}
+.hallwrap summary::before{content:'▸ '; }
+.hallwrap[open] summary::before{content:'▾ '; }
+.hallwrap .inner{padding-top:11px}
+.hallwrap figcaption{font-size:.78rem; color:var(--soft); margin-top:8px}
 .pickbtn{appearance:none; background:var(--panel2); border:1px solid var(--line); color:var(--ink);
    font:inherit; font-size:.84rem; padding:9px 15px; border-radius:999px; cursor:pointer; margin-top:14px}
 .pickbtn:hover{border-color:var(--gold)}
@@ -121,7 +143,12 @@ footer a{color:var(--soft)}
 <!-- ─── קברט ─────────────────────────────────────────────────────── -->
 <div class="card">
   <h3><span class="anton">קברט</span></h3>
-  <div class="where">התיאטרון הקאמרי · שד׳ שאול המלך 19, תל אביב · ₪279–379</div>
+  <div class="where">התיאטרון הקאמרי · אולם קאמרי 1 · שד׳ שאול המלך 19, תל אביב · ₪279–379</div>
+  <figure class="shot"><img src="img/cabaret-og.png" alt="קברט — התיאטרון הקאמרי" loading="lazy"></figure>
+  <div class="cast">
+    <figure><img src="img/cabaret-hani.jpg" alt="חני פירסטנברג" loading="lazy"><figcaption>חני פירסטנברג</figcaption></figure>
+    <figure><img src="img/cabaret-laura.jpg" alt="לאורה ריבלין" loading="lazy"><figcaption>לאורה ריבלין</figcaption></figure>
+  </div>
   <p class="lede">ברלין של שנות ה-30. סופר אמריקאי מתאהב בזמרת של מועדון הקיט-קט בזמן שהנאצים עולים לשלטון.
   זו הפקה <b>immersive</b> — הקהל יושב בתוך המועדון, סביב במה מרכזית, לא בשורות מול במה.</p>
   <div class="tagrow">
@@ -173,13 +200,34 @@ footer a{color:var(--soft)}
     <b>מינואר ואילך האולם פתוח לרווחה</b> ואפשר לבחור שורה קדמית. שלושה תאריכים בדצמבר־ינואר
     פשוט לא מאפשרים לשבת שלושתנו יחד, והם מסומנים.
   </p>
-  <button class="pickbtn" data-pick="קברט" aria-pressed="false">הקברט מעניין אותי</button>
+
+  <details class="hallwrap">
+    <summary>🪑 לראות את האולם ואת מפת המקומות</summary>
+    <div class="inner">
+      <figure class="shot" style="margin-bottom:0">
+        <img src="img/cabaret-hall.jpg" alt="מפת האולם של קברט — במה מרכזית והמושבים סביבה" loading="lazy">
+      </figure>
+      <figcaption>
+        <b>זה לא אולם עם שורות מול במה.</b> הבמה במרכז, ה״מועדון״ סביבה, והכיסאות מסודרים בקשתות ובשולחנות.
+        18 שורות בסך הכול, ולכן שורות 1–7 הן השליש הקדמי — ושם נמצאו כל המקומות הפנויים.
+        המפה למעלה היא מ-11.1 · <b>כל קישור ״לרכישה״ בטבלה פותח את המפה החיה של אותו תאריך</b>, עם המקומות שבאמת פנויים באותו רגע.
+      </figcaption>
+    </div>
+  </details>
+
+  <a class="more" href="https://www.cameri.co.il/%D7%94%D7%A6%D7%92%D7%95%D7%AA_%D7%94%D7%A7%D7%90%D7%9E%D7%A8%D7%99/%d7%a7%d7%91%d7%a8%d7%98/" target="_blank" rel="noopener">לדף ההצגה בקאמרי ↗</a>
+  <br><button class="pickbtn" data-pick="קברט" aria-pressed="false">הקברט מעניין אותי</button>
 </div>
 
 <!-- ─── הלוויה חורפית ───────────────────────────────────────────────── -->
 <div class="card">
   <h3><span class="anton">הלוויה חורפית</span></h3>
   <div class="where">התיאטרון הקאמרי · חנוך לוין · בימוי מתן אמסלם</div>
+  <figure class="shot"><img src="img/funeral-og.png" alt="הלוויה חורפית — התיאטרון הקאמרי" loading="lazy"></figure>
+  <div class="cast">
+    <figure><img src="img/funeral-dror.jpg" alt="דרור קרן" loading="lazy"><figcaption>דרור קרן</figcaption></figure>
+    <figure><img src="img/funeral-rivka.jpg" alt="רבקה מיכאלי" loading="lazy"><figcaption>רבקה מיכאלי</figcaption></figure>
+  </div>
   <p class="lede">אמו של לצ׳ק נפטרה והוא רוצה הלוויה ראויה. באותו ערב בדיוק מתחתנת בת המשפחה.
   אי אפשר לקיים את שתיהן — ומכאן מתחיל מרדף. הדף של הקאמרי מגדיר את זה
   <b>״קומדיה (קצת) עצובה״</b>, ואת המחזה — ״אחת הקומדיות השנונות והחריפות שכתב חנוך לוין״.</p>
@@ -204,7 +252,8 @@ footer a{color:var(--soft)}
     ⚠️ לא בדקתי מקומות פנויים בהצגה הזו — <b>רק בקברט</b>. אבל רבקה מיכאלי על הבמה היא סיבה בפני עצמה,
     ושעה ו-45 בלי הפסקה זה הערב הכי קל מכל השלושה.
   </p>
-  <button class="pickbtn" data-pick="הלוויה חורפית" aria-pressed="false">זה נשמע לי</button>
+  <a class="more" href="https://www.cameri.co.il/%D7%94%D7%A6%D7%92%D7%95%D7%AA_%D7%94%D7%A7%D7%90%D7%9E%D7%A8%D7%99/%d7%94%d7%9c%d7%95%d7%95%d7%99%d7%94_%d7%97%d7%95%d7%a8%d7%a4%d7%99%d7%aa/" target="_blank" rel="noopener">לדף ההצגה בקאמרי ↗</a>
+  <br><button class="pickbtn" data-pick="הלוויה חורפית" aria-pressed="false">זה נשמע לי</button>
 </div>
 
 <!-- ─── קזבלן ────────────────────────────────────────────────────── -->
@@ -212,6 +261,12 @@ footer a{color:var(--soft)}
   <div class="ribbon">ההימור הבטוח לאמא</div>
   <h3><span class="anton">קזבלן</span></h3>
   <div class="where">תיאטרון הבימה · אולם רובינא · ״המחזמר המצליח של כל הזמנים״</div>
+  <figure class="shot"><img src="img/kazablan-hero.jpg" alt="קזבלן — תיאטרון הבימה" loading="lazy"></figure>
+  <div class="gal">
+    <img src="img/kazablan-1.jpg" alt="מתוך ההצגה קזבלן" loading="lazy">
+    <img src="img/kazablan-2.jpg" alt="מתוך ההצגה קזבלן" loading="lazy">
+    <img src="img/kazablan-3.jpg" alt="מתוך ההצגה קזבלן" loading="lazy">
+  </div>
   <p class="lede">שכונת עוני ביפו, קזבלן מתאהב בבת של ראש השכונה, והאבא מתנגד.
   מתחת לזה: מזרחים ואשכנזים, מחאה חברתית, וכל השירים שאמא יודעת בעל פה.
   בתפקיד הראשי <b>איתי לוי</b> (ליהוק כפול עם עופר חיון).</p>
@@ -240,7 +295,8 @@ footer a{color:var(--soft)}
     וזה <b>המחזמר של הנעורים של אמא</b>, לא סתם ״הצגה טובה״.
     <br>⚠️ גם כאן לא בדקתי מקומות, ואין מחירים בדף של הבימה.
   </p>
-  <button class="pickbtn" data-pick="קזבלן" aria-pressed="false">זה נשמע לי</button>
+  <a class="more" href="https://www.habima.co.il/shows/%D7%A7%D7%96%D7%91%D7%9C%D7%9F/" target="_blank" rel="noopener">לדף ההצגה בהבימה ↗</a>
+  <br><button class="pickbtn" data-pick="קזבלן" aria-pressed="false">זה נשמע לי</button>
 </div>
 
 <h2 class="sec">ואם בא לנו מוזיקה במקום</h2>
