@@ -102,6 +102,26 @@ header p{margin:0; color:#cfe2fb; font-size:.95rem; font-weight:300}
 .qrstask{margin:8px 0 10px; padding:8px 11px; border-radius:9px;
   background:var(--redbg); color:var(--ink); font-size:.86rem; line-height:1.5}
 .qrstask b{font-weight:900}
+/* ↺ של שורה בודדת — קטן, שקט, צמוד לסימון */
+.rrst{font:inherit; font-size:.95rem; line-height:1; cursor:pointer; flex:none;
+  width:26px; height:26px; padding:0; border-radius:8px; color:var(--soft);
+  background:transparent; border:1.5px solid var(--line); opacity:.65}
+.rrst:hover{opacity:1; border-color:var(--sky); color:var(--sky)}
+/* התשובה הנכונה, צמוד לתיבה */
+.solchip{flex:none; align-self:center; font-size:.84rem; font-weight:700; color:var(--green);
+  background:var(--greenbg); border:1px solid rgba(17,122,74,.26); border-radius:8px; padding:3px 8px}
+.solchip b{font-weight:900}
+/* ההגשה */
+.submit{background:var(--panel); border:2px dashed var(--line); border-radius:18px;
+  padding:16px; text-align:center; margin-bottom:12px}
+.submit b{display:block; font-size:1.05rem; margin-bottom:4px}
+.submit p{margin:0 0 12px; color:var(--soft); font-size:.88rem; line-height:1.5}
+#submitWrap.ready .submit{border-style:solid; border-color:var(--green); background:var(--greenbg)}
+#submitAsk{margin:0 0 12px; padding:8px 11px; border-radius:9px; background:var(--amberbg);
+  color:var(--amber); font-size:.88rem; line-height:1.5}
+.btn.big{font-size:1.08rem; padding:12px 26px}
+.btn.tiny{font-size:.8rem; padding:6px 12px}
+.parentgate{margin-top:18px; padding-top:12px; border-top:1px solid var(--line)}
 .q-t{font-weight:700; margin:0 0 4px; font-size:1.02rem; line-height:1.4}
 .q-s{margin:0 0 12px; color:var(--soft); font-size:.88rem}
 .q-s span{display:block}
@@ -313,29 +333,41 @@ footer{margin-top:34px; padding-top:16px; border-top:1px solid var(--line); colo
 </div>
 <div class="wrap" id="app"></div>
 
+<div class="wrap" id="submitWrap">
+  <div class="submit">
+    <b>סיימת? אפשר להגיש.</b>
+    <p>עד שלא תגיש אפשר להמשיך, לתקן ולנקות כל שאלה כמה פעמים שבא לך. ההגשה סוגרת את התרגול ומראה את הציון.</p>
+    <div id="submitAsk" hidden></div>
+    <button class="btn big" type="button" id="sendBtn">✅ סיימתי — להגיש</button>
+  </div>
+</div>
+
 <div class="wrap">
   <div class="result" id="result" hidden>
     <img class="art" id="cheer" src="pencil.png" alt="" style="width:min(42%,150px); margin:0 auto 10px">
     <div class="grades">
-      <div class="gcell"><div class="big" id="gradeFirst">—</div><span>אחרי הבדיקה</span></div>
-      <div class="gcell fin"><div class="big" id="gradeFinal">—</div><span>אחרי התיקונים</span></div>
+      <div class="gcell fin"><div class="big" id="gradeFinal">—</div><span>הציון שלך</span></div>
     </div>
     <div class="band" id="band"></div>
     <p id="rmsg"></p>
-    <p id="fixLine" style="font-size:.88rem"></p>
-    <div class="bd" id="bd"></div>
-    <div class="share">
-      <a class="btn" id="waBtn" target="_blank" rel="noopener">📤 לשלוח להורים את התוצאות</a>
-      <button class="btn alt" type="button" id="copyBtn">📋 להעתיק הכול</button>
+    <div style="margin-top:14px"><button class="btn ghost" type="button" id="againBtn">להתחיל דף חדש</button></div>
+    <div class="parentgate">
+      <button class="btn tiny ghost" type="button" id="parentBtn">👩 לדוח להורים</button>
     </div>
-    <p id="sentNote" hidden style="font-size:.9rem; font-weight:700; color:var(--green)">✓ נשלח. ההורים יראו את הסיכום.</p>
-    <p style="font-size:.84rem">הסיכום כולל את הציון, כל שאלה, מה שכתבת בכל שורה ומה הייתה התשובה הנכונה.</p>
-    <textarea class="sumbox" id="sumBox" readonly></textarea>
-    <div style="margin-top:14px"><button class="btn ghost" type="button" id="againBtn">להתחיל מחדש</button></div>
+    <div id="parentBox" hidden>
+      <div class="bd" id="bd"></div>
+      <div class="share">
+        <a class="btn" id="waBtn" target="_blank" rel="noopener">📤 לשלוח את הדוח בוואטסאפ</a>
+        <button class="btn alt" type="button" id="copyBtn">📋 להעתיק הכול</button>
+      </div>
+      <p id="sentNote" hidden style="font-size:.9rem; font-weight:700; color:var(--green)">✓ נשלח.</p>
+      <p style="font-size:.84rem">הדוח כולל את הציון, כל שורה, כמה ניסיונות היא לקחה, כמה פעמים אופסה, מה נכתב בה ומה הייתה התשובה הנכונה.</p>
+      <textarea class="sumbox" id="sumBox" readonly></textarea>
+    </div>
   </div>
   <footer>
     התרגילים והניסוחים לקוחים מדף העבודה ״מבנה עשרוני של מספר — כתיבה וקריאת מספרים״ (ריקי עמר) ומ״משימה במתמטיקה״ של ביה״ס שדות בת חפר, לפי הסדר שבדפים.<br>
-    כל שורה נבדקת בנפרד: נכונה בניסיון ראשון — נקודה מלאה · נכונה אחרי תיקון — חצי · תשובה נכונה באיות שגוי — חצי.
+    כל שורה נבדקת בנפרד: נכונה בניסיון ראשון — נקודה מלאה · נכונה אחרי תיקון — חצי · <b>תשובה נכונה בכתיב שגוי — נקודה מלאה, עם הערת כתיב</b>. לכל שורה שלושה ניסיונות, ותמיד אפשר לנקות ולהתחיל אותה מחדש.
   </footer>
 </div>
 
@@ -346,6 +378,35 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function nz(s){
   var x = String(s==null?'':s).replace(/[֑-ׇ]/g,'').replace(/[\s\-–—׳״'"`.,]/g,'');
   return x.replace(/מאתיים/g,'מאתים').replace(/שתיים/g,'שתים').replace(/שישים/g,'ששים').trim();
+}
+/* כמו nz, אבל שומר רווח אחד בין מילים — כדי שאפשר יהיה לפרק לאסימונים.
+   מקף נחשב רווח, ניקוד וגרשיים יורדים, ורווחים כפולים מתכווצים. */
+function nzs(s){
+  var x = String(s==null?'':s).replace(/[֑-ׇ]/g,'').replace(/[׳״'"`.,]/g,'')
+            .replace(/[\-–—]/g,' ').replace(/\s+/g,' ').trim();
+  return x.replace(/מאתיים/g,'מאתים').replace(/שתיים/g,'שתים').replace(/שישים/g,'ששים');
+}
+/* אסימוני מילות מספר, בלי ו׳ החיבור בראש מילה */
+function heTok(s){
+  return nzs(s).split(' ').filter(Boolean).map(function(t){ return t.length>1 ? t.replace(/^ו/,'') : t });
+}
+/* כתיב מלא מול חסר — ״שלוש״/״שלש״, ״עשרים״/״עשרם״ */
+function mater(t){ return String(t).replace(/[יו]/g,'') }
+function squash(s){ return mater(heTok(s).join('')) }
+/* אותו *שלד* של מספר: אותו מספר אסימונים, וכל אסימון מתאר את אותו ערך.
+   זה מה שמבדיל שגיאת כתיב מ״מספר אחר״ — ״תשעים ושלוש״ מול ״שלוש מאות
+   ותשעים״ נבדלים במספר האסימונים ולכן לעולם לא ייחשבו שגיאת כתיב. */
+function sameSkel(a,b){
+  var A=heTok(a), B=heTok(b);
+  if(A.length!==B.length || !A.length) return false;
+  for(var i=0;i<A.length;i++){
+    if(A[i]===B[i]) continue;
+    if(mater(A[i])===mater(B[i])) continue;
+    /* אות אחת שהוחלפה/נשמטה בתוך מילה ארוכה — טעות הקלדה, לא מספר אחר */
+    if(A[i].length>=3 && B[i].length>=3 && lev(A[i],B[i])<=1) continue;
+    return false;
+  }
+  return true;
 }
 function digits(s){return String(s==null?'':s).replace(/[^\d]/g,'')}
 function isNum(s){return /^\s*\d+\s*$/.test(String(s==null?'':s))}
@@ -591,17 +652,24 @@ function addSlot(o){
   o.scored = (o.scored !== false);
   if(!o.write && o.el) o.write = function(v){ o.el.value = v };
   if(!o.label) o.label = '';
+  /* מיומנות לצורך הדוח להורים — ״במה הוא חלש יותר מהשאר״. ברירת המחדל
+     היא של השאלה, ושורת ״במילים״ נושאת מיומנות משלה גם כשהיא יושבת
+     בתוך שאלה אחרת, כי זה בדיוק החתך שיעל ביקשה לראות. */
+  if(!o.skill) o.skill = o.q.skill || 'כללי';
   SLOTS.push(o); o.q._slots.push(o);
   return o;
 }
 
 /* ---------- progress, kept in this browser ---------- */
 var SKEY = 'mivne-asroni-v2';
+/* שלושה ניסיונות לשורה = שני תיקונים. יעל, 2.12: ״גור יכול לתקן סעיף
+   פעמיים, אחרי הניסיון השלישי זה נרשם כטעות.״ */
+var MAXTRY = 3;
 function saveProgress(){
   try{
     var data = SLOTS.map(function(s){
       return {v:s.read(), t:s.tries, l:s.locked?1:0, lok:s.lockedOk?1:0, g:s.got, f:s.firstOk?1:0,
-              w:s.why, sn:s.spellNote, fh:s.failHtml, rs:s.q._reset?1:0};
+              w:s.why, sn:s.spellNote, fh:s.failHtml};
     });
     localStorage.setItem(SKEY, JSON.stringify({at:Date.now(), d:data}));
   }catch(e){}
@@ -620,14 +688,15 @@ function loadProgress(){
     /* `lok` נוסף ב-2.12. במצב שמור ישן הוא חסר, ואז מסיקים אותו —
        לא מדויק לשורה לא-מנוקדת שמתה, אבל זה מצב של פתיחה אחת. */
     s.lockedOk = (d.lok!=null) ? !!d.lok : (s.locked && (s.got>0 || !s.scored));
-    if(d.rs) s.q._reset=true;
     s.why=d.w||''; s.spellNote=d.sn||''; s.failHtml=d.fh||'';
     s.last = s.tries ? s.read() : null;
     if(s.el){
       s.el.className = String(s.el.className).replace(/ ?(good|wrong|half|active)/g,'');
-      if(s.locked){ s.el.className += (s.got>0 ? (s.spellNote?' half':' good') : ' wrong'); s.el.disabled = true }
+      /* שגיאת כתיב היא ✓ מלא, ולכן ירוק כמו כל תשובה נכונה */
+      if(s.locked){ s.el.className += (s.lockedOk ? ' good' : ' wrong'); s.el.disabled = true }
       else if(s.tries) s.el.className += ' wrong';
     }
+    if(s.locked && !s.lockedOk) showSol(s);
   });
   QL.forEach(function(q){
     /* גם מצב ששמור מאתמול נבדק מחדש: ✓ שהתיישן בגרסה הקודמת של הדף
@@ -839,10 +908,26 @@ var LRN = (function(){
       rd.pts=t.pts; rd.first=t.first; rd.got=Math.round(t.got*10)/10;
       rd.qdone=qdone; rd.qtotal=qtotal; bump(rd); write();
     },
-    done: function(){
-      var rd=cur(); if(!rd || rd.end) return;
-      rd.t1=Date.now(); rd.end='done'; bump(rd);
+    /* ---- איפוס שאלה או שורה ----
+       🔴 האיפוס מוחק את מצב התצוגה של גור, אבל **לא** את היומן. יעל,
+       2.12: ״הכל נרשם ב-local storage ואז כשהוא בסוף מחליט לשלוח אני
+       מקבלת סטטיסטיקה אמיתית.״ ולכן האיפוס עצמו הוא אירוע ביומן, וכך
+       הדוח יודע לומר ״נפתר אחרי 5 ניסיונות ו-2 איפוסים״ גם כשהמסך
+       מראה לגור 100 נקי. */
+    wipe: function(q, scope, list){
+      var rd=ensure();
+      if(!rd.qs[q.id]) rd.qs[q.id]=txt(q.title).slice(0,120);
+      rd.ev.push({s:q.id+'#rst', l:(scope==='row'?'איפוס שורה':'איפוס שאלה'),
+                  v:'', ok:0, rst:1, n:(list?list.length:0), at:Date.now()});
+      mark();
+    },
+    /* הסבב הפתוח, לקריאה בלבד — הדוח נבנה ממנו ולא ממצב המסך */
+    round: function(){ return cur() },
+    done: function(how){
+      var rd=cur(); if(!rd || rd.end) return rd;
+      rd.t1=Date.now(); rd.end=how||'done'; bump(rd);
       load().curId=null; write(); flush();
+      return rd;
     },
     /* ״שלח להורים״ — הנתונים כבר אצל יעל, ולכן זה סימון ולא העברה */
     sent: function(){
@@ -907,7 +992,8 @@ function paintGroups(q){
     var spell=mine.filter(function(s){ return s.locked && s.spellNote });
     var allOk=mine.every(function(s){ return s.locked && (s.got>0 || !s.scored) });
     if(g.mark){
-      if(allOk) { g.mark.className='rmark '+(spell.length?'half':'ok'); g.mark.textContent=spell.length?'½':'✓' }
+      /* שגיאת כתיב מקבלת ✓ ירוק מלא — ההערה עליה יושבת ברמז שמתחת */
+      if(allOk) { g.mark.className='rmark ok'; g.mark.textContent='✓' }
       else if(openBad.length||dead.length||pend.length){ g.mark.className='rmark bad'; g.mark.textContent='✗' }
       else { g.mark.className='rmark'; g.mark.textContent='' }
     }
@@ -977,6 +1063,7 @@ function releaseStale(q){
       s.el.disabled=false;
       s.el.className=String(s.el.className).replace(/ ?(good|wrong|half)/g,'');
     }
+    hideSol(s);
     n++;
   });
   if(!n) return 0;
@@ -1013,18 +1100,39 @@ function reopenCard(q){
    שמילא הכול. ולחיצה אחת רק *שואלת* — ניקוי סעיף מלא הוא אובדן עבודה
    אמיתי, וזה בדיוק ההיגיון של האיפוס הגדול.
    ============================================================ */
+/* ---------- התשובה הנכונה, בשדה עצמו ----------
+   יעל, 2.12: להציג את התשובה הנכונה בשדה או מיד לידו, ולא רק ✗.
+   ולכן שורה שננעלה כטעות מקבלת ״גלולה״ קטנה צמוד לתיבה. הרמז שמתחת
+   לשורה ממשיך להראות *מה* בדיוק היה שגוי (diffLine מסמן את ההבדל). */
+function solText(s){ return s.solFn ? (s.solFn()||'') : (s.sol||'') }
+function showSol(s){
+  if(!s.el) return;
+  var t=solText(s); if(!t) return;
+  if(!s._solChip){
+    s._solChip=el('span','solchip','');
+    if(s.el.parentNode) s.el.parentNode.insertBefore(s._solChip, s.el.nextSibling);
+  }
+  s._solChip.innerHTML='הנכון: <b>'+esc(t)+'</b>';
+  s._solChip.hidden=false;
+}
+function hideSol(s){ if(s._solChip){ s._solChip.hidden=true; s._solChip.innerHTML='' } }
+
 function qChecked(q){ return q._slots.some(function(s){ return s.tries || s.locked }) }
 function qTouched(q){
   return q._slots.some(function(s){
     return s.tries || s.locked || String(s.read()).replace(/\|$/,'').trim();
   });
 }
-function qReset(q){
-  /* ניקוי של סעיף שכבר נבדק הוא תיקון, ולכן מכאן ואילך שורות הסעיף
-     שוות חצי נקודה. בלי זה היה אפשר לקרוא את התשובה ברמז, לנקות,
-     ולהקליד אותה מחדש ״בניסיון ראשון״ לנקודה מלאה. */
-  if(qChecked(q)) q._reset=true;
-  q._slots.forEach(function(s){
+/* 🔴 האיפוס מנקה **הכול** מבחינת גור, כולל מונה הניסיונות — כלומר שני
+   התיקונים חוזרים מאפס. יעל, 2.12: ״אצלי נשמר שהוא טעה ואז איפס ואז
+   צדק.״ ולכן אין כאן שום עונש שנשאר אחרי ניקוי, ואין הגבלה על מספר
+   האיפוסים — גם לא אחרי שהשורה ננעלה כטעות. זו אפליקציית תרגול,
+   והמטרה שיחזור עד שידע.
+   ⚠️ מה שכן נשמר הוא **היומן**: כל ניסיון וכל איפוס נרשמים ב-LRN ולא
+   נמחקים לעולם, והדוח להורים נבנה ממנו ולא ממצב המסך. כך הציון שגור
+   רואה נקי, ויעל עדיין רואה כמה פעמים זה לקח. */
+function resetSlots(q, list, scope){
+  list.forEach(function(s){
     s.tries=0; s.locked=false; s.lockedOk=false; s.got=0; s.firstOk=false;
     s.last=null; s.why=''; s.spellNote=''; s.failHtml=''; s.pending=false;
     if(s.write) s.write('');
@@ -1033,30 +1141,32 @@ function qReset(q){
       s.el.disabled=false;
       s.el.className=String(s.el.className).replace(/ ?(good|wrong|half|active)/g,'');
     }
+    hideSol(s);
   });
+  try{ LRN.wipe(q, scope, list) }catch(e){}
   reopenCard(q);
   paintGroups(q);
   setActive(q, firstOpen(q));
   paintBar();
 }
+function qReset(q){ resetSlots(q, q._slots, 'q') }
+function rowReset(q, g){
+  resetSlots(q, q._slots.filter(function(s){ return s.group===g }), 'row');
+}
 function wireQrst(q){
   var btn=q._ui.rst, ask=q._ui.rstAsk, t=null;
   function calm(){
     if(t){ clearTimeout(t); t=null }
-    btn.className='qrst'; btn.textContent='↺ לנקות את הסעיף';
+    btn.className='qrst'; btn.textContent='↺ לנקות את השאלה';
     btn._armed=false; ask.hidden=true; ask.innerHTML='';
   }
   btn.addEventListener('click',function(){
     if(btn._armed){ calm(); qReset(q); return }
     btn._armed=true;
     btn.className='qrst arm'; btn.textContent='בטוח? לחצו שוב';
-    ask.innerHTML =
-      (qTouched(q)
-        ? 'כל התיבות בסעיף הזה יתרוקנו ואפשר יהיה להתחיל אותו מחדש. <b>שאר השאלות לא ייגעו.</b>'
-        : 'הסעיף הזה עוד ריק — אין כאן מה לנקות.') +
-      (qChecked(q)
-        ? '<br>הסעיף כבר נבדק, ולכן שורות שתענה בו שוב שוות <b>חצי נקודה</b> — כמו כל תיקון.'
-        : '');
+    ask.innerHTML = qTouched(q)
+      ? 'כל התיבות בשאלה הזאת יתרוקנו ואפשר להתחיל אותה מחדש, <b>עם כל הניסיונות מחדש</b>. שאר השאלות לא ייגעו.'
+      : 'השאלה הזאת עוד ריקה — אין כאן מה לנקות.';
     ask.hidden=false;
     t=setTimeout(calm, 9000);     /* שאלה שנשארה פתוחה נסגרת לבד */
   });
@@ -1068,7 +1178,11 @@ function paintBar(){
   document.getElementById('doneTxt').textContent=done+' מתוך '+QL.length+' שאלות';
   saveProgress();
   LRN.tally(t, done, QL.length);
-  if(done===QL.length && QL.length) showResult();
+  /* 🔴 אין יותר פתיחה אוטומטית של לוח התוצאות. יעל, 2.12: ״צריך
+     להיות לו בסוף להגשה״ — גור מחליט מתי סיים, וממשיך לתקן ולנקות
+     כמה שהוא רוצה עד אז. כשהכול מלא הכפתור רק מודגש. */
+  var sw=document.getElementById('submitWrap');
+  if(sw) sw.className='wrap'+(done===QL.length && QL.length?' ready':'');
 }
 function onCheck(q){
   /* 🔴 לפני הכול — לשחרר ✓ שכבר איננו נכון.
@@ -1077,19 +1191,18 @@ function onCheck(q){
   releaseStale(q);
   if(qDone(q)) return;
   var open=q._slots.filter(function(s){ return !s.locked });
+  /* 🔴 יעל, 2.12: ״בדוק״ בודק את מה שכבר מולא, גם כשלא הכול מלא.
+     קודם לחיצה עם שורה ריקה אחת נבלעה לגמרי ושום דבר לא נבדק. עכשיו
+     השורות הריקות פשוט מדולגות — לא נשפטות, לא נספרות כניסיון ולא
+     ננעלות — ומספרן נאמר בסוף במפורש. */
   var gaps=open.filter(isEmpty);
-  if(gaps.length){
-    say(q,'hint','רגע — יש שורות ריקות','נשארו <b>'+gaps.length+'</b> שדות למלא. <b>זה לא נחשב ניסיון</b>, אפשר בשקט להשלים ואז ללחוץ בדוק.');
-    setMark(q,'','');
-    if(gaps[0].el) focusInput(q, gaps[0].el);
-    return;
-  }
   if(q.pre){ var pre=q.pre(q); if(pre){ say(q,'hint','רגע',pre); setMark(q,'',''); return } }
 
   var ctx={vals:q._slots.map(function(s){ return s.read() })};
-  var touched=0;
+  var touched=0, died=0;
   open.forEach(function(s){
     s.pending=false;
+    if(isEmpty(s)) return;                                   /* ריק — מדולג */
     if(s.tries>0 && s.read()===s.last){ s.pending=true; return }
     touched++;
     var r=s.ev(ctx,q);
@@ -1100,21 +1213,21 @@ function onCheck(q){
     LRN.att(q, s, q._slots.indexOf(s), r);
     s.last=s.read();
     if(r.ok){
-      /* `!q._reset` — סעיף שנוקה אחרי שכבר נבדק נחשב תיקון, ולכן
-         שווה חצי נקודה בדיוק כמו תיקון בניסיון שני. בלי זה אפשר היה
-         לראות את התשובה הנכונה ברמז, לנקות את הסעיף, ולהקליד אותה
-         מחדש ״בניסיון ראשון״ לנקודה מלאה. */
-      if(s.tries===0 && !r.half && !q._reset){ s.firstOk=true; s.got=s.scored?1:0 }
+      /* שגיאת כתיב היא ✓ מלא ולא חצי — ״מתמטית צדק אז מקבל וי״.
+         מה שעולה חצי נקודה הוא תיקון, כלומר ניסיון שני ומעלה. */
+      if(s.tries===0){ s.firstOk=true; s.got=s.scored?1:0 }
       else s.got=s.scored?0.5:0;
-      s.locked=true; s.lockedOk=true; s.why=''; s.spellNote=r.half?(r.note||''):'';
-      if(s.el){ s.el.className=String(s.el.className).replace(/ ?(good|wrong|half|active)/g,'')+(r.half?' half':' good'); s.el.disabled=true }
+      s.locked=true; s.lockedOk=true; s.why=''; s.spellNote=r.spell?(r.note||''):'';
+      if(s.el){ s.el.className=String(s.el.className).replace(/ ?(good|wrong|half|active)/g,'')+' good'; s.el.disabled=true }
     }else{
       s.why=r.why||''; s.tries++;
       if(s.el) s.el.className=String(s.el.className).replace(/ ?(good|wrong|half)/g,'')+' wrong';
-      if(s.tries>=2){
-        s.got=0; s.locked=true; s.lockedOk=false;
+      /* שלושה ניסיונות = שני תיקונים, לפי בקשת יעל */
+      if(s.tries>=MAXTRY){
+        s.got=0; s.locked=true; s.lockedOk=false; died++;
         s.failHtml=s.failFn?s.failFn(s.read()):(s.sol?'הנכון: <b>'+esc(s.sol)+'</b>':'');
         if(s.el) s.el.disabled=true;
+        showSol(s);
       }
     }
   });
@@ -1126,25 +1239,37 @@ function onCheck(q){
   var mine=q._slots.filter(function(s){ return s.scored });
   var got=mine.reduce(function(a,s){ return a+s.got },0), pts=mine.length;
 
+  /* 🔴 הטון כאן הוא של יעל: ״בתחושה שלו הוא מצליח.״ ולכן אין מונה
+     כישלונות, אין ״טעית פעמיים״, והניסוח תמיד קדימה — כמה ניסיונות
+     *נשארו*, ולא כמה כבר נשרפו. */
+  var gapTxt = gaps.length ? '<div style="margin-bottom:7px">עוד <b>'+gaps.length+'</b> '+
+      (gaps.length===1?'שורה שעוד לא מילאת':'שורות שעוד לא מילאת')+' — מה שמילאת כבר נבדק.</div>' : '';
+  var softTxt = died ? '<div style="margin-bottom:7px"><b>לא נורא, זה לא המבחן :)</b> '+
+      'התשובה הנכונה מופיעה ליד השורה — אפשר להציץ, ואם בא לך לנסות שוב יש ↺ ליד השורה.</div>' : '';
+
   if(!touched && pend.length){
-    say(q,'hint','עוד לא תיקנת','יש <b>'+pend.length+'</b> שורות שעוד לא שינית מאז הבדיקה הקודמת. <b>זה לא נחשב ניסיון</b> — תקן אותן ואז לחץ בדוק שוב.');
-    setMark(q,'ממתין לתיקון','half'); paintBar(); return;
+    say(q,'hint','כמעט', gapTxt+'יש <b>'+pend.length+'</b> '+(pend.length===1?'שורה':'שורות')+
+      ' שעוד לא שינית מאז הבדיקה. <b>זה לא נחשב ניסיון</b> — אפשר לשנות וללחוץ בדוק שוב.');
+    setMark(q, gaps.length?('נשארו '+gaps.length):'ממתין לשינוי','half'); paintBar(); return;
   }
   if(!stillOpen.length){
     q._ui.card.className='q '+(got===pts?'ok':(got>0?'':'bad'));
     setMark(q,(got===pts?'✓ ':'')+(Math.round(got*10)/10)+' מתוך '+pts+' נק׳', got===pts?'ok':(got>0?'half':'bad'));
-    if(q.afterTxt) say(q,'sol','', q.afterTxt); else q._ui.note.innerHTML='';
+    if(softTxt || q.afterTxt) say(q,'sol','', softTxt+(q.afterTxt||''));
+    else q._ui.note.innerHTML='';
     q._ui.btn.disabled=true;
     if(q.lockExtras) q.lockExtras();
     paintBar(); return;
   }
-  q._ui.card.className='q bad';
-  var okCount=q._slots.filter(function(s){ return s.locked && s.got>0 }).length;
-  setMark(q, okCount?(okCount+' נכונות · '+stillOpen.length+' לתיקון'):'עוד ניסיון אחד','bad');
-  say(q,'hint','🤔 כמעט. בוא נבדוק יחד',
-    (okCount?'<div style="margin-bottom:7px"><b>'+okCount+'</b> שורות כבר נכונות ונסגרו — נשאר רק מה שמסומן ב‑✗.</div>':'')+
-    (pend.length?'<div style="margin-bottom:7px">'+pend.length+' מהן עוד לא שינית. <b>שורה שלא תיקנת לא נסגרת.</b></div>':'')+
-    q.hint+'<div style="margin-top:8px; font-weight:700">כל שורה שתתקן עכשיו שווה חצי נקודה.</div>');
+  var okCount=q._slots.filter(function(s){ return s.locked && s.lockedOk }).length;
+  var fixable=stillOpen.filter(function(s){ return !isEmpty(s) }).length;
+  q._ui.card.className='q'+(fixable?' bad':'');
+  setMark(q, okCount?(okCount+' נכונות'+(fixable?' · '+fixable+' לתיקון':'')):(gaps.length?('נשארו '+gaps.length):'עוד ניסיון'),
+    fixable?'bad':'half');
+  say(q,'hint', fixable?'🤔 כמעט. בוא נבדוק יחד':'מה שמילאת נבדק',
+    softTxt+gapTxt+
+    (okCount?'<div style="margin-bottom:7px"><b>'+okCount+'</b> '+(okCount===1?'שורה כבר נכונה':'שורות כבר נכונות')+' ונסגרו.</div>':'')+
+    (fixable?q.hint+'<div style="margin-top:8px; font-weight:700">יש לך עוד ניסיון — שורה שתתקן עכשיו שווה חצי נקודה.</div>':''));
   paintBar();
 }
 
@@ -1175,8 +1300,18 @@ function mkRow(parent,labelHtml){
   parent.appendChild(r);
   return {row:r, g:{mark:null, hint:null}};
 }
-function finishRow(m){
+/* יעל, 2.12: ״כל סעיף כל שאלה ניתנת לאיפוס ומילוי מחדש״ — ולכן לכל
+   שורה יש ↺ משלה, לצד ↺ של השאלה כולה שבראש הכרטיס. שורה אחת זולה
+   למלא מחדש, ולכן כאן בלי אישור כפול: לחיצה אחת מנקה את השורה. */
+function finishRow(m, q){
   m.g.mark=el('span','rmark',''); m.row.appendChild(m.g.mark);
+  if(q){
+    var r=el('button','rrst','↺'); r.type='button';
+    r.title='לנקות את השורה הזאת ולמלא מחדש';
+    r.setAttribute('aria-label','לנקות את השורה הזאת');
+    r.addEventListener('click',function(){ rowReset(q, m.g) });
+    m.row.appendChild(r);
+  }
   m.g.hint=el('div','rhint',''); m.g.hint.hidden=true; m.row.appendChild(m.g.hint);
 }
 /* clickable digits: they type into whichever box is selected right now */
@@ -1255,16 +1390,40 @@ function rowHint(it, v, isW){
   if(Math.abs(+v-+it.a)===10||Math.abs(+v-+it.a)===100) return 'קרוב מאוד — <b>טעית במקום אחד</b> בדיוק.';
   return 'לא זה. <b>פרק את המספר לחלקים</b> — כמה מאות, כמה עשרות, כמה אחדות — וכתוב ספרה לכל מקום.';
 }
-/* a words answer: exact, a spelling slip (half), or wrong */
+/* ============================================================
+   תשובה במילים: מדויקת · שגיאת כתיב · או מספר אחר
+   ============================================================
+   יעל, 2.12: ״אם זו שגיאת כתיב זו לא טעות! רק לסמן לו שהוא טעה בכתיב
+   אבל מתמטית צדק אז מקבל וי על הסעיף הזה.״
+
+   ולכן ההשוואה היא בשלוש מדרגות, ולא מרחק עריכה על המחרוזת כולה:
+   1. זהות אחרי נרמול קל ➜ נכון, בלי הערה בכלל.
+   2. אותו מספר בכתיב אחר ➜ **✓ מלא** + הערת כתיב חביבה.
+      נבדק בשתי דרכים: הדבקת האסימונים בלי ו׳ ובלי אימות קריאה
+      (תופס רווח חסר ו״שלוש״/״שלש״), ושוויון שלד אסימון-אסימון.
+   3. אחרת ➜ מספר אחר, כלומר טעות.
+
+   🔴 וזה בדיוק מה שמפריד את שגיאת הכתיב מהבאג המקורי: 390 מול
+   ״תשעים ושלוש״ נבדלים במספר האסימונים (שלושה מול שניים) ובשלד,
+   ולכן הם יוצאים טעות ולא כתיב — כמו שצריך. */
 function judgeWords(v, list){
+  if(!String(v).trim()) return {ok:false, best:list[0]};
   if(list.some(function(x){ return nz(x)===nz(v) })) return {ok:true};
+  var spelled=null;
+  for(var i=0;i<list.length && !spelled;i++){
+    if(squash(list[i])===squash(v) || sameSkel(list[i],v)) spelled=list[i];
+  }
   var best=null, bd=99;
   list.forEach(function(x){ var d=lev(nz(v), nz(x)); if(d<bd){ bd=d; best=x } });
-  var lim = nz(best).length<=12 ? 1 : 2;
-  if(bd>0 && bd<=lim && !digits(v)){
-    var dp=diffPair(v,best);
-    return {ok:true, half:true,
-      note:'<b>המספר נכון — האיות לא.</b> כתבת <span class="w">'+dp.a+'</span> והנכון הוא <b>'+dp.b+'</b>. חצי נקודה.'};
+  if(!spelled && !digits(v)){
+    /* נפילה אחורה: טעות הקלדה שלא נתפסה בשלד (למשל אות כפולה) */
+    var lim = nz(best).length<=12 ? 1 : 2;
+    if(bd>0 && bd<=lim) spelled=best;
+  }
+  if(spelled && !digits(v)){
+    var dp=diffPair(nzs(v), nzs(spelled));
+    return {ok:true, spell:true,
+      note:'<b>מתמטית צדקת ✓</b> רק הכתיב — כתבת <span class="w">'+dp.a+'</span>, וככה כותבים: <b>'+dp.b+'</b>'};
   }
   return {ok:false, best:best};
 }
@@ -1391,7 +1550,7 @@ function buildItems(q, items){
     }
     (pack||m.row).appendChild(inp);
     if(pack && it.suf) pack.appendChild(el('b','expr', it.suf));
-    finishRow(m);
+    finishRow(m, q);
     if(isFree){
       addSlot({q:q, el:inp, group:m.g, read:reader(inp), scored:false, label:txt(it.l), sol:'',
         ev:function(){ return {ok:String(inp.value).trim().length>0, why:'כתבו כאן את ההסבר שלכם — כל ניסוח סביר מתקבל, והוא לא נספר לציון.'} }});
@@ -1424,7 +1583,7 @@ function buildCards(q){
       var nIn=mkInput('num'), wIn=mkInput('wide');
       wIn.setAttribute('inputmode','text'); wIn.placeholder='המספר במילים';
       m.row.appendChild(nIn); m.row.appendChild(wIn);
-      finishRow(m);
+      finishRow(m, q);
       addSlot({q:q, el:nIn, group:m.g, read:reader(nIn), sol:'', label:'מספר '+(idx+1),
         failFn:function(){ return 'האפשרויות כאן: <b>'+q.pool.join(' · ')+'</b>' },
         ev:function(ctx){
@@ -1464,7 +1623,7 @@ function buildSeq(q){
       else strip.appendChild(el('span','fix',String(c)));
     });
     m.row.appendChild(strip);
-    finishRow(m);
+    finishRow(m, q);
     var known=s.cells.filter(function(c){ return c!==null });
     var step=known.length>1?(known[1]-known[0]):10;
     var full=function(){ var k=0; return s.cells.map(function(c){ return c===null?'<b>'+s.ans[k++]+'</b>':c }).join(' · ') };
@@ -1497,7 +1656,7 @@ function buildChoice(q){
     });
     chips.appendChild(b);
   });
-  m.row.appendChild(chips); finishRow(m);
+  m.row.appendChild(chips); finishRow(m, q);
   function rd(){ var s=chips.querySelector('.chip[aria-pressed="true"]'); return s?s.dataset.v:'' }
   /* ערך ריק מנקה את כל הגלולות — זה מה שמאפשר לניקוי הסעיף לבטל בחירה */
   function wr(v){
@@ -1525,7 +1684,7 @@ function buildAsc(q){
     if(i) strip.appendChild(el('span','sep','&lt;'));
     var inp=mkInput('',96); strip.appendChild(inp); inputs.push(inp);
   }
-  m.row.appendChild(strip); finishRow(m);
+  m.row.appendChild(strip); finishRow(m, q);
   inputs.forEach(function(inp,idx){
     addSlot({q:q, el:inp, group:m.g, read:reader(inp), sol:'', label:'מספר '+(idx+1),
       failFn:function(){ return 'למשל: <b>20578 &lt; 25078 &lt; 70258 &lt; 80257</b> — כל ארבעה מספרים חוקיים בסדר עולה נכונים.' },
@@ -1548,7 +1707,7 @@ function buildId(q){
   var ab=el('div'); ab.innerHTML='<img class="art part-art" src="abacus.png" alt="חשבונייה בת חמישה מוטות">'; q._ui.body.appendChild(ab);
   var rows=el('div','rows');
   var m0=mkRow(rows,'<b>המספר שבחרתי</b>');
-  var pick=mkInput('num'); m0.row.appendChild(pick); finishRow(m0);
+  var pick=mkInput('num'); m0.row.appendChild(pick); finishRow(m0, q);
   function pickVal(){ return String(pick.value).trim() }
   function validPick(){
     var v=pickVal();
@@ -1561,7 +1720,7 @@ function buildId(q){
   q.pre=function(){ return validPick()?'':'המספר שבחרת למעלה עדיין לא חוקי — חמש ספרות מתוך 8, 2, 0, 5, 7, כל אחת פעם אחת, ולא מתחיל ב‑0. <b>זה לא נחשב ניסיון.</b>' };
 
   var mw=mkRow(rows,'השם במילים');
-  var wIn=mkInput('wide'); wIn.setAttribute('inputmode','text'); mw.row.appendChild(wIn); finishRow(mw);
+  var wIn=mkInput('wide'); wIn.setAttribute('inputmode','text'); mw.row.appendChild(wIn); finishRow(mw, q);
   addSlot({q:q, el:wIn, group:mw.g, read:reader(wIn), sol:'', label:'השם במילים',
     failFn:function(v){ return validPick()?diffLine(v, heMain(+pickVal())):'' },
     ev:function(){
@@ -1571,7 +1730,7 @@ function buildId(q){
     }});
 
   var md=mkRow(rows,'מספר הספרות');
-  var dIn=mkInput('num'); md.row.appendChild(dIn); finishRow(md);
+  var dIn=mkInput('num'); md.row.appendChild(dIn); finishRow(md, q);
   addSlot({q:q, el:dIn, group:md.g, read:reader(dIn), sol:'5', label:'מספר הספרות',
     failFn:function(v){ return diffLine(v,'5') },
     ev:function(){ var v=String(dIn.value).trim(); return {ok:isNum(v)&&+v===5, why:'סְפור כמה ספרות יש במספר שבחרת.'} }});
@@ -1587,7 +1746,7 @@ function buildId(q){
   var holder=el('div'); holder.style.flexBasis='100%'; holder.appendChild(tbl);
   m0.row.parentNode.appendChild(mt.row);
   mt.row.appendChild(holder);
-  finishRow(mt);
+  finishRow(mt, q);
   cells.forEach(function(inp,i){
     addSlot({q:q, el:inp, group:mt.g, read:reader(inp), sol:'', label:'חשבונייה · '+heads[i],
       failFn:function(){ return validPick()?('הנכון, מימין לשמאל: <b>'+String(+pickVal()).split('').reverse().join(' · ')+'</b>'):'' },
@@ -1602,7 +1761,7 @@ function buildId(q){
    ['המספר העוקב למספר שבחרת', function(n){ return n+1 }, 'המספר העוקב הוא המספר שבחרת <b>ועוד 1</b>.']
   ].forEach(function(t){
     var mm=mkRow(rows,t[0]);
-    var inp=mkInput('num'); mm.row.appendChild(inp); finishRow(mm);
+    var inp=mkInput('num'); mm.row.appendChild(inp); finishRow(mm, q);
     addSlot({q:q, el:inp, group:mm.g, read:reader(inp), sol:'', label:t[0],
       failFn:function(v){ return validPick()?diffLine(v, String(t[1](+pickVal()))):'' },
       ev:function(){
@@ -1624,7 +1783,7 @@ function buildId(q){
     });
     chips.appendChild(b);
   });
-  mp.row.appendChild(chips); finishRow(mp);
+  mp.row.appendChild(chips); finishRow(mp, q);
   function rdPar(){ var s=chips.querySelector('.chip[aria-pressed="true"]'); return s?s.dataset.par:'' }
   function wrPar(v){
     Array.prototype.forEach.call(chips.querySelectorAll('.chip'),function(x){ x.setAttribute('aria-pressed','false') });
@@ -1656,7 +1815,7 @@ function build4(q){
     strip.appendChild(el('span','fix','13 −'));
     var inp=mkInput('',70); strip.appendChild(inp);
     strip.appendChild(el('span','fix',t[1]));
-    m.row.appendChild(strip); finishRow(m);
+    m.row.appendChild(strip); finishRow(m, q);
     addSlot({q:q, el:inp, group:m.g, read:reader(inp), sol:'', label:t[0],
       failFn:function(){ return idx===0?'הנכון: <b>7</b>':'כל מספר <b>גדול מ‑7</b>, למשל 8 או 9 — ושונה מזה שבסעיף הקודם.' },
       ev:function(ctx){
@@ -1818,7 +1977,7 @@ function buildCoins(q){
   var mc=mkRow(rows,'חָשֵׁב :');
   var calc=mkInput('wide'); calc.setAttribute('inputmode','text'); calc.dataset.free='1';
   calc.placeholder='התרגיל שעשית';
-  mc.row.appendChild(calc); finishRow(mc);
+  mc.row.appendChild(calc); finishRow(mc, q);
   addSlot({q:q, el:calc, group:mc.g, read:reader(calc), sol:'50 − 34', label:'חשב',
     failFn:function(){ return 'התרגיל שמוביל לתשובה הוא <b dir="ltr">50 − 34</b>.' },
     ev:function(){
@@ -1830,7 +1989,7 @@ function buildCoins(q){
   var ma=mkRow(rows,'תשובה :');
   var chg=mkInput('num'); ma.row.appendChild(chg);
   ma.row.appendChild(el('span','unit','שקלים'));
-  finishRow(ma);
+  finishRow(ma, q);
   addSlot({q:q, el:chg, group:ma.g, read:reader(chg), sol:'16', label:'העודף',
     failFn:function(v){ return diffLine(v,'16') },
     ev:function(){
@@ -1863,7 +2022,7 @@ function buildCoins(q){
     var m=mkRow(rows2, null);
     var inp=mkInput('num'); m.row.appendChild(inp);
     m.row.appendChild(el('span','lbl','מטבעות של ' + (v===1?'שקל אחד':v+' שקלים') + (k<3?',':'.')));
-    finishRow(m);
+    finishRow(m, q);
     ins.push(inp);
     addSlot({q:q, el:inp, group:m.g, read:reader(inp), sol:'', scored:(v===1),
       label:'מטבעות של '+(v===1?'שקל אחד':v+' שקלים'),
@@ -1969,6 +2128,7 @@ function render(){
   loadProgress();
   var hasProgress = SLOTS.some(function(s){ return s.tries || s.locked || String(s.read()).trim() });
   document.getElementById('rstBtn').addEventListener('click',askReset);
+  document.getElementById('sendBtn').addEventListener('click',askSubmit);
   document.getElementById('rstNo').addEventListener('click',hideReset);
   document.getElementById('rstYes').addEventListener('click',doReset);
   LRN.boot(hasProgress);
@@ -2009,34 +2169,44 @@ function doReset(){
   setTimeout(function(){ clearProgress(); location.reload() }, 450);
 }
 function pct(x,t){ return t?Math.round(x/t*100):0 }
-function showResult(){
-  var t=totals(), first=pct(t.first,t.pts), fin=pct(t.got,t.pts);
-  document.getElementById('gradeFirst').textContent=first;
+
+/* ============================================================
+   הגשה
+   ============================================================
+   יעל, 2.12: ״צריך להיות לו בסוף להגשה״, ו״בתחושה שלו הוא מצליח״.
+   ולכן ההגשה היא החלטה של גור, היא לא נחסמת כשחסרות שורות, והמסך
+   שהוא רואה אחריה מראה **רק** את הציון שלו ומילה טובה. הדוח להורים
+   יושב מאחורי כפתור נפרד ודיסקרטי, ושום מילה על חולשה לא מופיעה
+   במסך שלו. */
+function emptyCount(){ return SLOTS.filter(function(s){ return s.scored && isEmpty(s) }).length }
+function askSubmit(){
+  var ask=document.getElementById('submitAsk');
+  var n=emptyCount();
+  if(!n || ask._armed){ ask._armed=false; ask.hidden=true; submitDrill(); return }
+  ask._armed=true;
+  ask.innerHTML='נשארו <b>'+n+'</b> '+(n===1?'שורה ריקה':'שורות ריקות')+'. להגיש בכל זאת? לחצו שוב על ההגשה.';
+  ask.hidden=false;
+  setTimeout(function(){ ask._armed=false; ask.hidden=true }, 9000);
+}
+function submitDrill(){
+  var rd=null;
+  try{ rd=LRN.round() }catch(e){}
+  showResult(rd);
+  try{ LRN.done('submit') }catch(e){}
+}
+function showResult(rd){
+  var t=totals(), fin=pct(t.got,t.pts);
   document.getElementById('gradeFinal').textContent=fin;
-  var half=Math.round((t.got-t.first)*2);
-  document.getElementById('fixLine').innerHTML = half
-    ? '<b>'+half+'</b> שורות נסגרו בחצי נקודה — תיקון בניסיון שני או איות שגוי בתשובה נכונה. זה ההפרש בין שני הציונים.'
-    : 'לא היו תיקונים — שני הציונים זהים.';
   var band,msg;
-  if(first>=95){ band='🏆 מעולה'; msg='כמעט הכול בניסיון ראשון. אתה מוכן למבחן.' }
-  else if(fin>=85){ band='🌟 טוב מאוד'; msg='שליטה יפה. הפער בין שני הציונים מראה בדיוק על מה כדאי לעבור שוב.' }
-  else if(fin>=70){ band='👍 טוב'; msg='הבסיס שם. חזור על השורות שקיבלו ✗ — ואז עשה את הדף שוב מההתחלה.' }
-  else if(fin>=55){ band='📘 כמעט'; msg='יש נושא אחד או שניים שצריך לחזור עליהם. הרמזים ליד כל שורה מראים איפה.' }
-  else{ band='💪 עוד סיבוב'; msg='זה חומר שנבנה שכבה על שכבה. קרא את הרמזים לאט, ואז התחל מחדש.' }
+  if(fin>=95){ band='🏆 מעולה'; msg='כמעט הכול נכון. אתה מוכן למבחן.' }
+  else if(fin>=85){ band='🌟 טוב מאוד'; msg='שליטה יפה בחומר. כל הכבוד.' }
+  else if(fin>=70){ band='👍 טוב'; msg='הבסיס שם, והגעת רחוק. שווה סיבוב נוסף על מה שהיה קשה.' }
+  else if(fin>=55){ band='📘 בדרך'; msg='עבדת יפה. יש נושא או שניים שכדאי לעבור עליהם שוב — והם מסומנים בדף.' }
+  else{ band='💪 עוד סיבוב'; msg='זה חומר שנבנה שכבה על שכבה, וכל סיבוב מוסיף. אפשר לנקות כל שאלה ולנסות שוב.' }
   document.getElementById('band').textContent=band;
   document.getElementById('rmsg').textContent=msg;
-  var bd=document.getElementById('bd'); bd.innerHTML='';
-  var head=el('div','bdhead');
-  head.innerHTML='<span>לפי חלקים</span><b>ראשון</b><b>סופי</b>';
-  bd.appendChild(head);
-  PARTS.forEach(function(p){
-    var f=0,g=0,tot=0;
-    p.qs.forEach(function(q){ q._slots.forEach(function(s){ if(!s.scored) return; tot++; f+=s.firstOk?1:0; g+=s.got }) });
-    var line=el('div');
-    line.innerHTML='<span>'+p.n+' · '+p.h+'</span><b>'+(Math.round(f*10)/10)+'/'+tot+'</b><b>'+(Math.round(g*10)/10)+'/'+tot+'</b>';
-    bd.appendChild(line);
-  });
-  var sum=buildSummary();
+  buildParentReport(rd);
+  var sum=buildSummary(rd);
   var box=document.getElementById('sumBox'); if(box) box.value=sum;
   var wa=document.getElementById('waBtn');
   if(wa){
@@ -2064,11 +2234,112 @@ function showResult(){
       }catch(e){ t.focus(); t.select(); done() }
     });
   }
-  LRN.done();
   var ag=document.getElementById('againBtn');
   if(ag && !ag._wired){ ag._wired=true; ag.addEventListener('click',askReset) }
+  var pb=document.getElementById('parentBtn');
+  if(pb && !pb._wired){
+    pb._wired=true;
+    pb.addEventListener('click',function(){
+      var box=document.getElementById('parentBox');
+      box.hidden=!box.hidden;
+      pb.textContent=box.hidden?'👩 לדוח להורים':'להסתיר את הדוח';
+      if(!box.hidden) box.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
   document.getElementById('result').hidden=false;
   document.getElementById('result').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ============================================================
+   הדוח להורים — נבנה מהיומן, לא ממצב המסך
+   ============================================================
+   🔴 זו הנקודה שמיישבת את דרישה 5 עם דרישה 7: האיפוס מנקה את מה שגור
+   רואה, ולכן מצב המסך אחרי שני איפוסים מראה 100 נקי. היומן לעומת זאת
+   הוא append-only ולא נמחק, ולכן הוא היחיד שיודע לומר ״נפתר אחרי 5
+   ניסיונות ו-2 איפוסים״. ולכן הדוח נקרא **רק** ממנו.
+   ⚠️ ומה שאי אפשר לדעת ממנו נאמר ככה ולא מומצא: שורה שגור מילא ולא
+   לחץ עליה ״בדוק״ אף פעם איננה ביומן כלל, ולכן היא נספרת ״לא נבדקה״. */
+function evStats(rd){
+  var by={}, resets={};
+  ((rd&&rd.ev)||[]).forEach(function(e){
+    var k=String(e.s||'');
+    if(e.rst){ var qid=k.split('#')[0]; resets[qid]=(resets[qid]||0)+1; return }
+    (by[k]=by[k]||[]).push(e);
+  });
+  return {by:by, resets:resets};
+}
+function slotStat(st, q, i, s){
+  var ev=st.by[q.id+'#'+i]||[];
+  var tries=ev.length, okAt=0, spell=0;
+  for(var j=0;j<ev.length;j++){ if(ev[j].ok){ okAt=j+1; spell=ev[j].h?1:0; break } }
+  var status = !tries ? 'לא נבדקה'
+    : okAt ? (spell?'נכונה · שגיאת כתיב':'נכונה')
+    : (s.locked ? 'שגויה' : 'עוד פתוחה');
+  return {tries:tries, okAt:okAt, spell:spell, status:status,
+          wrote:(ev.length?ev[ev.length-1].v:''), empty:isEmpty(s)};
+}
+function buildParentReport(rd){
+  var bd=document.getElementById('bd'); if(!bd) return;
+  var st=evStats(rd), t=totals();
+  var rows=[], skills={}, sum={ans:0, first:0, fixed:0, spell:0, wrong:0, empty:0, resets:0};
+  QL.forEach(function(q){
+    q._slots.forEach(function(s, i){
+      if(!s.scored) return;
+      var d=slotStat(st, q, i, s);
+      rows.push({q:q, s:s, d:d});
+      if(!d.tries && d.empty) sum.empty++;
+      else{
+        sum.ans++;
+        if(!d.okAt) sum.wrong++;
+        else{
+          if(d.spell) sum.spell++;
+          if(d.okAt===1 && !d.spell) sum.first++;
+          else if(d.okAt>1) sum.fixed++;
+        }
+      }
+      var sk = skills[s.skill] || (skills[s.skill]={label:s.skill, n:0, ok:0, tries:0, spell:0});
+      sk.n++; sk.ok += d.okAt?1:0; sk.tries += d.tries; sk.spell += d.spell;
+    });
+    sum.resets += st.resets[q.id]||0;
+  });
+  var list=Object.keys(skills).map(function(k){
+    var s=skills[k];
+    s.rate = s.n ? s.ok/s.n : 0;
+    s.avg  = s.n ? s.tries/s.n : 0;
+    return s;
+  }).sort(function(a,b){ return a.rate-b.rate || b.avg-a.avg });
+
+  bd.innerHTML='';
+  var head=el('div','bdhead'); head.innerHTML='<span>סיכום</span><b></b><b></b>'; bd.appendChild(head);
+  function line(a,b,c){ var d=el('div'); d.innerHTML='<span>'+a+'</span><b>'+(b==null?'':b)+'</b><b>'+(c==null?'':c)+'</b>'; bd.appendChild(d) }
+  line('הציון הסופי', pct(t.got,t.pts), (Math.round(t.got*10)/10)+'/'+t.pts);
+  line('שורות שנענו', sum.ans, 'מתוך '+(sum.ans+sum.empty));
+  line('נכון בניסיון ראשון', sum.first);
+  line('נכון אחרי תיקון', sum.fixed);
+  line('נכון עם שגיאת כתיב בלבד', sum.spell);
+  line('שגוי', sum.wrong);
+  line('נשאר ריק', sum.empty);
+  line('איפוסים', sum.resets);
+  if(rd && rd.t0) line('זמן מהניסיון הראשון', Math.max(1,Math.round(((rd.t1||Date.now())-rd.t0)/60000))+' דק׳');
+
+  var h2=el('div','bdhead'); h2.innerHTML='<span>לפי סוג תרגיל — מהחלש לחזק</span><b>נכון</b><b>ניסיונות</b>'; bd.appendChild(h2);
+  list.forEach(function(s){
+    var thin = s.n<3 ? ' <i style="font-style:normal;color:var(--soft)">(מעט מדי שורות כדי להסיק)</i>' : '';
+    line(s.label+thin, s.ok+'/'+s.n, (Math.round(s.avg*10)/10));
+  });
+  var weak=list.filter(function(s){ return s.n>=3 });
+  if(weak.length>1){
+    var w=weak[0], g=weak[weak.length-1], p=el('div');
+    p.style.cssText='margin-top:10px; font-size:.9rem; line-height:1.55';
+    p.innerHTML='<b>הכי חלש:</b> '+esc(w.label)+' — '+w.ok+' מתוך '+w.n+' נכונות, בממוצע '+
+      (Math.round(w.avg*10)/10)+' ניסיונות.<br><b>הכי חזק:</b> '+esc(g.label)+' — '+g.ok+' מתוך '+g.n+
+      ' נכונות, בממוצע '+(Math.round(g.avg*10)/10)+' ניסיונות.';
+    bd.appendChild(p);
+  }else{
+    var p2=el('div'); p2.style.cssText='margin-top:10px; font-size:.9rem; color:var(--soft)';
+    p2.textContent='אין מספיק שורות שנבדקו כדי להשוות בין סוגי התרגילים.';
+    bd.appendChild(p2);
+  }
 }
 
 /* the whole thing in plain text — score, every row, and the right answer where he missed */
@@ -2080,26 +2351,36 @@ function fmtVal(s){
   }
   return v;
 }
-function buildSummary(){
-  var t=totals(), L=[];
-  L.push('📘 מבנה עשרוני — דף התרגול');
-  L.push('ציון אחרי הבדיקה: ' + pct(t.first,t.pts));
-  L.push('ציון אחרי התיקונים: ' + pct(t.got,t.pts));
-  L.push('(' + (Math.round(t.got*10)/10) + ' מתוך ' + t.pts + ' נקודות)');
+/* הדוח המלא כטקסט, להעתקה או לוואטסאפ. אותם נתונים בדיוק כמו הטבלה
+   שלמעלה, ומאותו מקור — היומן. */
+function buildSummary(rd){
+  var t=totals(), st=evStats(rd), L=[];
+  L.push('📘 מבנה עשרוני — דוח תרגול');
+  L.push('הציון הסופי: ' + pct(t.got,t.pts) + '  (' + (Math.round(t.got*10)/10) + ' מתוך ' + t.pts + ' נקודות)');
+  if(rd && rd.t0) L.push('זמן מהניסיון הראשון: ' + Math.max(1,Math.round(((rd.t1||Date.now())-rd.t0)/60000)) + ' דקות');
+  L.push('');
+  L.push('מקרא: מספר הניסיונות הוא כמה פעמים נבדקה השורה, כולל אחרי איפוס.');
+  L.push('שורה שלא נלחץ עליה ״בדוק״ אף פעם מסומנת ״לא נבדקה״.');
   L.push('');
   PARTS.forEach(function(p){
     L.push('━━ ' + p.n + ' · ' + p.h);
     p.qs.forEach(function(q){
       var mine=q._slots.filter(function(s){ return s.scored });
       var got=mine.reduce(function(a,s){ return a+s.got },0);
+      var rs=st.resets[q.id]||0;
       L.push('');
-      L.push(txt(q.title) + '  [' + (Math.round(got*10)/10) + '/' + mine.length + ']');
-      q._slots.forEach(function(s){
+      L.push(txt(q.title) + '  [' + (Math.round(got*10)/10) + '/' + mine.length + ']' +
+             (rs?('  · אופס ' + rs + ' פעמים'):''));
+      q._slots.forEach(function(s, i){
         if(!s.scored) return;
-        var icon = s.got===1 ? '✓' : (s.got>0 ? '½' : '✗');
-        var line = '  ' + icon + ' ' + (s.label ? s.label + ': ' : '') + fmtVal(s);
-        if(s.got===0 && s.failHtml) line += '  ← ' + txt(s.failHtml);
-        else if(s.spellNote) line += '  ← ' + txt(s.spellNote);
+        var d=slotStat(st, q, i, s);
+        var icon = d.okAt ? (d.spell?'✓כ':'✓') : (d.tries?'✗':'·');
+        var line = '  ' + icon + ' ' + (s.label ? s.label + ': ' : '') + (fmtVal(s)||'(ריק)');
+        line += '  [' + (d.tries?('ניסיונות: '+d.tries):'לא נבדקה') + ']';
+        var sol=solText(s);
+        if(!d.okAt && d.tries && sol) line += '  ← הנכון: ' + sol;
+        else if(!d.okAt && d.tries && s.failHtml) line += '  ← ' + txt(s.failHtml);
+        else if(d.spell && s.spellNote) line += '  ← ' + txt(s.spellNote);
         L.push(line);
       });
     });

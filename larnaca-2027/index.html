@@ -464,6 +464,33 @@ body.locked{overflow:hidden}
 }
 footer{padding-block:26px; text-align:center; font-size:.76rem; color:#6a6a74; line-height:1.9}
 footer a{color:#8a8a94}
+
+/* ── נגן הפתיחה ─────────────────────────────────────────────────────────── */
+#yt{position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; bottom:0; left:0; border:0}
+.jb{position:fixed; z-index:60; bottom:calc(14px + env(safe-area-inset-bottom,0px));
+    inset-inline-start:calc(14px + env(safe-area-inset-left,0px));
+    display:flex; align-items:center; gap:2px; padding:6px 8px 6px 6px;
+    background:rgba(19,19,23,.92); border:1px solid var(--line); border-radius:999px;
+    box-shadow:var(--shadow); backdrop-filter:blur(10px); max-width:min(92vw,330px)}
+.jb[hidden]{display:none !important}
+.jb button{appearance:none; background:transparent; border:0; color:var(--ink); cursor:pointer;
+    font:inherit; line-height:1; border-radius:999px; padding:7px; display:grid; place-items:center}
+.jb button:hover{background:#ffffff14}
+.jb .jp{background:var(--gold); color:#121214; width:34px; height:34px; font-size:.95rem; flex:0 0 auto}
+.jb .jp:hover{background:#ffdd6e}
+.jb .jnow{min-width:0; padding-inline:6px; display:flex; flex-direction:column; gap:1px; overflow:hidden}
+.jb .jlab{font-size:.58rem; letter-spacing:.09em; color:var(--soft); text-transform:uppercase; white-space:nowrap}
+.jb .jsong{font-size:.8rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.jb .jsep{width:1px; align-self:stretch; background:var(--line); margin-inline:3px}
+.jb a.jlink{color:var(--soft); padding:7px; border-radius:999px; display:grid; place-items:center; text-decoration:none}
+.jb a.jlink:hover{background:#ffffff14; color:var(--ink)}
+.jb.on .jbar{display:flex}
+.jbar{display:none; gap:2px; align-items:flex-end; height:13px; padding-inline:2px}
+.jbar i{width:2px; background:var(--gold); border-radius:1px; animation:eq .9s ease-in-out infinite}
+.jbar i:nth-child(2){animation-delay:.18s} .jbar i:nth-child(3){animation-delay:.36s}
+@keyframes eq{0%,100%{height:4px} 50%{height:13px}}
+@media (prefers-reduced-motion:reduce){ .jbar i{animation:none; height:8px} }
+@media (max-width:420px){ .jb .jsong{max-width:116px} }
 </style>
 </head>
 <body>
@@ -1530,6 +1557,138 @@ footer a{color:#8a8a94}
   });
 
   calc();
+})();
+</script>
+
+<!-- ── נגן הפתיחה: שיר אקראי מתוך עשרת הלהיטים ─────────────────────────── -->
+<div id="yt"></div>
+<div class="jb" id="jb" hidden>
+  <button class="jp" id="jplay" type="button" aria-label="לנגן">▶</button>
+  <div class="jbar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="jnow">
+    <span class="jlab">מתחממים ללרנקה</span>
+    <span class="jsong" id="jsong">—</span>
+  </div>
+  <span class="jsep"></span>
+  <button id="jmute" type="button" aria-label="להשתיק">🔊</button>
+  <a class="jlink" id="jsp" href="https://open.spotify.com/search/Robbie%20Williams"
+     target="_blank" rel="noopener" style="font-size:.62rem;font-weight:700">Spotify</a>
+  <a class="jlink" id="jyt" href="#" target="_blank" rel="noopener"
+     style="font-size:.62rem;font-weight:700">YouTube</a>
+</div>
+<script>
+(function(){
+  /* עשרת הלהיטים. כל מזהה אומת ב-1.12.2026 מול youtube.com/oembed —
+     הכותרת והערוץ חזרו robbiewilliamsvevo לכל אחד מהעשרה. לא לערוך מזהה
+     בלי לאמת אותו שוב באותה דרך; מזהה שגוי מנגן שיר אחר בלי להתריע. */
+  var TRACKS=[
+    {t:'Angels',               v:'luwAMFcc2f8'},
+    {t:'Feel',                 v:'iy4mXZN1Zzk'},
+    {t:'Rock DJ',              v:'BnO3nijfYmU'},
+    {t:'Let Me Entertain You', v:'ymPu2PdLW3I'},
+    {t:"She's The One",        v:'sVaRHJn_dgM'},
+    {t:'Millennium',           v:'xcWOviMI6Lk'},
+    {t:'Candy',                v:'gtOV7bp-gys'},
+    {t:'Supreme',              v:'ULTtWUZhD9c'},
+    {t:'Kids · עם קיילי',      v:'cvn6eYJh-0c'},
+    {t:'No Regrets',           v:'Uyb67x1C2Dg'}
+  ];
+  var LAST='rw.last', MUTE='rw.muted';
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k);
+                         localStorage.setItem(k,v); }catch(e){ return null; } }
+
+  /* הגרלה שלא חוזרת על השיר הקודם — ״כל פעם שיר אחר״ כפשוטו */
+  var prev=ls(LAST), pool=TRACKS.filter(function(x){ return x.v!==prev; });
+  if(!pool.length) pool=TRACKS;
+  var TR=pool[Math.floor(Math.random()*pool.length)];
+  ls(LAST,TR.v);
+
+  var jb=document.getElementById('jb'), song=document.getElementById('jsong'),
+      bPlay=document.getElementById('jplay'), bMute=document.getElementById('jmute');
+  song.textContent=TR.t;
+  document.getElementById('jyt').href='https://www.youtube.com/watch_videos?video_ids='+
+    TRACKS.map(function(x){return x.v;}).join(',');
+
+  /* מכבדים גם העדפת מערכת להפחתת תנועה/אוטומציה וגם בחירה קודמת להשתיק */
+  var muted = ls(MUTE)==='1';
+  var P=null, ready=false, playing=false, audible=false;
+  var lab=jb.querySelector('.jlab');
+
+  function paint(){
+    /* ״מנגן״ בלי קול זו שקר קטן: עד המגע הראשון הדפדפן מחזיק אותנו מושתקים,
+       ולכן הפס אומר ״לחצו לשמוע״ ולא מראה פסי אקולייזר מתנדנדים. */
+    var on = playing && !muted && audible;
+    jb.classList.toggle('on', on);
+    lab.textContent = muted ? 'מושתק' : (on ? 'מתחממים ללרנקה' : 'לחצו לשמוע');
+    bPlay.textContent = playing ? '❚❚' : '▶';
+    bPlay.setAttribute('aria-label', playing ? 'להשהות' : 'לנגן');
+    bMute.textContent = muted ? '🔇' : '🔊';
+    bMute.setAttribute('aria-label', muted ? 'להחזיר קול' : 'להשתיק');
+  }
+
+  function boot(){
+    P=new YT.Player('yt',{
+      videoId:TR.v, host:'https://www.youtube-nocookie.com',
+      playerVars:{autoplay:1,controls:0,disablekb:1,playsinline:1,rel:0,modestbranding:1},
+      events:{
+        onReady:function(){
+          ready=true;
+          /* דפדפנים מתירים הפעלה אוטומטית רק כשהיא מושתקת. לכן מתחילים
+             מושתק ומחזירים קול על המגע הראשון — זה המגע שהדפדפן דורש. */
+          try{ P.mute(); P.playVideo(); }catch(e){}
+          jb.hidden=false; paint();
+          if(!muted) armGesture();
+        },
+        onStateChange:function(e){
+          if(e.data===YT.PlayerState.PLAYING) playing=true;
+          else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED) playing=false;
+          paint();
+        },
+        onError:function(){ jb.hidden=true; }   /* קליפ חסום/הוסר — הדף לא נשבר */
+      }
+    });
+  }
+
+  function armGesture(){
+    var go=function(){
+      off();
+      if(muted||!ready) return;
+      try{ P.unMute(); P.setVolume(55); P.playVideo(); audible=true; }catch(e){}
+      paint();
+    };
+    var off=function(){
+      ['pointerdown','keydown','touchstart'].forEach(function(ev){
+        document.removeEventListener(ev,go,true); });
+    };
+    ['pointerdown','keydown','touchstart'].forEach(function(ev){
+      document.addEventListener(ev,go,{capture:true,once:false}); });
+  }
+
+  bPlay.onclick=function(){
+    if(!ready) return;
+    try{
+      if(playing){ P.pauseVideo(); }
+      else { if(!muted){ P.unMute(); P.setVolume(55); audible=true; } P.playVideo(); }
+    }catch(e){}
+    paint();
+  };
+  bMute.onclick=function(){
+    muted=!muted; ls(MUTE,muted?'1':'0');
+    if(ready){ try{
+      if(muted){ P.mute(); audible=false; }
+      else { P.unMute(); P.setVolume(55); P.playVideo(); audible=true; }
+    }catch(e){} }
+    paint();
+  };
+
+  /* טעינת ה-API. אם יוטיוב חסום או לא נטען — הפס פשוט לא מופיע. */
+  if(!window.YT){
+    var s=document.createElement('script');
+    s.src='https://www.youtube.com/iframe_api'; s.async=true;
+    s.onerror=function(){ jb.hidden=true; };
+    document.head.appendChild(s);
+    window.onYouTubeIframeAPIReady=boot;
+  } else boot();
 })();
 </script>
 
