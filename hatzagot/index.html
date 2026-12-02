@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ערב עם אמא ואחותי · מה הולכים לראות</title>
+<meta name="description" content="שלוש הצגות ומופעי מוזיקה לדצמבר–פברואר, עם המקומות שבאמת נשארו בכל תאריך. סמנו מה מתאים ושלחו.">
+<meta name="theme-color" content="#140d14">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="ערב עם אמא ואחותי · מה הולכים לראות">
+<meta property="og:description" content="קברט, הלוויה חורפית, קזבלן — ומה באמת נשאר פנוי בכל תאריך. סמנו ושלחו.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Heebo:wght@300;400;500;700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#140d14; --panel:#1e141e; --panel2:#2a1c2a; --line:#3a2a3a;
+  --ink:#f7f2f5; --soft:#b29aac; --dim:#8a7384;
+  --gold:#e8b86d; --rose:#d9607a; --green:#4fae7f; --red:#e0556b;
+  --shadow:0 2px 8px rgba(0,0,0,.5), 0 18px 50px rgba(0,0,0,.55);
+}
+html,body{background:var(--bg); margin:0}
+body{color:var(--ink); font:400 16px/1.7 Heebo,system-ui,sans-serif;
+     padding-block:0 60px; -webkit-text-size-adjust:100%}
+img{display:block; max-width:100%}
+[hidden]{display:none !important}
+.wrap{max-width:860px; margin-inline:auto;
+      padding-left:max(16px,env(safe-area-inset-left,0px));
+      padding-right:max(16px,env(safe-area-inset-right,0px))}
+.anton{font-family:Anton,Heebo,sans-serif; font-weight:400; letter-spacing:.01em}
+
+header{padding-block:46px 30px; text-align:center}
+header .kicker{font-size:.72rem; letter-spacing:.22em; color:var(--gold); text-transform:uppercase}
+header h1{font-size:clamp(2.1rem,7vw,3.4rem); margin:.3em 0 .18em; line-height:1.05; text-wrap:balance}
+header p{color:var(--soft); margin:0 auto; max-width:46ch; font-weight:300}
+
+.note{background:var(--panel); border:1px solid var(--line); border-radius:14px;
+      padding:14px 16px; margin-block:22px; font-size:.86rem; color:var(--soft)}
+.note b{color:var(--ink)}
+
+h2.sec{font-size:.74rem; letter-spacing:.2em; color:var(--gold); text-transform:uppercase;
+       margin:46px 0 14px; padding-bottom:9px; border-bottom:1px solid var(--line)}
+
+.card{background:var(--panel); border:1px solid var(--line); border-radius:18px;
+      padding:20px; margin-bottom:18px; box-shadow:var(--shadow)}
+.card.pick{border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), var(--shadow)}
+.card h3{font-size:1.5rem; margin:0 0 2px; line-height:1.2}
+.card h3 .anton{font-size:1.7rem}
+.where{font-size:.8rem; color:var(--gold); margin-bottom:12px}
+.lede{color:var(--soft); font-weight:300; margin:0 0 14px}
+.tagrow{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px}
+.tag{font-size:.7rem; padding:4px 9px; border-radius:999px;
+     background:var(--panel2); border:1px solid var(--line); color:var(--soft); white-space:nowrap}
+.tag.g{color:var(--green); border-color:rgba(79,174,127,.4)}
+.tag.r{color:var(--red); border-color:rgba(224,85,107,.4)}
+.tag.y{color:var(--gold); border-color:rgba(232,184,109,.4)}
+.ribbon{display:inline-block; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
+        background:var(--gold); color:#2a1c2a; padding:3px 10px; border-radius:999px; margin-bottom:10px; font-weight:700}
+
+.warn{background:rgba(224,85,107,.09); border:1px solid rgba(224,85,107,.34); border-radius:12px;
+      padding:13px 15px; margin:14px 0; font-size:.87rem}
+.warn b{color:var(--red)}
+.warn ul{margin:8px 0 0; padding-inline-start:18px; color:var(--soft)}
+.warn li{margin-bottom:3px}
+
+table{width:100%; border-collapse:collapse; font-size:.86rem; margin-top:10px}
+th,td{padding:9px 7px; text-align:right; border-bottom:1px solid var(--line)}
+th{font-size:.7rem; letter-spacing:.1em; color:var(--dim); text-transform:uppercase; font-weight:500}
+td.n{font-variant-numeric:tabular-nums; white-space:nowrap}
+tr.out td{color:var(--dim); text-decoration:line-through; text-decoration-color:var(--line)}
+tr.best td{background:rgba(232,184,109,.07)}
+.dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-inline-end:6px; vertical-align:1px}
+.dot.g{background:var(--green)} .dot.y{background:var(--gold)} .dot.r{background:var(--red)}
+.buy{color:var(--gold); text-decoration:none; font-weight:700; white-space:nowrap}
+.buy:hover{text-decoration:underline}
+.scroller{overflow-x:auto; -webkit-overflow-scrolling:touch}
+
+.pickbtn{appearance:none; background:var(--panel2); border:1px solid var(--line); color:var(--ink);
+   font:inherit; font-size:.84rem; padding:9px 15px; border-radius:999px; cursor:pointer; margin-top:14px}
+.pickbtn:hover{border-color:var(--gold)}
+.pickbtn[aria-pressed="true"]{background:var(--gold); color:#2a1c2a; border-color:var(--gold); font-weight:700}
+
+.music li{margin-bottom:11px; color:var(--soft); font-weight:300}
+.music li b{color:var(--ink); font-weight:700}
+.music .meta{font-size:.82rem; color:var(--dim)}
+
+.send{position:sticky; bottom:0; background:linear-gradient(transparent,var(--bg) 26%);
+      padding-block:22px 10px; margin-top:36px; text-align:center}
+.send button{appearance:none; font:inherit; font-weight:700; font-size:1rem; cursor:pointer;
+      background:var(--gold); color:#2a1c2a; border:0; border-radius:999px; padding:14px 30px;
+      box-shadow:var(--shadow)}
+.send button:disabled{opacity:.4; cursor:default}
+.send p{font-size:.78rem; color:var(--dim); margin:10px 0 0}
+
+footer{padding-block:34px 0; text-align:center; font-size:.74rem; color:var(--dim); line-height:1.9}
+footer a{color:var(--soft)}
+@media (max-width:480px){ th,td{padding:8px 4px; font-size:.8rem} }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="kicker">דצמבר 2026 — פברואר 2027</div>
+  <h1 class="anton">ערב עם אמא ואחותי</h1>
+  <p>שלוש הצגות ומופעי מוזיקה. לכל תאריך בקברט בדקתי כמה מקומות <em>באמת</em> נשארו ואיפה — כדי שלא נגלה את זה רק בקופה.</p>
+</header>
+
+<div class="wrap">
+
+<div class="note">
+  <b>איך לקרוא את הטבלאות.</b> ״פנויים״ = מספר הכיסאות שהמערכת מציגה כפנויים כרגע.
+  ״רצף״ = כמה כיסאות <b>צמודים</b> יש ברצף הארוך ביותר — זה המספר שקובע אם אפשר לשבת שלושתנו יחד.
+  אולם הקברט הוא 18 שורות, אז <b>שורות 1–7 הן השליש הקדמי.</b>
+  <br>נבדק ידנית ב-2.12.2026 בערב. <b>מקומות נמכרים תוך כדי</b> — המספרים נועדו לבחור תאריך, לא להבטיח כיסא.
+</div>
+
+<h2 class="sec">ההצגות</h2>
+
+<!-- ─── קברט ─────────────────────────────────────────────────────── -->
+<div class="card">
+  <h3><span class="anton">קברט</span></h3>
+  <div class="where">התיאטרון הקאמרי · שד׳ שאול המלך 19, תל אביב · ₪279–379</div>
+  <p class="lede">ברלין של שנות ה-30. סופר אמריקאי מתאהב בזמרת של מועדון הקיט-קט בזמן שהנאצים עולים לשלטון.
+  זו הפקה <b>immersive</b> — הקהל יושב בתוך המועדון, סביב במה מרכזית, לא בשורות מול במה.</p>
+  <div class="tagrow">
+    <span class="tag y">מחזה זמר גדול</span>
+    <span class="tag">שעתיים ו-45 דק׳ כולל הפסקה</span>
+    <span class="tag">תזמורת חיה · להקה של 17</span>
+    <span class="tag">לאורה ריבלין · חני פירסטנברג</span>
+  </div>
+
+  <div class="warn">
+    <b>לפני שמזמינים — ארבעה דברים שכתובים בדף של הקאמרי עצמו:</b>
+    <ul>
+      <li>״ההצגה מומלצת לצפייה <b>מגיל 16 ומעלה</b>״</li>
+      <li>״ההצגה כוללת <b>עירום חלקי</b>״</li>
+      <li>״בהצגה נשמעים <b>הדי פיצוצים</b>״ — שווה מחשבה לפני שמזמינים את אמא</li>
+      <li>חובה להגיע עם תעודה מזהה · קוד לבוש שחור אלגנטי באזור ה-VIP</li>
+    </ul>
+  </div>
+
+  <div class="scroller">
+  <table>
+    <thead><tr><th>תאריך</th><th>שעה</th><th class="n">פנויים</th><th class="n">רצף</th><th>שורות פנויות</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>23.12 ד׳</td><td class="n">20:00</td><td class="n">16</td><td class="n">8</td><td>6–7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/45887" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr class="out"><td>24.12 ה׳</td><td class="n">19:00</td><td class="n">6</td><td class="n">1</td><td>בודדים מפוזרים</td><td>אי אפשר שלושה יחד</td></tr>
+      <tr class="out"><td>25.12 ו׳</td><td class="n">11:30</td><td class="n">2</td><td class="n">1</td><td>בודדים</td><td>אי אפשר שלושה יחד</td></tr>
+      <tr><td>25.12 ו׳</td><td class="n">20:00</td><td class="n">18</td><td class="n">8</td><td>7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/45890" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr><td>26.12 ש׳</td><td class="n">17:00</td><td class="n">9</td><td class="n">4</td><td>6–7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/45891" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr><td>27.12 א׳</td><td class="n">19:00</td><td class="n">23</td><td class="n">16</td><td>7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/45892" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr class="out"><td>28–29.12</td><td class="n">19:00</td><td class="n">0</td><td class="n">—</td><td>אזלו הכרטיסים</td><td>—</td></tr>
+      <tr class="best"><td><span class="dot g"></span>11.01 ב׳</td><td class="n">19:30</td><td class="n">142</td><td class="n">29</td><td>1, 2, 3, 4, 6, 7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/46036" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr class="best"><td><span class="dot g"></span>12.01 ג׳</td><td class="n">19:00</td><td class="n">134</td><td class="n">29</td><td>1, 2, 3, 4, 6, 7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/46037" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr class="out"><td>13.01 ד׳</td><td class="n">19:00</td><td class="n">0</td><td class="n">—</td><td>אזלו הכרטיסים</td><td>—</td></tr>
+      <tr><td>14.01 ה׳</td><td class="n">19:00</td><td class="n">90</td><td class="n">28</td><td>3, 4, 6, 7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/46039" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr><td>15.01 ו׳</td><td class="n">11:30</td><td class="n">61</td><td class="n">28</td><td>4, 6, 7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/46040" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr class="out"><td>15.01 ו׳</td><td class="n">20:00</td><td class="n">4</td><td class="n">1</td><td>בודדים</td><td>אי אפשר שלושה יחד</td></tr>
+      <tr><td>16.01 ש׳</td><td class="n">17:00</td><td class="n">55</td><td class="n">28</td><td>4, 6, 7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/46042" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr class="best"><td><span class="dot g"></span>17.01 א׳</td><td class="n">19:00</td><td class="n">141</td><td class="n">29</td><td>1, 2, 3, 4, 6, 7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/46043" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr class="out"><td>16–17.02</td><td class="n">19:00</td><td class="n">0</td><td class="n">—</td><td>אזלו הכרטיסים</td><td>—</td></tr>
+      <tr class="best"><td><span class="dot g"></span>18.02 ה׳</td><td class="n">19:00</td><td class="n">162</td><td class="n">29</td><td>1, 2, 3, 4, 6, 7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/46131" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr class="best"><td><span class="dot g"></span>19.02 ו׳</td><td class="n">11:30</td><td class="n">181</td><td class="n">29</td><td>1, 2, 3, 4, 6, 7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/46132" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr class="best"><td><span class="dot g"></span>19.02 ו׳</td><td class="n">20:00</td><td class="n">254</td><td class="n">29</td><td>כל השורות הקדמיות</td><td><a class="buy" href="https://tickets.cameri.co.il/order/46133" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+      <tr><td>20.02 ש׳</td><td class="n">17:00</td><td class="n">120</td><td class="n">28</td><td>1, 2, 3, 4, 6, 7</td><td><a class="buy" href="https://tickets.cameri.co.il/order/46134" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="lede" style="margin-top:12px;font-size:.84rem">
+    <b>המסקנה:</b> כל דצמבר כמעט אזל — נשארו בו 9 עד 23 כיסאות להצגה, רובם בשורות 6–7.
+    <b>מינואר ואילך האולם פתוח לרווחה</b> ואפשר לבחור שורה קדמית. שלושה תאריכים בדצמבר־ינואר
+    פשוט לא מאפשרים לשבת שלושתנו יחד, והם מסומנים.
+  </p>
+  <button class="pickbtn" data-pick="קברט" aria-pressed="false">הקברט מעניין אותי</button>
+</div>
+
+<!-- ─── הלוויה חורפית ───────────────────────────────────────────────── -->
+<div class="card">
+  <h3><span class="anton">הלוויה חורפית</span></h3>
+  <div class="where">התיאטרון הקאמרי · חנוך לוין · בימוי מתן אמסלם</div>
+  <p class="lede">אמו של לצ׳ק נפטרה והוא רוצה הלוויה ראויה. באותו ערב בדיוק מתחתנת בת המשפחה.
+  אי אפשר לקיים את שתיהן — ומכאן מתחיל מרדף. הדף של הקאמרי מגדיר את זה
+  <b>״קומדיה (קצת) עצובה״</b>, ואת המחזה — ״אחת הקומדיות השנונות והחריפות שכתב חנוך לוין״.</p>
+  <div class="tagrow">
+    <span class="tag g">האופציה המצחיקה</span>
+    <span class="tag">שעה ו-45 דק׳</span>
+    <span class="tag">בלי הגבלת גיל</span>
+    <span class="tag y">דרור קרן · רבקה מיכאלי</span>
+    <span class="tag">שירי אהבה על־זמניים</span>
+  </div>
+  <table>
+    <thead><tr><th>תאריך</th><th>שעה</th><th>הערה</th></tr></thead>
+    <tbody>
+      <tr><td>20.12 א׳</td><td class="n">20:30</td><td>—</td></tr>
+      <tr class="out"><td>21.12 ב׳</td><td class="n">18:00</td><td>אזלו הכרטיסים</td></tr>
+      <tr><td>21.12 ב׳</td><td class="n">20:30</td><td>כתוביות בעברית</td></tr>
+      <tr><td>21.02 א׳</td><td class="n">20:00</td><td>—</td></tr>
+      <tr><td>22.02 ב׳</td><td class="n">19:00</td><td>כתוביות בעברית</td></tr>
+    </tbody>
+  </table>
+  <p class="lede" style="margin-top:12px;font-size:.84rem">
+    ⚠️ לא בדקתי מקומות פנויים בהצגה הזו — <b>רק בקברט</b>. אבל רבקה מיכאלי על הבמה היא סיבה בפני עצמה,
+    ושעה ו-45 בלי הפסקה זה הערב הכי קל מכל השלושה.
+  </p>
+  <button class="pickbtn" data-pick="הלוויה חורפית" aria-pressed="false">זה נשמע לי</button>
+</div>
+
+<!-- ─── קזבלן ────────────────────────────────────────────────────── -->
+<div class="card pick">
+  <div class="ribbon">ההימור הבטוח לאמא</div>
+  <h3><span class="anton">קזבלן</span></h3>
+  <div class="where">תיאטרון הבימה · אולם רובינא · ״המחזמר המצליח של כל הזמנים״</div>
+  <p class="lede">שכונת עוני ביפו, קזבלן מתאהב בבת של ראש השכונה, והאבא מתנגד.
+  מתחת לזה: מזרחים ואשכנזים, מחאה חברתית, וכל השירים שאמא יודעת בעל פה.
+  בתפקיד הראשי <b>איתי לוי</b> (ליהוק כפול עם עופר חיון).</p>
+  <div class="tagrow">
+    <span class="tag y">מחזמר</span>
+    <span class="tag g">100 דק׳ · בלי הפסקה</span>
+    <span class="tag g">הצגות בוקר ב-11:00</span>
+    <span class="tag">בלי הגבלת גיל</span>
+  </div>
+  <table>
+    <thead><tr><th>תאריך</th><th>שעה</th><th>הערה</th></tr></thead>
+    <tbody>
+      <tr><td>13.12 א׳</td><td class="n">20:00</td><td>—</td></tr>
+      <tr><td>14.12 ב׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
+      <tr><td>24.01 א׳</td><td class="n">20:00</td><td>—</td></tr>
+      <tr><td>25.01 ב׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
+      <tr><td>25.01 ב׳</td><td class="n">19:00</td><td>—</td></tr>
+      <tr><td>24.02 ד׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
+      <tr><td>24.02 ד׳</td><td class="n">17:00</td><td>—</td></tr>
+      <tr><td>25.02 ה׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
+    </tbody>
+  </table>
+  <p class="lede" style="margin-top:12px;font-size:.84rem">
+    <b>למה זה מסומן:</b> 100 דקות בלי הפסקה זה הכי קל פיזית מכל הרשימה,
+    חצי מההצגות הן ב-11:00 בבוקר — הרבה יותר נוח מערב ב-20:00 —
+    וזה <b>המחזמר של הנעורים של אמא</b>, לא סתם ״הצגה טובה״.
+    <br>⚠️ גם כאן לא בדקתי מקומות, ואין מחירים בדף של הבימה.
+  </p>
+  <button class="pickbtn" data-pick="קזבלן" aria-pressed="false">זה נשמע לי</button>
+</div>
+
+<h2 class="sec">ואם בא לנו מוזיקה במקום</h2>
+
+<div class="note" style="margin-top:0">
+  🟡 <b>הרשימה הזו פחות מאומתת מההצגות.</b> היא נאספה מלוחות הופעות ולא מאתרי האולמות עצמם,
+  <b>ובחלקה חסרים שעה ושם אולם.</b> בדקו בקישור לפני שמחליטים. אין פה הופעות בזאפה הרצליה
+  או בהיכל נתניה — האתרים שלהם לא נפתחו.
+</div>
+
+<div class="card">
+  <ul class="music" style="margin:0; padding-inline-start:18px">
+    <li><b>מוריקונה לאור נרות</b> — מנגינות הקולנוע הגדולות, נגני התזמורת הסימפונית ירושלים.
+      <div class="meta">8.12.2026 · נתניה · ₪126–186 · <a class="buy" href="https://5222.kartisim.co.il/announce/87545" target="_blank" rel="noopener">פרטים ↗</a> — הכי קרוב לבית</div></li>
+    <li><b>חוגגים 84 לנורית הירש</b> — מחווה לכלת פרס ישראל, בהשתתפות צחי סיטון.
+      <div class="meta">29.12.2026–29.01.2027 · תל אביב · ₪159–256 · <b>הנחה לגימלאים</b> · <a class="buy" href="https://5222.kartisim.co.il/announce/81720" target="_blank" rel="noopener">פרטים ↗</a></div></li>
+    <li><b>הנני · איה כורם ותזמורת המהפכה שרים ליאונרד כהן</b>
+      <div class="meta">2.01–6.02.2027 · תל אביב · ₪120–246 · <a class="buy" href="https://5222.kartisim.co.il/announce/87455" target="_blank" rel="noopener">פרטים ↗</a></div></li>
+    <li><b>לילה ברומא</b> — להיטים איטלקיים עם תזמורת קאמרית וטריו ג׳אז.
+      <div class="meta">17.12.2026–10.02.2027 · כפר סבא ועוד · ₪136–176 · <a class="buy" href="https://5222.kartisim.co.il/announce/87498" target="_blank" rel="noopener">פרטים ↗</a></div></li>
+    <li><b>שטראוס וצ׳ייקובסקי לאור נרות</b> — ואלסים, קלאסי וקליל.
+      <div class="meta">13.12.2026–4.01.2027 · כפר סבא ועוד · ₪130–166 · <a class="buy" href="https://5222.kartisim.co.il/announce/strauss-tchaikovsky-laor-nerot" target="_blank" rel="noopener">פרטים ↗</a></div></li>
+    <li><b>עונות השנה</b> — ויוואלדי־ריכטר ופיאצולה, שלישיית פסנתר.
+      <div class="meta">עד 21.01.2027 · רעננה ועוד · ₪96–146 · <a class="buy" href="https://2005.kartisim.co.il/announce/85457" target="_blank" rel="noopener">פרטים ↗</a></div></li>
+    <li><b>פלדר ביג בנד ודני סגי · סינטרה</b>
+      <div class="meta">1.01.2027 · שבלול, תל אביב · ₪151 · <a class="buy" href="https://2005.kartisim.co.il/announce/88051" target="_blank" rel="noopener">פרטים ↗</a></div></li>
+  </ul>
+  <button class="pickbtn" data-pick="מופע מוזיקה" aria-pressed="false">דווקא מוזיקה</button>
+</div>
+
+<div class="send">
+  <button id="go" disabled>להעתיק את מה שסימנתי</button>
+  <p id="hint">סמנו מה מעניין — וקבלו טקסט מוכן לשליחה בוואטסאפ</p>
+</div>
+
+<footer>
+  נבדק ב-2 בדצמבר 2026 · מספרי המקומות בקברט נספרו ישירות ממפת האולם של הקאמרי<br>
+  <b>עלובי החיים לא רץ בישראל העונה</b> — נבדק בהבימה, בקאמרי, בגשר ובארבעה אתרי כרטיסים
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY='hatzagot.picks';
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function write(v){ try{ localStorage.setItem(KEY,JSON.stringify(v)); }catch(e){} }
+  var picks=read();
+  var btns=[].slice.call(document.querySelectorAll('[data-pick]'));
+  var go=document.getElementById('go'), hint=document.getElementById('hint');
+
+  function paint(){
+    btns.forEach(function(b){
+      var on=picks.indexOf(b.dataset.pick)>-1;
+      b.setAttribute('aria-pressed',on?'true':'false');
+      if(on&&b.dataset.pick!=='קברט') b.textContent='✓ סימנתי';
+      else if(on) b.textContent='✓ סימנתי את הקברט';
+      else b.textContent=(b.dataset.pick==='קברט')?'הקברט מעניין אותי'
+            :(b.dataset.pick==='מופע מוזיקה'?'דווקא מוזיקה':'זה נשמע לי');
+    });
+    go.disabled=!picks.length;
+    hint.textContent=picks.length
+      ? 'סימנת: '+picks.join(' · ')
+      : 'סמנו מה מעניין — וקבלו טקסט מוכן לשליחה בוואטסאפ';
+  }
+  btns.forEach(function(b){
+    b.onclick=function(){
+      var i=picks.indexOf(b.dataset.pick);
+      if(i>-1) picks.splice(i,1); else picks.push(b.dataset.pick);
+      write(picks); paint();
+    };
+  });
+  go.onclick=function(){
+    var t='מה שמתאים לי מתוך הרשימה: '+picks.join(', ')+
+          '\nהעמוד עם כל התאריכים: '+location.href;
+    function done(ok){ go.textContent=ok?'✓ הועתק':'סמנו והעתיקו ידנית';
+      setTimeout(function(){ go.textContent='להעתיק את מה שסימנתי'; },2200); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){done(true);},function(){
+        hint.textContent=t; done(false);
+      });
+    } else { hint.textContent=t; done(false); }
+  };
+  paint();
+})();
+</script>
+
+</body>
+</html>
