@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>חוגגות יחד — אמא ומיכלי</title>
-<meta name="description" content="ערב תרבות של בנות לכבוד שני ימי ההולדת — של אמא בסוף נובמבר ושל מיכלי באמצע ינואר. אחת עשרה הצגות והופעות עם תאריכים, שעות, שחקנים ומחירים מהאתרים הרשמיים. בוחרות מקום ראשון, שני ושלישי ושולחות.">
+<meta name="description" content="ערב תרבות של בנות לכבוד יום ההולדת של אמא ושל מיכלי. אחת עשרה הצגות והופעות — בוחרות מקום ראשון, שני ושלישי ושולחות.">
 <meta property="og:title" content="חוגגות יחד — יום הולדת לאמא ולמיכלי">
-<meta property="og:description" content="ערב תרבות של בנות לכבוד שתי החוגגות. חמש הצגות ושש הופעות — קברט, קזבלן, סיפור הפרברים, מרינה מקסימיליאן, עידן רייכל, מירי מסיקה × קרן פלס ועוד. דרגו מקום ראשון, שני ושלישי ושלחו.">
+<meta property="og:description" content="אחת עשרה הצגות והופעות. דרגו מקום ראשון, שני ושלישי ושלחו.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,267 +15,186 @@
 :root{
   --bg:#140d14; --panel:#1e141e; --panel2:#2a1c2a; --line:#3a2a3a;
   --ink:#f7f2f5; --soft:#b29aac; --dim:#8a7384;
-  --gold:#e8b86d; --rose:#d9607a; --green:#4fae7f; --red:#e0556b;
-  --shadow:0 2px 8px rgba(0,0,0,.5), 0 18px 50px rgba(0,0,0,.55);
-  --bar:92px;
+  --gold:#e8b86d; --rose:#d9607a; --green:#4fae7f;
+  --shadow:0 2px 10px rgba(0,0,0,.45);
+  --bar:84px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg); color:var(--ink);
   font-family:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
-  font-size:16px; line-height:1.65; -webkit-text-size-adjust:100%;
-  padding-bottom:calc(var(--bar) + 18px);
+  font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(var(--bar) + 14px);
 }
 .anton{font-family:'Anton',Impact,sans-serif; font-weight:400; letter-spacing:.01em}
-.wrap{max-width:1180px; margin-inline:auto; padding-inline:16px}
+.wrap{max-width:1240px; margin-inline:auto; padding-inline:14px}
 a{color:var(--gold)}
 
-/* ── festive header ───────────────────────── */
-.garland{
-  display:flex; gap:7px; align-items:center; justify-content:center;
-  padding-top:18px; flex-wrap:wrap;
-}
+/* ── header ───────────────────────────────── */
+.garland{display:flex; gap:6px; justify-content:center; padding-top:12px; flex-wrap:wrap}
 .garland i{
-  display:block; width:9px; height:9px; border-radius:50%;
-  box-shadow:0 0 12px currentColor; color:var(--gold); background:currentColor; opacity:.9;
+  display:block; width:8px; height:8px; border-radius:50%;
+  box-shadow:0 0 10px currentColor; color:var(--gold); background:currentColor; opacity:.9;
 }
-.garland i:nth-child(3n+2){color:var(--rose); width:7px; height:7px}
-.garland i:nth-child(3n){color:var(--green); width:6px; height:6px}
+.garland i:nth-child(3n+2){color:var(--rose); width:6px; height:6px}
+.garland i:nth-child(3n){color:var(--green); width:5px; height:5px}
 .garland i:nth-child(5n){color:#c99bd6}
-
-header{padding-block:16px 10px; position:relative; text-align:center}
+header{padding-block:10px 2px; position:relative; text-align:center}
 header::before{
-  content:''; position:absolute; inset:-10px 0 26%; z-index:-1; pointer-events:none;
-  background:radial-gradient(ellipse 150% 100% at 50% 0%, rgba(232,184,109,.17), rgba(217,96,122,.08) 45%, transparent 72%);
+  content:''; position:absolute; inset:-10px 0 0; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse 150% 100% at 50% 0%, rgba(232,184,109,.18), rgba(217,96,122,.08) 50%, transparent 75%);
 }
-.kicker{font-size:.76rem; letter-spacing:.14em; color:var(--gold); margin-bottom:10px}
-h1{font-size:clamp(2rem,9vw,3.6rem); line-height:1.04; margin:0 0 6px;
+h1{font-size:clamp(1.75rem,7vw,2.6rem); line-height:1.05; margin:0 0 4px;
   background:linear-gradient(180deg,#fff6e6 0%, var(--gold) 65%, #c98a46 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
-.sub1{margin:0 0 16px; font-size:1.02rem; color:var(--ink); font-weight:500}
+.sub1{margin:0; font-size:.85rem; color:var(--soft)}
 .sub1 b{color:var(--gold)}
-header p.lead{margin:0 auto; color:var(--soft); font-size:.95rem; max-width:58ch}
-header em{color:var(--ink); font-style:normal; font-weight:700}
-
-/* ── the two birthdays ────────────────────── */
-.bdays{
-  display:grid; gap:12px; margin:22px 0 4px;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-}
-.bday{
-  padding:14px 16px; border-radius:14px; text-align:center;
-  background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--gold);
-}
-.bday.two{border-top-color:var(--rose)}
-.bday .who{font-family:'Anton',sans-serif; font-size:1.35rem; margin-bottom:2px}
-.bday .when{font-size:.84rem; color:var(--soft)}
-.bday .tag{
-  display:inline-block; margin-top:8px; font-size:.73rem; padding:3px 10px; border-radius:999px;
-  background:var(--panel2); border:1px solid var(--line); color:var(--gold);
-}
-.bday.two .tag{color:#f0b6c0}
-.chip.cake{color:#f2d7a8; border-color:var(--gold); background:rgba(232,184,109,.1)}
-
-/* ── how-to ───────────────────────────────── */
-.how{
-  margin:20px 0 6px; padding:14px 16px; background:var(--panel);
-  border:1px solid var(--line); border-right:3px solid var(--gold);
-  border-radius:12px; font-size:.88rem; color:var(--soft);
-}
-.how b{color:var(--ink)}
-.how ol{margin:8px 0 0; padding-inline-start:20px}
-.how li{margin-bottom:4px}
+.steps{margin:8px 0 0; font-size:.76rem; color:var(--dim)}
+.steps b{color:var(--soft)}
 
 h2.sec{
-  font-family:'Anton',Impact,sans-serif; font-weight:400;
-  font-size:1.5rem; margin:34px 0 4px; padding-bottom:8px;
-  border-bottom:1px solid var(--line);
+  font-family:'Anton',sans-serif; font-weight:400; font-size:1rem; color:var(--soft);
+  margin:20px 0 0; padding-bottom:5px; border-bottom:1px solid var(--line);
+  letter-spacing:.06em;
 }
-h2.sec span{color:var(--dim); font-family:'Heebo',sans-serif; font-size:.72rem; font-weight:400; letter-spacing:.04em}
 
-/* ── grid ─────────────────────────────────── */
-.grid{
-  display:grid; gap:16px; margin-top:18px;
-  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-}
+/* ── compact grid ─────────────────────────── */
+.grid{display:grid; gap:10px; margin-top:10px; grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
 .card{
-  background:var(--panel); border:1px solid var(--line); border-radius:14px;
-  box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;
-  position:relative; transition:border-color .15s, transform .15s;
+  background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  box-shadow:var(--shadow); overflow:hidden; position:relative;
+  transition:border-color .15s;
 }
-.card.r1{border-color:var(--gold); border-width:2px}
-.card.r2{border-color:var(--soft); border-width:2px}
-.card.r3{border-color:var(--line); border-width:2px}
+.card.r1{border-color:var(--gold)}
+.card.r2{border-color:var(--soft)}
+.card.r3{border-color:#6b5168}
+.top{display:flex; gap:10px; padding:9px 10px}
+.thumb{margin:0; width:74px; min-width:74px; height:74px; border-radius:9px; overflow:hidden; background:var(--panel2); position:relative}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
 .badge{
-  position:absolute; inset-inline-start:10px; inset-block-start:10px; z-index:3;
-  min-width:30px; height:30px; padding-inline:8px; border-radius:999px;
-  display:none; align-items:center; justify-content:center;
-  font-family:'Anton',sans-serif; font-size:.9rem; color:#2a1200; background:var(--gold);
-  box-shadow:0 2px 10px rgba(0,0,0,.5);
+  position:absolute; inset-block-start:0; inset-inline-start:0; z-index:2;
+  width:24px; height:24px; border-radius:0 0 9px 0; display:none;
+  align-items:center; justify-content:center;
+  font-family:'Anton',sans-serif; font-size:.85rem; color:#2a1200; background:var(--gold);
 }
 .card.r1 .badge,.card.r2 .badge,.card.r3 .badge{display:flex}
 .card.r2 .badge{background:var(--soft); color:#1b1119}
-.card.r3 .badge{background:var(--panel2); color:var(--ink); border:1px solid var(--line)}
-
-.thumb{margin:0; aspect-ratio:16/8; background:var(--panel2); overflow:hidden}
-.thumb img{width:100%; height:100%; object-fit:cover; display:block}
-.body{padding:14px 15px 0; flex:1}
-.card h3{margin:0 0 4px; font-size:1.18rem; line-height:1.2}
-.card h3 .anton{font-size:1.3rem}
-.where{font-size:.8rem; color:var(--soft); margin-bottom:10px}
-.chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.card.r3 .badge{background:#6b5168; color:#fff}
+.info{flex:1; min-width:0}
+.card h3{margin:0 0 1px; font-size:1.02rem; line-height:1.2}
+.card h3 .anton{font-size:1.12rem}
+.where{font-size:.76rem; color:var(--dim); margin-bottom:5px; line-height:1.35}
+.key{font-size:.79rem; color:var(--ink); margin:0 0 5px; font-weight:500}
+.key b{color:var(--gold); font-weight:700}
+.chips{display:flex; flex-wrap:wrap; gap:5px}
 .chip{
-  font-size:.74rem; padding:3px 9px; border-radius:999px;
-  background:var(--panel2); border:1px solid var(--line); color:var(--soft); white-space:nowrap;
+  font-size:.7rem; padding:2px 8px; border-radius:999px; white-space:nowrap;
+  background:var(--panel2); border:1px solid var(--line); color:var(--soft);
 }
 .chip.g{color:#bfe8d2; border-color:#2f5c45}
-.chip.y{color:#f2d7a8; border-color:#5c4628}
 .chip.r{color:#f0b6c0; border-color:#5c2f38}
-.hook{font-size:.86rem; color:var(--soft); margin:0 0 12px}
-.hook b{color:var(--ink)}
+.chip.cake{color:#f2d7a8; border-color:var(--gold); background:rgba(232,184,109,.1)}
 
-/* ── rank buttons ─────────────────────────── */
-.rank{display:flex; gap:7px; align-items:center; padding:0 15px 14px; flex-wrap:wrap}
-.rank .lbl{font-size:.74rem; color:var(--dim); margin-inline-end:2px}
+.foot{
+  display:flex; align-items:center; gap:6px; padding:0 10px 9px; flex-wrap:wrap;
+}
 .rk{
-  font-family:'Anton',sans-serif; font-size:.95rem; min-width:38px; height:38px;
-  border-radius:10px; cursor:pointer; color:var(--soft);
+  font-family:'Anton',sans-serif; font-size:.85rem; width:34px; height:34px;
+  border-radius:9px; cursor:pointer; color:var(--soft);
   background:var(--panel2); border:1px solid var(--line);
   transition:background .12s, color .12s, border-color .12s;
 }
 .rk:hover{border-color:var(--soft); color:var(--ink)}
 .rk[aria-pressed="true"]{background:var(--gold); color:#2a1200; border-color:var(--gold)}
 .rk[data-rank="2"][aria-pressed="true"]{background:var(--soft); color:#1b1119; border-color:var(--soft)}
-.rk[data-rank="3"][aria-pressed="true"]{background:#4a3648; color:var(--ink); border-color:var(--soft)}
+.rk[data-rank="3"][aria-pressed="true"]{background:#6b5168; color:#fff; border-color:#6b5168}
+.foot .sp{flex:1}
 
-/* ── details ──────────────────────────────── */
-details.more{border-top:1px solid var(--line); margin-top:auto}
+details.more{margin:0}
 details.more>summary{
-  padding:12px 15px; cursor:pointer; font-size:.84rem; color:var(--gold);
-  list-style:none; display:flex; justify-content:space-between; align-items:center;
+  font-size:.77rem; color:var(--gold); cursor:pointer; list-style:none;
+  padding:6px 10px; border:1px solid var(--line); border-radius:9px; background:var(--panel2);
 }
 details.more>summary::-webkit-details-marker{display:none}
-details.more>summary::after{content:'⌄'; font-size:1.1rem; line-height:1}
-details.more[open]>summary::after{content:'⌃'}
-details.more>summary:hover{background:var(--panel2)}
-.inner{padding:2px 15px 16px; font-size:.86rem; color:var(--soft)}
-.inner b{color:var(--ink)}
-.inner h4{
-  margin:16px 0 6px; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--dim); font-weight:500;
+details.more>summary::after{content:' ⌄'}
+details.more[open]>summary::after{content:' ⌃'}
+.inner{
+  padding:10px 11px 12px; font-size:.82rem; color:var(--soft);
+  border-top:1px solid var(--line); margin-top:8px;
 }
-.inner h4:first-child{margin-top:6px}
-.inner p{margin:0 0 10px}
-.cast{font-size:.83rem; line-height:1.8}
+.inner b{color:var(--ink)}
+.inner p{margin:0 0 9px}
+.inner h4{margin:11px 0 4px; font-size:.72rem; letter-spacing:.08em; color:var(--dim); font-weight:500; text-transform:uppercase}
+.inner h4:first-child{margin-top:0}
 .warn{
-  margin:10px 0; padding:10px 12px; background:#2b1519;
-  border:1px solid #5c2f38; border-radius:10px; font-size:.82rem; color:#f0c6cd;
+  margin:9px 0; padding:8px 10px; background:#2b1519; border:1px solid #5c2f38;
+  border-radius:9px; font-size:.78rem; color:#f0c6cd;
 }
 .warn b{color:#ffe2e7}
-.warn ul{margin:6px 0 0; padding-inline-start:18px}
-.note2{
-  margin:10px 0; padding:10px 12px; background:var(--panel2);
-  border:1px solid var(--line); border-radius:10px; font-size:.82rem;
-}
-.scroller{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:6px 0 10px}
-table{width:100%; border-collapse:collapse; font-size:.82rem; min-width:260px}
-th,td{padding:7px 8px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap}
-th{color:var(--dim); font-weight:500; font-size:.74rem; letter-spacing:.04em}
+.warn ul{margin:5px 0 0; padding-inline-start:17px}
+.scroller{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:5px 0 8px}
+table{width:100%; border-collapse:collapse; font-size:.79rem; min-width:240px}
+th,td{padding:5px 7px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap}
+th{color:var(--dim); font-weight:500; font-size:.71rem}
 td.n{font-variant-numeric:tabular-nums}
 tr.best td{background:rgba(79,174,127,.09); color:#d6f0e2}
 tr.best td:first-child{font-weight:700}
 tr.out td{color:var(--dim); text-decoration:line-through}
 tr.out td:last-child{text-decoration:none}
-.dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-inline-end:5px}
-.dot.g{background:var(--green)}
-.gal{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:8px 0 10px}
-.gal img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; display:block}
-.links{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.links{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
 .links a{
-  font-size:.8rem; padding:7px 12px; border-radius:9px; text-decoration:none;
+  font-size:.76rem; padding:6px 10px; border-radius:8px; text-decoration:none;
   background:var(--panel2); border:1px solid var(--line); color:var(--gold);
 }
 .links a.buy{background:#2d1c28; border-color:#6b3a52; color:#ffd9e4}
 
-/* ── collapsible bottom notes ─────────────── */
-details.deep{
-  margin-top:14px; background:var(--panel); border:1px solid var(--line); border-radius:12px;
-}
-details.deep>summary{
-  padding:13px 15px; cursor:pointer; font-size:.88rem; color:var(--ink); font-weight:500;
-  list-style:none; display:flex; justify-content:space-between; align-items:center;
-}
-details.deep>summary::-webkit-details-marker{display:none}
-details.deep>summary::after{content:'⌄'; color:var(--gold); font-size:1.1rem}
-details.deep[open]>summary::after{content:'⌃'}
-details.deep .inner{color:var(--soft)}
-details.deep ul{margin:8px 0 0; padding-inline-start:18px}
-details.deep li{margin-bottom:8px}
-
 /* ── sticky send bar ──────────────────────── */
 .bar{
   position:fixed; inset-inline:0; bottom:0; z-index:40;
-  background:rgba(20,13,20,.93); backdrop-filter:blur(12px);
-  border-top:1px solid var(--line); box-shadow:0 -8px 30px rgba(0,0,0,.5);
+  background:rgba(20,13,20,.94); backdrop-filter:blur(12px);
+  border-top:1px solid var(--line); box-shadow:0 -8px 26px rgba(0,0,0,.5);
 }
-.barin{
-  max-width:1180px; margin-inline:auto; padding:11px 16px;
-  display:flex; gap:12px; align-items:center;
-}
-.slots{flex:1; min-width:0; font-size:.8rem; line-height:1.5; color:var(--soft)}
+.barin{max-width:1240px; margin-inline:auto; padding:9px 14px; display:flex; gap:11px; align-items:center}
+.slots{flex:1; min-width:0; font-size:.78rem; line-height:1.45; color:var(--soft)}
 .slots .s{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.slots .s i{
-  font-style:normal; font-family:'Anton',sans-serif; color:var(--gold);
-  margin-inline-end:6px; display:inline-block; min-width:14px;
-}
-.slots .s.empty{color:var(--dim)}
-.slots .s.empty i{color:var(--dim)}
+.slots .s i{font-style:normal; font-family:'Anton',sans-serif; color:var(--gold); margin-inline-end:6px; display:inline-block; min-width:12px}
+.slots .s.empty,.slots .s.empty i{color:var(--dim)}
 #open{
-  font-family:'Heebo',sans-serif; font-size:.92rem; font-weight:700; white-space:nowrap;
-  padding:12px 18px; border:0; border-radius:11px; cursor:pointer;
-  background:var(--rose); color:#fff;
+  font-family:'Heebo',sans-serif; font-size:.9rem; font-weight:700; white-space:nowrap;
+  padding:11px 17px; border:0; border-radius:10px; cursor:pointer; background:var(--rose); color:#fff;
 }
 #open:disabled{background:var(--panel2); color:var(--dim); cursor:default}
-
-.panel{
-  display:none; border-top:1px solid var(--line); background:var(--panel);
-}
+.panel{display:none; border-top:1px solid var(--line); background:var(--panel); max-height:72vh; overflow-y:auto}
 .panel.on{display:block}
-.panelin{max-width:1180px; margin-inline:auto; padding:16px}
-.panel h3{margin:0 0 4px; font-size:1rem}
-.panel p.sub{margin:0 0 12px; font-size:.8rem; color:var(--dim)}
+.panelin{max-width:1240px; margin-inline:auto; padding:14px}
+.panel h3{margin:0 0 10px; font-size:.95rem}
 .msg{
-  width:100%; min-height:120px; resize:vertical; font-family:inherit; font-size:.84rem;
-  line-height:1.6; padding:11px 12px; border-radius:10px; color:var(--ink);
+  width:100%; min-height:112px; resize:vertical; font-family:inherit; font-size:.82rem;
+  line-height:1.55; padding:10px 11px; border-radius:9px; color:var(--ink);
   background:var(--bg); border:1px solid var(--line);
 }
-.acts{display:flex; flex-wrap:wrap; gap:9px; margin-top:12px}
+.acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
 .acts a,.acts button{
-  font-family:inherit; font-size:.86rem; font-weight:500; text-decoration:none;
-  padding:11px 15px; border-radius:10px; cursor:pointer; border:1px solid var(--line);
+  font-family:inherit; font-size:.84rem; font-weight:500; text-decoration:none;
+  padding:10px 14px; border-radius:9px; cursor:pointer; border:1px solid var(--line);
   background:var(--panel2); color:var(--ink);
 }
 .acts a.wa{background:#1f7a4d; border-color:#1f7a4d; color:#fff; font-weight:700}
-.phone{margin-top:14px; font-size:.78rem; color:var(--dim)}
-.phone label{display:block; margin-bottom:5px}
+.phone{margin-top:11px; font-size:.74rem; color:var(--dim)}
 .phone input{
-  font-family:inherit; font-size:.84rem; padding:9px 11px; border-radius:9px; width:190px;
+  font-family:inherit; font-size:.82rem; padding:8px 10px; border-radius:8px; width:180px;
   background:var(--bg); border:1px solid var(--line); color:var(--ink); direction:ltr; text-align:left;
 }
-#close{
-  margin-top:12px; background:none; border:0; color:var(--dim);
-  font-family:inherit; font-size:.8rem; cursor:pointer; text-decoration:underline; padding:0;
-}
+#close{margin-top:10px; background:none; border:0; color:var(--dim); font-family:inherit; font-size:.78rem; cursor:pointer; text-decoration:underline; padding:0}
 
-footer{padding-block:30px 0; text-align:center; font-size:.74rem; color:var(--dim); line-height:1.9}
-footer a{color:var(--soft)}
+footer{padding-block:18px 0; text-align:center; font-size:.7rem; color:var(--dim); line-height:1.7}
+footer a{color:var(--dim)}
 @media (max-width:420px){
-  .barin{padding:9px 14px; gap:9px}
-  #open{padding:11px 14px; font-size:.86rem}
-  .slots{font-size:.76rem}
-  th,td{padding:6px 5px; font-size:.78rem}
+  .barin{padding:8px 12px; gap:8px}
+  #open{padding:10px 13px; font-size:.84rem}
+  .slots{font-size:.74rem}
 }
 </style>
 </head>
@@ -284,235 +203,168 @@ footer a{color:var(--soft)}
 <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <header class="wrap">
-  <div class="kicker">🎂 ערב תרבות של בנות · דצמבר 2026 — פברואר 2027</div>
   <h1 class="anton">חוגגות יחד</h1>
-  <p class="sub1">יום הולדת ל<b>אמא</b> ול<b>מיכלי</b> — ואני איתכן</p>
-  <p class="lead"><em>חמש הצגות ושש הופעות</em>, כולן בעברית או מוכרות מהבית. לכל אחת תאריך מדויק, שעה, אולם, מי על הבמה ומחיר — מהאתר שבאמת מוכר את הכרטיסים. <em>בוחרות שלוש, ויוצאות לחגוג.</em></p>
+  <p class="sub1">יום הולדת ל<b>אמא</b> (סוף נובמבר) ול<b>מיכלי</b> (אמצע ינואר) · ערב תרבות של בנות</p>
+  <p class="steps">מדרגות <b>1</b>, <b>2</b>, <b>3</b> · 🎂 = יש מועד באמצע ינואר · ושולחות למטה</p>
 </header>
 
 <div class="wrap">
 
-<div class="bdays">
-  <div class="bday">
-    <div class="who">אמא</div>
-    <div class="when">יום ההולדת היה ב<b>סוף נובמבר</b></div>
-    <span class="tag">כבר היה — אז חוגגים ברטרו</span>
-  </div>
-  <div class="bday two">
-    <div class="who">מיכלי</div>
-    <div class="when">יום ההולדת ב<b>אמצע ינואר</b></div>
-    <span class="tag">עוד לפנינו</span>
-  </div>
-</div>
-
-<div class="how" style="border-right-color:var(--rose)">
-  <b>🗓 ובגלל שחוגגים לשתיכן יחד — התאריך עצמו הוא חלק מהמתנה.</b>
-  של אמא כבר עבר, ושל מיכלי באמצע ינואר. <b>אמצע ינואר הוא לכן התאריך שמחבק את שתיהן</b> —
-  מספיק מאוחר כדי להיות יום ההולדת של מיכלי, ולא כל כך מאוחר שזה כבר לא קשור לשל אמא.
-  <br>סימנתי ב-🎂 את כל מה שיש לו מועד באמצע ינואר. <b>ארבעה מתוך האחד עשר</b>:
-  קברט, קזבלן, סיפור הפרברים ומרינה מקסימיליאן — ואצל מרינה זה אפילו
-  <b>שישי, 15 בינואר</b>, בול באמצע החודש.
-</div>
-
-<div class="how">
-  <b>איך בוחרים.</b>
-  <ol>
-    <li>עוברות על הגריד. בכל כרטיס יש את העיקר — איפה, מתי, כמה, ומי משחק.</li>
-    <li><b>פותחות ״כל הפרטים״</b> כדי לראות את כל השחקנים, כל זמני ההצגות וההסתייגויות.</li>
-    <li>מסמנות <b>1</b> למקום הראשון, <b>2</b> לשני ו-<b>3</b> לשלישי. לחיצה שנייה על אותו מספר מבטלת.</li>
-    <li>לוחצות על <b>לשלוח את הבחירות</b> למטה — ומקבלות הודעה מוכנה לוואטסאפ, למייל או להעתקה, כדי שנשווה בין שלושתנו ונסגור תאריך.</li>
-  </ol>
-</div>
-
-<h2 class="sec">הצגות <span>· חמש</span></h2>
+<h2 class="sec">הצגות</h2>
 <div class="grid">
 
-  <!-- ─── קברט ─────────────────────────────────────────────── -->
-  <article class="card" data-name="קברט" data-when="הטוב ביותר: שישי 19.2 ב-11:30 או ב-20:00" data-where="הקאמרי, תל אביב" data-price="₪279–379">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/cabaret-og.png" alt="קברט — התיאטרון הקאמרי" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">קברט</span></h3>
-      <div class="where">התיאטרון הקאמרי · אולם קאמרי 1 · שד׳ שאול המלך 19, תל אביב</div>
-      <div class="chips">
-        <span class="chip y">מחזה זמר גדול</span>
-        <span class="chip">₪279–379</span>
-        <span class="chip">2:45 עם הפסקה</span>
-        <span class="chip cake">🎂 אמצע ינואר</span>
-        <span class="chip r">16+ · עירום חלקי</span>
+  <!-- ─── קברט ─────────────────────────────── -->
+  <article class="card" data-name="קברט" data-when="שישי 19.2 ב-11:30 או ב-20:00" data-where="הקאמרי, תל אביב" data-price="₪279–379">
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/cabaret-og.png" alt="קברט" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">קברט</span></h3>
+        <div class="where">התיאטרון הקאמרי · אולם קאמרי 1, תל אביב</div>
+        <p class="key">רן דנקר · לאורה ריבלין · חני פירסטנברג</p>
+        <div class="chips">
+          <span class="chip">₪279–379</span>
+          <span class="chip">2:45</span>
+          <span class="chip cake">🎂 ינואר</span>
+          <span class="chip r">16+</span>
+        </div>
       </div>
-      <p class="hook">ברלין של שנות ה-30 על רקע עליית הנאצים. הפקה <b>immersive</b> — הקהל יושב בתוך המועדון סביב במה מרכזית. <b>רן דנקר, לאורה ריבלין וחני פירסטנברג</b>, תזמורת חיה ולהקה של 16.</p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג קברט">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמני ההצגות</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>מי על הבמה</h4>
-        <p class="cast"><b>רן דנקר</b> · <b>חני פירסטנברג</b> / ליהי טולדנו · נדב נייטס · <b>לאורה ריבלין</b> / דורית לב ארי · עמי ויינברג · כינרת לימוני / אולה שור סלקטר · שהם שיינר · מתן און ימי · טל פרלמן / רום צרניאק / נתנאל אוליבקוביץ / סער-רז פלינקר.
-        <br><span style="color:var(--dim)">בהפקה גם להקה של 16 רקדנים וזמרים ותזמורת חיה. חלק מהתפקידים בליהוק מתחלף — הדף של הקאמרי מציין במפורש שחלק מהשחקנים משתתפים לסירוגין, כך שכדאי לבדוק מי מופיע בתאריך שבוחרים.</span></p>
-
+        <p>רן דנקר · חני פירסטנברג / ליהי טולדנו · נדב נייטס · לאורה ריבלין / דורית לב ארי · עמי ויינברג · כינרת לימוני / אולה שור סלקטר · שהם שיינר · מתן און ימי · טל פרלמן / רום צרניאק / נתנאל אוליבקוביץ / סער-רז פלינקר. בנוסף להקה של 16 ותזמורת חיה. חלק מהשחקנים משתתפים לסירוגין.</p>
         <h4>על ההצגה</h4>
-        <p>מחזה מאת ג׳ו מאסטרוף, מוזיקה ג׳ון קנדר, מילים פרד אב. תרגום אלי ביז׳אווי, בימוי גלעד קמחי, ניהול מוזיקלי אמיר לקנר. סופר אמריקאי מתאהב בזמרת של מועדון הקיט-קט קלאב.</p>
-
+        <p>ברלין של שנות ה-30 על רקע עליית הנאצים. מחזה מאת ג׳ו מאסטרוף, מוזיקה ג׳ון קנדר, תרגום אלי ביז׳אווי, בימוי גלעד קמחי. הפקה immersive — הקהל יושב בתוך המועדון סביב במה מרכזית, לא בשורות מול במה.</p>
         <div class="warn">
-          <b>ארבעה דברים שכתובים בדף של הקאמרי עצמו:</b>
+          <b>מהדף של הקאמרי:</b>
           <ul>
-            <li>״ההצגה מומלצת לצפייה <b>מגיל 16 ומעלה</b>״</li>
-            <li>״ההצגה כוללת <b>עירום חלקי</b>״</li>
-            <li>״בהצגה נשמעים <b>הדי פיצוצים</b>״ — שווה מחשבה לפני שמזמינים את אמא</li>
+            <li>מומלץ לצפייה <b>מגיל 16 ומעלה</b></li>
+            <li>ההצגה כוללת <b>עירום חלקי</b></li>
+            <li>בהצגה נשמעים <b>הדי פיצוצים</b></li>
             <li>חובה להגיע עם תעודה מזהה · קוד לבוש שחור אלגנטי באזור ה-VIP</li>
           </ul>
         </div>
-
-        <h4>זמני ההצגות ומקומות פנויים</h4>
-        <p style="font-size:.8rem">״פנויים״ = כמה כיסאות המערכת מציגה כפנויים. ״רצף״ = כמה כיסאות <b>צמודים</b> ברצף הארוך ביותר — זה המספר שקובע אם אפשר לשבת שלושתנו יחד. האולם הוא 18 שורות, אז <b>שורות 1–7 הן השליש הקדמי</b>.</p>
+        <h4>זמני ההצגות · פנויים · רצף כיסאות צמודים</h4>
         <div class="scroller">
         <table>
-          <thead><tr><th>תאריך</th><th>שעה</th><th class="n">פנויים</th><th class="n">רצף</th><th>שורות</th><th></th></tr></thead>
+          <thead><tr><th>תאריך</th><th>שעה</th><th class="n">פנויים</th><th class="n">רצף</th><th></th></tr></thead>
           <tbody>
-            <tr><td>23.12 ד׳</td><td class="n">20:00</td><td class="n">16</td><td class="n">8</td><td>6–7</td><td><a href="https://tickets.cameri.co.il/order/45887" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr class="out"><td>24.12 ה׳</td><td class="n">19:00</td><td class="n">6</td><td class="n">1</td><td>בודדים</td><td>לא שלושה יחד</td></tr>
-            <tr class="out"><td>25.12 ו׳</td><td class="n">11:30</td><td class="n">2</td><td class="n">1</td><td>בודדים</td><td>לא שלושה יחד</td></tr>
-            <tr><td>25.12 ו׳</td><td class="n">20:00</td><td class="n">18</td><td class="n">8</td><td>7</td><td><a href="https://tickets.cameri.co.il/order/45890" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr><td>26.12 ש׳</td><td class="n">17:00</td><td class="n">9</td><td class="n">4</td><td>6–7</td><td><a href="https://tickets.cameri.co.il/order/45891" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr><td>27.12 א׳</td><td class="n">19:00</td><td class="n">23</td><td class="n">16</td><td>7</td><td><a href="https://tickets.cameri.co.il/order/45892" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr class="out"><td>28–29.12</td><td class="n">19:00</td><td class="n">0</td><td class="n">—</td><td>אזלו</td><td>—</td></tr>
-            <tr class="best"><td><span class="dot g"></span>11.01 ב׳</td><td class="n">19:30</td><td class="n">142</td><td class="n">29</td><td>1–4, 6, 7</td><td><a href="https://tickets.cameri.co.il/order/46036" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr class="best"><td><span class="dot g"></span>12.01 ג׳</td><td class="n">19:00</td><td class="n">134</td><td class="n">29</td><td>1–4, 6, 7</td><td><a href="https://tickets.cameri.co.il/order/46037" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr class="out"><td>13.01 ד׳</td><td class="n">19:00</td><td class="n">0</td><td class="n">—</td><td>אזלו</td><td>—</td></tr>
-            <tr><td>14.01 ה׳</td><td class="n">19:00</td><td class="n">90</td><td class="n">28</td><td>3, 4, 6, 7</td><td><a href="https://tickets.cameri.co.il/order/46039" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr><td>15.01 ו׳</td><td class="n">11:30</td><td class="n">61</td><td class="n">28</td><td>4, 6, 7</td><td><a href="https://tickets.cameri.co.il/order/46040" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr class="out"><td>15.01 ו׳</td><td class="n">20:00</td><td class="n">4</td><td class="n">1</td><td>בודדים</td><td>לא שלושה יחד</td></tr>
-            <tr><td>16.01 ש׳</td><td class="n">17:00</td><td class="n">55</td><td class="n">28</td><td>4, 6, 7</td><td><a href="https://tickets.cameri.co.il/order/46042" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr class="best"><td><span class="dot g"></span>17.01 א׳</td><td class="n">19:00</td><td class="n">141</td><td class="n">29</td><td>1–4, 6, 7</td><td><a href="https://tickets.cameri.co.il/order/46043" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr class="out"><td>16–17.02</td><td class="n">19:00</td><td class="n">0</td><td class="n">—</td><td>אזלו</td><td>—</td></tr>
-            <tr class="best"><td><span class="dot g"></span>18.02 ה׳</td><td class="n">19:00</td><td class="n">162</td><td class="n">29</td><td>1–4, 6, 7</td><td><a href="https://tickets.cameri.co.il/order/46131" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr class="best"><td><span class="dot g"></span>19.02 ו׳</td><td class="n">11:30</td><td class="n">181</td><td class="n">29</td><td>1–4, 6, 7</td><td><a href="https://tickets.cameri.co.il/order/46132" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr class="best"><td><span class="dot g"></span>19.02 ו׳</td><td class="n">20:00</td><td class="n">254</td><td class="n">29</td><td>כל הקדמיות</td><td><a href="https://tickets.cameri.co.il/order/46133" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
-            <tr><td>20.02 ש׳</td><td class="n">17:00</td><td class="n">120</td><td class="n">28</td><td>1–4, 6, 7</td><td><a href="https://tickets.cameri.co.il/order/46134" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr><td>23.12 ד׳</td><td class="n">20:00</td><td class="n">16</td><td class="n">8</td><td><a href="https://tickets.cameri.co.il/order/45887" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr class="out"><td>24.12 ה׳</td><td class="n">19:00</td><td class="n">6</td><td class="n">1</td><td>לא שלושה יחד</td></tr>
+            <tr class="out"><td>25.12 ו׳</td><td class="n">11:30</td><td class="n">2</td><td class="n">1</td><td>לא שלושה יחד</td></tr>
+            <tr><td>25.12 ו׳</td><td class="n">20:00</td><td class="n">18</td><td class="n">8</td><td><a href="https://tickets.cameri.co.il/order/45890" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr><td>26.12 ש׳</td><td class="n">17:00</td><td class="n">9</td><td class="n">4</td><td><a href="https://tickets.cameri.co.il/order/45891" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr><td>27.12 א׳</td><td class="n">19:00</td><td class="n">23</td><td class="n">16</td><td><a href="https://tickets.cameri.co.il/order/45892" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr class="out"><td>28–29.12</td><td class="n">19:00</td><td class="n">0</td><td class="n">—</td><td>אזלו</td></tr>
+            <tr class="best"><td>11.01 ב׳</td><td class="n">19:30</td><td class="n">142</td><td class="n">29</td><td><a href="https://tickets.cameri.co.il/order/46036" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr class="best"><td>12.01 ג׳</td><td class="n">19:00</td><td class="n">134</td><td class="n">29</td><td><a href="https://tickets.cameri.co.il/order/46037" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr class="out"><td>13.01 ד׳</td><td class="n">19:00</td><td class="n">0</td><td class="n">—</td><td>אזלו</td></tr>
+            <tr><td>14.01 ה׳</td><td class="n">19:00</td><td class="n">90</td><td class="n">28</td><td><a href="https://tickets.cameri.co.il/order/46039" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr class="best"><td>15.01 ו׳</td><td class="n">11:30</td><td class="n">61</td><td class="n">28</td><td><a href="https://tickets.cameri.co.il/order/46040" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr class="out"><td>15.01 ו׳</td><td class="n">20:00</td><td class="n">4</td><td class="n">1</td><td>לא שלושה יחד</td></tr>
+            <tr><td>16.01 ש׳</td><td class="n">17:00</td><td class="n">55</td><td class="n">28</td><td><a href="https://tickets.cameri.co.il/order/46042" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr class="best"><td>17.01 א׳</td><td class="n">19:00</td><td class="n">141</td><td class="n">29</td><td><a href="https://tickets.cameri.co.il/order/46043" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr class="out"><td>16–17.02</td><td class="n">19:00</td><td class="n">0</td><td class="n">—</td><td>אזלו</td></tr>
+            <tr><td>18.02 ה׳</td><td class="n">19:00</td><td class="n">162</td><td class="n">29</td><td><a href="https://tickets.cameri.co.il/order/46131" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr class="best"><td>19.02 ו׳</td><td class="n">11:30</td><td class="n">181</td><td class="n">29</td><td><a href="https://tickets.cameri.co.il/order/46132" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr class="best"><td>19.02 ו׳</td><td class="n">20:00</td><td class="n">254</td><td class="n">29</td><td><a href="https://tickets.cameri.co.il/order/46133" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
+            <tr><td>20.02 ש׳</td><td class="n">17:00</td><td class="n">120</td><td class="n">28</td><td><a href="https://tickets.cameri.co.il/order/46134" target="_blank" rel="noopener">לרכישה ↗</a></td></tr>
           </tbody>
         </table>
         </div>
-        <div class="note2">
-          <b>המסקנה:</b> כל דצמבר כמעט אזל — נשארו בו 9 עד 23 כיסאות להצגה, רובם בשורות 6–7.
-          <b>מינואר ואילך האולם פתוח לרווחה</b> ואפשר לבחור שורה קדמית. שלושה תאריכים פשוט לא מאפשרים לשבת שלושתנו יחד, והם מסומנים במחיקה.
-          <br>נבדק ידנית ב-2.12.2026 בערב. <b>מקומות נמכרים תוך כדי</b> — המספרים נועדו לבחור תאריך, לא להבטיח כיסא.
-        </div>
-
-        <h4>האולם</h4>
-        <figure class="thumb" style="aspect-ratio:16/9; border-radius:10px"><img src="img/cabaret-hall.jpg" alt="מפת האולם של קברט — במה מרכזית והמושבים סביבה" loading="lazy"></figure>
-        <p style="margin-top:8px"><b>זה לא אולם עם שורות מול במה.</b> הבמה במרכז, ה״מועדון״ סביבה, והכיסאות בקשתות ובשולחנות. המפה היא מ-11.1 — כל קישור ״לרכישה״ פותח את המפה החיה של אותו תאריך.</p>
-        <div class="gal">
-          <img src="img/cabaret-hani.jpg" alt="חני פירסטנברג" loading="lazy">
-          <img src="img/cabaret-laura.jpg" alt="לאורה ריבלין" loading="lazy">
-          <img src="img/cabaret-og.png" alt="קברט" loading="lazy">
-        </div>
-        <div class="links">
-          <a href="https://www.cameri.co.il/%D7%94%D7%A6%D7%92%D7%95%D7%AA_%D7%94%D7%A7%D7%90%D7%9E%D7%A8%D7%99/%d7%a7%d7%91%d7%a8%d7%98/" target="_blank" rel="noopener">לדף ההצגה בקאמרי ↗</a>
-        </div>
+        <p style="font-size:.76rem">מספרי המקומות נבדקו ב-2.12 ומשתנים תוך כדי. האולם הוא 18 שורות, ושורות 1–7 הן השליש הקדמי.</p>
+        <div class="links"><a href="https://www.cameri.co.il/%D7%94%D7%A6%D7%92%D7%95%D7%AA_%D7%94%D7%A7%D7%90%D7%9E%D7%A8%D7%99/%d7%a7%d7%91%d7%a8%d7%98/" target="_blank" rel="noopener">לדף ההצגה ↗</a></div>
       </div>
-    </details>
+    </div>
   </article>
 
-  <!-- ─── קזבלן ────────────────────────────────────────────── -->
-  <article class="card" data-name="קזבלן" data-when="הטוב ביותר: הצגת בוקר ב-11:00 (14.12 · 25.1 · 24.2 · 25.2)" data-where="הבימה, אולם רובינא" data-price="לא מופיע באתר">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/kazablan-hero.jpg" alt="קזבלן — תיאטרון הבימה" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">קזבלן</span></h3>
-      <div class="where">תיאטרון הבימה · אולם רובינא · ״המחזמר המצליח של כל הזמנים״</div>
-      <div class="chips">
-        <span class="chip y">מחזמר</span>
-        <span class="chip g">100 דק׳ · בלי הפסקה</span>
-        <span class="chip g">הצגות בוקר 11:00</span>
-        <span class="chip cake">🎂 סוף ינואר</span>
+  <!-- ─── קזבלן ────────────────────────────── -->
+  <article class="card" data-name="קזבלן" data-when="הצגת בוקר ב-11:00 — 14.12 · 25.1 · 24.2 · 25.2" data-where="הבימה, אולם רובינא" data-price="לא מופיע באתר">
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/kazablan-hero.jpg" alt="קזבלן" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">קזבלן</span></h3>
+        <div class="where">תיאטרון הבימה · אולם רובינא</div>
+        <p class="key">איתי לוי · טל מוסרי · פיני קדרון</p>
+        <div class="chips">
+          <span class="chip g">בוקר 11:00</span>
+          <span class="chip g">100 דק׳</span>
+          <span class="chip cake">🎂 ינואר</span>
+          <span class="chip">מחיר לא מופיע</span>
+        </div>
       </div>
-      <p class="hook">שכונת עוני ביפו, מזרחים ואשכנזים, וכל השירים שאמא יודעת בעל פה. בתפקיד הראשי <b>איתי לוי</b> (ליהוק כפול עם עופר חיון), ולצידו <b>טל מוסרי ופיני קדרון</b>. <b>ההימור הבטוח ביותר ברשימה.</b></p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג קזבלן">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמני ההצגות</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>מי על הבמה</h4>
-        <p class="cast">
-          קזבלן: <b>איתי לוי</b> / עופר חיון · מושיקו המספר: <b>פיני קדרון</b> · רוזה: שירן הוברמן / עמית זיתון ·
-          פלדמן: שמוליק כהן / עודד לאופולד / מיכאל כורש · מריומה: עדי זורע · רחל: אילי עלמני ·
-          יאנוש: טל קלאי · סרבסקי: עודד מנסטר · ג׳וש קצין המשטרה: <b>טל מוסרי</b> ·
-          השוטר מזרחי: דניאל חסין / אבירם קליך · מר שפיגל: שחר רז · גב׳ שפיגל: טירל יגוני ·
-          מר שמעון: ניל משען / לירן מזרחי · גב׳ שמעון: אלינור פלקסמן · שרלוטה: הילה הויזמן / מאיה מדג׳ר.
-        </p>
+        <p>קזבלן: <b>איתי לוי</b> / עופר חיון · מושיקו המספר: <b>פיני קדרון</b> · רוזה: שירן הוברמן / עמית זיתון · פלדמן: שמוליק כהן / עודד לאופולד / מיכאל כורש · מריומה: עדי זורע · רחל: אילי עלמני · יאנוש: טל קלאי · סרבסקי: עודד מנסטר · ג׳וש קצין המשטרה: <b>טל מוסרי</b> · השוטר מזרחי: דניאל חסין / אבירם קליך · מר שפיגל: שחר רז · גב׳ שפיגל: טירל יגוני · מר שמעון: ניל משען / לירן מזרחי · גב׳ שמעון: אלינור פלקסמן · שרלוטה: הילה הויזמן / מאיה מדג׳ר.</p>
         <h4>על ההצגה</h4>
-        <p>מחזה מאת יגאל מוסינזון ויואל זילברג, בימוי אלדר גוהר גרויסמן. פזמונים: דן אלמגור, חיים חפר ועמוס אטינגר. מוזיקה: דב (דובי) זלצר. ניהול מוזיקלי ועיבודים: טל בלכרוביץ׳. כוריאוגרפיה: מיכל שי.</p>
+        <p>שכונת עוני ביפו, מזרחים ואשכנזים ומחאה חברתית. מחזה מאת יגאל מוסינזון ויואל זילברג, בימוי אלדר גוהר גרויסמן, פזמונים דן אלמגור וחיים חפר, מוזיקה דב זלצר. 100 דקות בלי הפסקה, בלי הגבלת גיל.</p>
         <h4>זמני ההצגות</h4>
         <div class="scroller">
         <table>
           <thead><tr><th>תאריך</th><th>שעה</th><th>הערה</th></tr></thead>
           <tbody>
             <tr><td>13.12 א׳</td><td class="n">20:00</td><td>—</td></tr>
-            <tr class="best"><td><span class="dot g"></span>14.12 ב׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
+            <tr class="best"><td>14.12 ב׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
             <tr><td>24.01 א׳</td><td class="n">20:00</td><td>—</td></tr>
-            <tr class="best"><td><span class="dot g"></span>25.01 ב׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
+            <tr class="best"><td>25.01 ב׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
             <tr><td>25.01 ב׳</td><td class="n">19:00</td><td>—</td></tr>
-            <tr class="best"><td><span class="dot g"></span>24.02 ד׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
-            <tr><td>24.02 ד׳</td><td class="n">17:00</td><td>אחר הצהריים</td></tr>
-            <tr class="best"><td><span class="dot g"></span>25.02 ה׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
+            <tr class="best"><td>24.02 ד׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
+            <tr><td>24.02 ד׳</td><td class="n">17:00</td><td>—</td></tr>
+            <tr class="best"><td>25.02 ה׳</td><td class="n">11:00</td><td>הצגת בוקר</td></tr>
           </tbody>
         </table>
         </div>
-        <div class="note2">
-          <b>למה זה ההימור הבטוח:</b> 100 דקות בלי הפסקה זה הכי קל פיזית מכל הרשימה,
-          חצי מההצגות הן ב-11:00 בבוקר — הרבה יותר נוח מערב ב-20:00 —
-          וזה <b>המחזמר של הנעורים של אמא</b>, לא סתם ״הצגה טובה״.
-          <br>⚠️ לא בדקתי מקומות פנויים, ו<b>אין מחירים בדף של הבימה</b>. המחיר נחשף רק אחרי בחירת מושב.
-        </div>
-        <div class="links">
-          <a href="https://www.habima.co.il/shows/%D7%A7%D7%96%D7%91%D7%9C%D7%9F/" target="_blank" rel="noopener">לדף ההצגה בהבימה ↗</a>
-        </div>
+        <p style="font-size:.76rem">המחיר לא מופיע בדף של הבימה ונחשף רק אחרי בחירת מושב. קופת הבימה: 03-6295555.</p>
+        <div class="links"><a href="https://www.habima.co.il/shows/%D7%A7%D7%96%D7%91%D7%9C%D7%9F/" target="_blank" rel="noopener">לדף ההצגה ↗</a></div>
       </div>
-    </details>
+    </div>
   </article>
 
-  <!-- ─── סיפור הפרברים ────────────────────────────────────── -->
-  <article class="card" data-name="סיפור הפרברים" data-when="הטוב ביותר: מטינת שישי ב-12:00 (25.12 · 22.1 · 12.2)" data-where="בית ליסין, תל אביב" data-price="לא מופיע באתר">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/play-westside.jpg" alt="סיפור הפרברים — המחזמר, תיאטרון בית ליסין" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">סיפור הפרברים</span></h3>
-      <div class="where">תיאטרון בית ליסין · אולם 1 · דיזנגוף 101 תל אביב (כניסה מפרישמן 44)</div>
-      <div class="chips">
-        <span class="chip y">מחזמר גדול</span>
-        <span class="chip g">110 דק׳ · בלי הפסקה</span>
-        <span class="chip g">שלוש מטינות שישי</span>
-        <span class="chip cake">🎂 אמצע ינואר</span>
-        <span class="chip r">אין כניסה למאחרים</span>
+  <!-- ─── סיפור הפרברים ────────────────────── -->
+  <article class="card" data-name="סיפור הפרברים" data-when="מטינת שישי ב-12:00 — 25.12 · 22.1 · 12.2" data-where="בית ליסין, תל אביב" data-price="לא מופיע באתר">
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/play-westside.jpg" alt="סיפור הפרברים" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">סיפור הפרברים</span></h3>
+        <div class="where">תיאטרון בית ליסין · דיזנגוף 101, תל אביב</div>
+        <p class="key">רביב כנר · מגי אזרזר · דור הררי · לינוי כהן</p>
+        <div class="chips">
+          <span class="chip g">מטינת שישי 12:00</span>
+          <span class="chip g">110 דק׳</span>
+          <span class="chip cake">🎂 ינואר</span>
+          <span class="chip r">אין כניסה למאחרים</span>
+        </div>
       </div>
-      <p class="hook">ברנשטיין וסונדהיים, <b>תזמורת חיה ומנצח על הבמה</b> — הדבר היחיד בעמוד שלא עובד בפלייבק. <b>רביב כנר, מגי אזרזר, דור הררי ולינוי כהן.</b> חמש מועמדויות לפרסי התיאטרון 2026.</p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג סיפור הפרברים">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמני ההצגות</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>מי על הבמה</h4>
-        <p class="cast"><b>רביב כנר</b> · <b>מגי אזרזר</b> · <b>דור הררי</b> · <b>לינוי כהן</b> · הראל ליסמן · יניב לוי · דור אלמקייס / דורון אורן · יעל אברם · רותם קינן · שירה אלתרמן · יהב בראונשטיין · תום גירון · רומי דובדבני · אלון דוידובסקי · עודד דנגור · ארנון הרינג · עמית ויינר · גל טופולנסקי · עומר טישאואר · מאיה יהב · רותם יהודה · לירון כהן · טל לוי קצנשטיין / מאיה פשר · עמית מוריס · טל סלומון · סתיו צוברי · ארז צמח · גוני קדם · יובל קלו · איתן קריפס · נדב שחם · עומרי מלל.
-        <br><span style="color:var(--dim)">מנצח: גיורא ליננברג, עם 12 נגנים על הבמה.</span></p>
+        <p><b>רביב כנר · מגי אזרזר · דור הררי · לינוי כהן</b> · הראל ליסמן · יניב לוי · דור אלמקייס / דורון אורן · יעל אברם · רותם קינן · שירה אלתרמן · יהב בראונשטיין · תום גירון · רומי דובדבני · אלון דוידובסקי · עודד דנגור · ארנון הרינג · עמית ויינר · גל טופולנסקי · עומר טישאואר · מאיה יהב · רותם יהודה · לירון כהן · טל לוי קצנשטיין / מאיה פשר · עמית מוריס · טל סלומון · סתיו צוברי · ארז צמח · גוני קדם · יובל קלו · איתן קריפס · נדב שחם · עומרי מלל. מנצח: גיורא ליננברג, עם 12 נגנים.</p>
         <h4>על ההצגה</h4>
-        <p>המוזיקה של <b>לאונרד ברנשטיין</b> והפזמונים של <b>סטיבן סונדהיים</b>, תרגום אלי ביז׳אווי, בימוי אלדר גוהר גרויסמן, כוריאוגרפיה מיכל שי, תפאורה רוני תורן. הגרסה המודרנית ל״רומיאו ויוליה״ — אהבה אסורה בין שתי כנופיות ברחובות ניו יורק.
-        <br>מועמדויות 2026: מגי אזרזר (תפקיד משנה), לינוי כהן (פריצת השנה), אלי ביז׳אווי (תרגום), רוני תורן (תפאורה), נדב ברנע (תאורה).</p>
+        <p>המוזיקה של לאונרד ברנשטיין והפזמונים של סטיבן סונדהיים, תרגום אלי ביז׳אווי, בימוי אלדר גוהר גרויסמן. תזמורת חיה ומנצח על הבמה. חמש מועמדויות לפרסי התיאטרון 2026.</p>
         <h4>זמני ההצגות</h4>
         <div class="scroller">
         <table>
@@ -520,130 +372,107 @@ footer a{color:var(--soft)}
           <tbody>
             <tr><td>22.12 ג׳</td><td class="n">20:00</td><td>כתוביות באנגלית</td></tr>
             <tr><td>23.12 ד׳</td><td class="n">20:00</td><td>—</td></tr>
-            <tr><td>24.12 ה׳</td><td class="n">16:00</td><td>אחר הצהריים</td></tr>
+            <tr><td>24.12 ה׳</td><td class="n">16:00</td><td>—</td></tr>
             <tr><td>24.12 ה׳</td><td class="n">20:00</td><td>כתוביות בצרפתית</td></tr>
-            <tr class="best"><td><span class="dot g"></span>25.12 ו׳</td><td class="n">12:00</td><td>מטינה · שישי בצהריים</td></tr>
+            <tr class="best"><td>25.12 ו׳</td><td class="n">12:00</td><td>מטינה</td></tr>
             <tr><td>26.12 ש׳</td><td class="n">20:00</td><td>—</td></tr>
             <tr><td>20.01 ד׳</td><td class="n">20:00</td><td>—</td></tr>
             <tr><td>21.01 ה׳</td><td class="n">20:00</td><td>—</td></tr>
-            <tr class="best"><td><span class="dot g"></span>22.01 ו׳</td><td class="n">12:00</td><td>מטינה · שישי בצהריים</td></tr>
+            <tr class="best"><td>22.01 ו׳</td><td class="n">12:00</td><td>מטינה</td></tr>
             <tr><td>23.01 ש׳</td><td class="n">19:30</td><td>—</td></tr>
             <tr><td>24.01 א׳</td><td class="n">20:00</td><td>כתוביות באנגלית</td></tr>
             <tr><td>11.02 ה׳</td><td class="n">20:00</td><td>—</td></tr>
-            <tr class="best"><td><span class="dot g"></span>12.02 ו׳</td><td class="n">12:00</td><td>מטינה · שישי בצהריים</td></tr>
+            <tr class="best"><td>12.02 ו׳</td><td class="n">12:00</td><td>מטינה</td></tr>
             <tr><td>13.02 ש׳</td><td class="n">20:00</td><td>—</td></tr>
             <tr><td>14.02 א׳</td><td class="n">20:00</td><td>כתוביות באנגלית</td></tr>
             <tr><td>15.02 ב׳</td><td class="n">20:00</td><td>—</td></tr>
           </tbody>
         </table>
         </div>
-        <div class="note2">
-          <b>למה זו חוויה ולא עוד הצגה:</b> תזמורת חיה ומנצח על הבמה. השירים (Tonight, America, Maria) מוכרים גם למי שלא ראה את ההצגה, מהסרט. ו-110 דקות בלי הפסקה זה אותו אורך בדיוק כמו קזבלן.
-          <br>⚠️ בית ליסין לא מציג מחיר עד בחירת מושב. בדקתי את מפת האולם של שישי 22.1 ב-12:00 — האולם פתוח, אבל <b>מקרא המחירים לא מופיע שם בכלל</b>, רק פנוי/תפוס.
-          <br>⚠️ ״לא תותר הכניסה למאחרים״ — כתוב במפורש בדף ההצגה.
-        </div>
+        <p style="font-size:.76rem">המחיר לא מופיע בדף של בית ליסין ונחשף רק אחרי בחירת מושב. קופת בית ליסין: 03-7255333.</p>
         <div class="links">
-          <a href="https://www.lessin.co.il/shows/%d7%a1%d7%99%d7%a4%d7%95%d7%a8-%d7%94%d7%a4%d7%a8%d7%91%d7%a8%d7%99%d7%9d-%d7%94%d7%9e%d7%97%d7%96%d7%9e%d7%a8/" target="_blank" rel="noopener">לדף ההצגה בבית ליסין ↗</a>
-          <a class="buy" href="https://lessin.pres.global/eWeb/event/45358" target="_blank" rel="noopener">כרטיסים · שישי 22.1 ב-12:00 ↗</a>
+          <a href="https://www.lessin.co.il/shows/%d7%a1%d7%99%d7%a4%d7%95%d7%a8-%d7%94%d7%a4%d7%a8%d7%91%d7%a8%d7%99%d7%9d-%d7%94%d7%9e%d7%97%d7%96%d7%9e%d7%a8/" target="_blank" rel="noopener">לדף ההצגה ↗</a>
+          <a class="buy" href="https://lessin.pres.global/eWeb/event/45358" target="_blank" rel="noopener">כרטיסים · 22.1 ב-12:00 ↗</a>
         </div>
       </div>
-    </details>
+    </div>
   </article>
 
-  <!-- ─── הלוויה חורפית ────────────────────────────────────── -->
+  <!-- ─── הלוויה חורפית ────────────────────── -->
   <article class="card" data-name="הלוויה חורפית" data-when="20.12 ב-20:30 · 21.12 · 21.2 · 22.2" data-where="הקאמרי, תל אביב" data-price="לא מופיע באתר">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/funeral-og.png" alt="הלוויה חורפית — התיאטרון הקאמרי" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">הלוויה חורפית</span></h3>
-      <div class="where">התיאטרון הקאמרי · חנוך לוין · בימוי מתן אמסלם</div>
-      <div class="chips">
-        <span class="chip g">האופציה המצחיקה</span>
-        <span class="chip g">שעה ו-45 · הקצרה ביותר</span>
-        <span class="chip">בלי הגבלת גיל</span>
-        <span class="chip y">רבקה מיכאלי</span>
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/funeral-og.png" alt="הלוויה חורפית" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">הלוויה חורפית</span></h3>
+        <div class="where">התיאטרון הקאמרי · חנוך לוין</div>
+        <p class="key">דרור קרן · רבקה מיכאלי</p>
+        <div class="chips">
+          <span class="chip g">קומדיה</span>
+          <span class="chip g">שעה ו-45</span>
+          <span class="chip">רק ערב</span>
+          <span class="chip">מחיר לא מופיע</span>
+        </div>
       </div>
-      <p class="hook">חתונה והלוויה באותו ערב, ומכאן מתחיל מרדף. הקאמרי מגדירים את זה <b>״קומדיה (קצת) עצובה״</b>. <b>דרור קרן ורבקה מיכאלי</b> — ומיכאלי על הבמה היא סיבה בפני עצמה.</p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג הלוויה חורפית">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמני ההצגות</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>מי על הבמה</h4>
-        <p class="cast"><b>דרור קרן</b> · <b>רבקה מיכאלי</b> · אולה שור סלקטר · ערן מור · רוני נתנאל / חן גרטי · אלון סנדלר · איה גרניט שבא · שמחה ברבירו · תום חודורוב · נדב אסולין · דודו ניב · דן שפירא · שקד זנדני.
-        <br><span style="color:var(--dim)">רוני נתנאל וחן גרטי משתתפות לסירוגין.</span></p>
+        <p><b>דרור קרן · רבקה מיכאלי</b> · אולה שור סלקטר · ערן מור · רוני נתנאל / חן גרטי · אלון סנדלר · איה גרניט שבא · שמחה ברבירו · תום חודורוב · נדב אסולין · דודו ניב · דן שפירא · שקד זנדני.</p>
         <h4>על ההצגה</h4>
-        <p>״אחת הקומדיות השנונות והחריפות שכתב חנוך לוין, בליווי שירי אהבה על-זמניים״. אמו של לצ׳ק מתה והוא רוצה הלוויה ראויה — ובאותו ערב בדיוק מתחתנת בת המשפחה.
-        <br>תפאורה ערן עצמון, תלבושות מרינה שרויקו, מוזיקה גל לב.</p>
-        <div class="note2">
-          מהביקורות שבדף הקאמרי: ״הלוויה חורפית = הנאה קיצית. מחזה נפלא, הצגה נהדרת, קאסט משובח״ (עודד בן עמי, קשת 12) · ״הקסם של חנוך לוין חוזר״ (גיא מולדבסקי, וסטי).
-        </div>
+        <p>״קומדיה (קצת) עצובה״ מאת חנוך לוין, בימוי מתן אמסלם. אמו של לצ׳ק מתה והוא רוצה הלוויה ראויה — ובאותו ערב מתחתנת בת המשפחה. שעה ו-45 בלי הפסקה, בלי הגבלת גיל.</p>
         <h4>זמני ההצגות</h4>
         <div class="scroller">
         <table>
           <thead><tr><th>תאריך</th><th>שעה</th><th>הערה</th></tr></thead>
           <tbody>
             <tr><td>20.12 א׳</td><td class="n">20:30</td><td>—</td></tr>
-            <tr class="out"><td>21.12 ב׳</td><td class="n">18:00</td><td>אזלו הכרטיסים</td></tr>
+            <tr class="out"><td>21.12 ב׳</td><td class="n">18:00</td><td>אזלו</td></tr>
             <tr><td>21.12 ב׳</td><td class="n">20:30</td><td>כתוביות בעברית</td></tr>
             <tr><td>21.02 א׳</td><td class="n">20:00</td><td>—</td></tr>
             <tr><td>22.02 ב׳</td><td class="n">19:00</td><td>כתוביות בעברית</td></tr>
           </tbody>
         </table>
         </div>
-        <div class="note2">
-          ⚠️ לא בדקתי מקומות פנויים בהצגה הזו — <b>רק בקברט</b>. ואין מחיר בדף.
-          <br><b>החיסרון:</b> אין לה אף הצגת בוקר, וכל המועדים הם 19:00–20:30.
-        </div>
-        <div class="gal">
-          <img src="img/funeral-dror.jpg" alt="דרור קרן" loading="lazy">
-          <img src="img/funeral-rivka.jpg" alt="רבקה מיכאלי" loading="lazy">
-          <img src="img/funeral-og.png" alt="הלוויה חורפית" loading="lazy">
-        </div>
-        <div class="links">
-          <a href="https://www.cameri.co.il/%D7%94%D7%A6%D7%92%D7%95%D7%AA_%D7%94%D7%A7%D7%90%D7%9E%D7%A8%D7%99/%d7%94%d7%9c%d7%95%d7%95%d7%99%d7%94_%d7%97%d7%95%d7%a8%d7%a4%d7%99%d7%aa/" target="_blank" rel="noopener">לדף ההצגה בקאמרי ↗</a>
-        </div>
+        <div class="links"><a href="https://www.cameri.co.il/%D7%94%D7%A6%D7%92%D7%95%D7%AA_%D7%94%D7%A7%D7%90%D7%9E%D7%A8%D7%99/%d7%94%d7%9c%d7%95%d7%95%d7%99%d7%94_%d7%97%d7%95%d7%a8%d7%a4%d7%99%d7%aa/" target="_blank" rel="noopener">לדף ההצגה ↗</a></div>
       </div>
-    </details>
+    </div>
   </article>
 
-  <!-- ─── בוסתן ספרדי ──────────────────────────────────────── -->
-  <article class="card" data-name="בוסתן ספרדי" data-when="07.12 · 15.12 · 16.12 · 18.2 · 20.2 — כולן ב-20:00" data-where="הבימה, תל אביב" data-price="לא מופיע באתר">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/play-bustan.jpg" alt="בוסתן ספרדי — תיאטרון הבימה" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">בוסתן ספרדי</span></h3>
-      <div class="where">תיאטרון הבימה · מאת יצחק נבון · בימוי צדי צרפתי</div>
-      <div class="chips">
-        <span class="chip y">קלאסיקה ישראלית</span>
-        <span class="chip g">110 דק׳ · בלי הפסקה</span>
-        <span class="chip r">רק הצגות ערב 20:00</span>
+  <!-- ─── בוסתן ספרדי ──────────────────────── -->
+  <article class="card" data-name="בוסתן ספרדי" data-when="7.12 · 15.12 · 16.12 · 18.2 · 20.2 — כולן ב-20:00" data-where="הבימה, תל אביב" data-price="לא מופיע באתר">
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/play-bustan.jpg" alt="בוסתן ספרדי" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">בוסתן ספרדי</span></h3>
+        <div class="where">תיאטרון הבימה · מאת יצחק נבון</div>
+        <p class="key">חני נחמיאס · טל מוסרי · רוני דלומי</p>
+        <div class="chips">
+          <span class="chip g">110 דק׳</span>
+          <span class="chip r">רק ערב 20:00</span>
+          <span class="chip">מחיר לא מופיע</span>
+        </div>
       </div>
-      <p class="hook">ירושלים של לפני קום המדינה, חצר של משפחה ספרדית, שידוכים ורומנסות בלדינו. <b>חני נחמיאס, טל מוסרי ורוני דלומי.</b> מבחינת ״מוכר לאמא״ זו אולי החזקה מכולן.</p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג בוסתן ספרדי">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמני ההצגות</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>מי על הבמה</h4>
-        <p class="cast">
-          סולטנה: <b>חני נחמיאס</b> · מושון: <b>טל מוסרי</b> · ויקטוריה: <b>רוני דלומי</b> / גלית גיאת / אילי עלמני ·
-          ניסימיקו, דניאל, אלברטו: גל גולדשטיין / עומר קרן · מרקו: שחר רז / מור חנסון ·
-          מכלוף / בחור / נער: מתן שביט / עומר קרן · לונה / אישה: דוית גביש / שיר אברמוב ·
-          סלמון / חכם שבתאי: שפי מרציאנו / דניאל חסין · זהרה: מיקי פלג-רוטשטיין / עמית זיתון.
-        </p>
+        <p>סולטנה: <b>חני נחמיאס</b> · מושון: <b>טל מוסרי</b> · ויקטוריה: <b>רוני דלומי</b> / גלית גיאת / אילי עלמני · ניסימיקו, דניאל, אלברטו: גל גולדשטיין / עומר קרן · מרקו: שחר רז / מור חנסון · מכלוף: מתן שביט / עומר קרן · לונה: דוית גביש / שיר אברמוב · סלמון / חכם שבתאי: שפי מרציאנו / דניאל חסין · זהרה: מיקי פלג-רוטשטיין / עמית זיתון.</p>
         <h4>על ההצגה</h4>
-        <p>מאת <b>יצחק נבון</b>, בימוי צדי צרפתי. ניהול מוזיקלי גיורא ליננברג, תפאורה ארז יניב, תלבושות אנה כרושצובה. הקלאסיקה הישראלית שחוזרת להבימה.</p>
+        <p>ירושלים של לפני קום המדינה, חצר של משפחה ספרדית, שידוכים ורומנסות בלדינו. מאת יצחק נבון, בימוי צדי צרפתי, ניהול מוזיקלי גיורא ליננברג. 110 דקות בלי הפסקה.</p>
         <h4>זמני ההצגות</h4>
         <div class="scroller">
         <table>
@@ -657,453 +486,297 @@ footer a{color:var(--soft)}
           </tbody>
         </table>
         </div>
-        <div class="note2">
-          <b>למה זה פה:</b> ״בוסתן ספרדי״ הוא שם שאמא מכירה מהעיבודים הקודמים, וה<b>לדינו והרומנסות</b> הם בדיוק אותו סוג זיכרון כמו השירים בקזבלן.
-          <br>⚠️ <b>החיסרון היחיד, וכדאי לשים לב אליו:</b> אין לה אפילו הצגת בוקר אחת. כל חמש ההצגות הן ב-20:00 בערב, וזה מה שהוריד אותה מהמקום הראשון.
-        </div>
         <div class="links">
-          <a href="https://www.habima.co.il/shows/%D7%91%D7%95%D7%A1%D7%AA%D7%9F-%D7%A1%D7%A4%D7%A8%D7%93%D7%99-2021/" target="_blank" rel="noopener">לדף ההצגה בהבימה ↗</a>
-          <a class="buy" href="https://tickets.habima.co.il/order/51307" target="_blank" rel="noopener">כרטיסים · חמישי 18.2 ↗</a>
+          <a href="https://www.habima.co.il/shows/%D7%91%D7%95%D7%A1%D7%AA%D7%9F-%D7%A1%D7%A4%D7%A8%D7%93%D7%99-2021/" target="_blank" rel="noopener">לדף ההצגה ↗</a>
+          <a class="buy" href="https://tickets.habima.co.il/order/51307" target="_blank" rel="noopener">כרטיסים · 18.2 ↗</a>
         </div>
       </div>
-    </details>
+    </div>
   </article>
 
 </div>
 
-<h2 class="sec">הופעות <span>· שש</span></h2>
+<h2 class="sec">הופעות</h2>
 <div class="grid">
 
-  <!-- ─── מרינה מקסימיליאן ─────────────────────────────────── -->
+  <!-- ─── מרינה מקסימיליאן ─────────────────── -->
   <article class="card" data-name="מרינה מקסימיליאן — מופע פסנתר" data-when="שישי 15.1.2027 ב-21:00" data-where="היכל התרבות מנשה, גן שמואל" data-price="עד ₪169">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/show-marina.jpg" alt="מרינה מקסימיליאן — מופע פסנתר, היכל התרבות מנשה" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">מרינה מקסימיליאן</span></h3>
-      <div class="where">היכל התרבות מנשה, גן שמואל · <b>הקרוב ביותר לבית חפר מכל מה שבעמוד</b></div>
-      <div class="chips">
-        <span class="chip y">מופע פסנתר · היא לבד</span>
-        <span class="chip g">עד ₪169</span>
-        <span class="chip g">שעה ו-10 דק׳</span>
-        <span class="chip cake">🎂 שישי 15.1 — בול באמצע ינואר</span>
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/show-marina.jpg" alt="מרינה מקסימיליאן" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">מרינה מקסימיליאן</span></h3>
+        <div class="where">היכל התרבות מנשה, גן שמואל · הכי קרוב לבית</div>
+        <p class="key">מופע פסנתר · <b>שישי 15.1 ב-21:00</b></p>
+        <div class="chips">
+          <span class="chip g">עד ₪169</span>
+          <span class="chip g">שעה ו-10</span>
+          <span class="chip cake">🎂 15.1</span>
+        </div>
       </div>
-      <p class="hook">היא לבד מול פסנתר באולם תרבות קטן — <b>ההפך הגמור מארנה</b>. ולא תל אביב: גן שמואל זה לידנו, בלי חניה ובלי נסיעה. <b>והתאריך נופל בדיוק על יום ההולדת של מיכלי.</b></p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג מרינה מקסימיליאן">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמן המופע</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>על המופע</h4>
-        <p>בלשון הדף: ״היוצרת והזמרת הוירטואוזית הכי מרתקת במוזיקה הישראלית, <b>במופע פסנתר סוחף, מרגש וייחודי</b>״.
-        מרשימת השירים שבאתר: ״בוער בי השינוי״, ״ביחד״, ״מחכה לנס״, ״רגעים״, Hurricane, Tango ו-Glow Now.</p>
+        <p>היא לבד מול פסנתר. מהדף: ״היוצרת והזמרת הוירטואוזית הכי מרתקת במוזיקה הישראלית, במופע פסנתר סוחף, מרגש וייחודי״. מהשירים: ״בוער בי השינוי״, ״ביחד״, ״מחכה לנס״, ״רגעים״, Hurricane, Tango, Glow Now.</p>
         <h4>מתי</h4>
         <div class="scroller">
         <table>
-          <thead><tr><th>תאריך</th><th>שעה</th><th>אולם</th></tr></thead>
-          <tbody>
-            <tr class="best"><td><span class="dot g"></span>15.01 ו׳</td><td class="n">21:00</td><td>היכל התרבות מנשה · גן שמואל</td></tr>
-          </tbody>
+          <thead><tr><th>תאריך</th><th>שעה</th><th>משך</th></tr></thead>
+          <tbody><tr class="best"><td>15.01 ו׳</td><td class="n">21:00</td><td>שעה ו-10 דק׳</td></tr></tbody>
         </table>
         </div>
-        <div class="note2">
-          <b>זו התשובה הישירה ל״חוויה ולא סתם לשבת באולם״:</b> מרינה לבד מול פסנתר, באולם תרבות קטן, לא ארנה של אלפי מקומות. <b>זה ההפך הגמור מהיכל מנורה</b> — ובדיוק בגלל זה שני הכרטיסים האלה הם שתי אפשרויות שונות ולא שתי גרסאות של אותו דבר.
-          <br>⚠️ הדף הרשמי מדפיס ״מחיר 0 עד 169 ₪״. את התחתון לא הבנתי, את העליון כן — <b>₪169</b>.
-          <br>📞 להזמנה ובירור מקומות: <b>04-6177311</b> (קופת מועצה אזורית מנשה).
-        </div>
-        <div class="links">
-          <a href="https://menashe.smarticket.co.il/%D7%9E%D7%90%D7%A8%D7%99%D7%A0%D7%94_%D7%9E%D7%A7%D7%A1%D7%99%D7%9E%D7%99%D7%9C%D7%99%D7%90%D7%9F_-_%D7%9E%D7%95%D7%A4%D7%A2_%D7%A4%D7%A1%D7%A0%D7%AA%D7%A8/?id=2507" target="_blank" rel="noopener">לדף המופע ולרכישה ↗</a>
-        </div>
+        <p style="font-size:.76rem">הדף הרשמי מדפיס ״מחיר 0 עד 169 ₪״. קופת מועצה אזורית מנשה: 04-6177311.</p>
+        <div class="links"><a href="https://menashe.smarticket.co.il/%D7%9E%D7%90%D7%A8%D7%99%D7%A0%D7%94_%D7%9E%D7%A7%D7%A1%D7%99%D7%9E%D7%99%D7%9C%D7%99%D7%90%D7%9F_-_%D7%9E%D7%95%D7%A4%D7%A2_%D7%A4%D7%A1%D7%A0%D7%AA%D7%A8/?id=2507" target="_blank" rel="noopener">לדף המופע ולרכישה ↗</a></div>
       </div>
-    </details>
+    </div>
   </article>
 
-  <!-- ─── עידן רייכל ───────────────────────────────────────── -->
+  <!-- ─── עידן רייכל ───────────────────────── -->
   <article class="card" data-name="עידן רייכל — פסנתר ושירים" data-when="שישי 18.12 ב-14:00 (או ב-21:00)" data-where="מועדון זאפה הרצליה" data-price="₪199">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/show-raichel.jpg" alt="עידן רייכל — פסנתר ושירים, זאפה הרצליה" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">עידן רייכל</span></h3>
-      <div class="where">מועדון זאפה הרצליה · מדינת היהודים 85 · <b>חצי שעה מהבית</b></div>
-      <div class="chips">
-        <span class="chip y">פסנתר סולו</span>
-        <span class="chip g">₪199</span>
-        <span class="chip g">שישי ב-14:00</span>
-        <span class="chip g">שולחנות וישיבה</span>
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/show-raichel.jpg" alt="עידן רייכל" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">עידן רייכל</span></h3>
+        <div class="where">מועדון זאפה הרצליה · חצי שעה מהבית</div>
+        <p class="key">פסנתר ושירים · <b>שישי 18.12 ב-14:00</b></p>
+        <div class="chips">
+          <span class="chip g">₪199</span>
+          <span class="chip g">שולחנות וישיבה</span>
+          <span class="chip">גם ב-21:00</span>
+        </div>
       </div>
-      <p class="hook">הוא לבד מול פסנתר, ״<b>כפי שהשירים נכתבו במקור</b>״ — ממעמקים, מילים יפות מאלה, תחזור. <b>השעה הטובה בעמוד</b> (שישי 14:00) והמקום הקרוב ביותר אחרי גן שמואל. יושבים ליד שולחן ואפשר גם לאכול.</p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג עידן רייכל">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמני המופעים</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>על המופע</h4>
-        <p>מהדף של זאפה: ״במופע הוא מציג את עצמו באופן חשוף, מספר לקהל סיפורים ומגיש את שיריו מכל האלבומים <b>כפי שנכתבו במקור — על הפסנתר</b>״.
-        מרשימת השירים שבדף: ״מילים יפות מאלה״, ״ממעמקים״, ״לפני שייגמר״, ״שאריות של החיים״ ו״תחזור״.</p>
+        <p>מהדף: ״במופע הוא מציג את עצמו באופן חשוף, מספר לקהל סיפורים ומגיש את שיריו מכל האלבומים כפי שנכתבו במקור — על הפסנתר״. מהשירים: ״מילים יפות מאלה״, ״ממעמקים״, ״לפני שייגמר״, ״שאריות של החיים״, ״תחזור״.</p>
         <h4>מתי</h4>
         <div class="scroller">
         <table>
           <thead><tr><th>תאריך</th><th>שעה</th><th>פתיחת דלתות</th></tr></thead>
           <tbody>
-            <tr class="best"><td><span class="dot g"></span>18.12 ו׳</td><td class="n">14:00</td><td class="n">12:00</td></tr>
+            <tr class="best"><td>18.12 ו׳</td><td class="n">14:00</td><td class="n">12:00</td></tr>
             <tr><td>18.12 ו׳</td><td class="n">21:00</td><td>לא מופיע</td></tr>
           </tbody>
         </table>
         </div>
-        <div class="note2">
-          <b>זה מועדון ולא אולם — ואמרת שזה בסדר, כל עוד אמא יכולה לשבת. אז הנה בדיוק מה שכתוב בדף:</b>
-          ״לתשומת לבכם, <b>הישיבה במקומות לא מסומנים</b> והמופע מתקיים <b>בקונספט מסעדה</b>. מומלץ להגיע מוקדם״.
-          <br>כלומר: <b>יושבים, ליד שולחן, ואפשר גם לאכול</b> — אבל המקומות אינם ממוספרים, ולכן מי שבא בפתיחת הדלתות ב-12:00 בוחר את השולחן. זה לא ״אולי יהיה כיסא״, זה ״הכיסא תלוי במי שמגיע ראשון״.
-        </div>
-        <div class="note2">
-          <b>למה זה אחד השניים המסומנים:</b> אותו היגיון שעבד אצל מרינה — <b>אמן לבד מול פסנתר</b>, מרחק נגיעה, ולא ארנה. אבל כאן גם <b>השעה הטובה בעמוד</b> (שישי 14:00, חוזרות לפני שבת) וגם המקום הקרוב ביותר אחרי גן שמואל.
-          <br>⚠️ <b>התנגשות:</b> ירדנה ארזי היא באותו שישי בדיוק, 18.12 ב-13:30. אפשר רק אחת מהשתיים.
-          <br>⚠️ משך המופע לא מופיע בדף.
-        </div>
+        <div class="warn"><b>מהדף של זאפה:</b> ״הישיבה במקומות לא מסומנים והמופע מתקיים בקונספט מסעדה. מומלץ להגיע מוקדם״. יושבים ליד שולחן, אבל המקומות אינם ממוספרים.</div>
+        <p style="font-size:.76rem">באותו שישי גם ירדנה ארזי ב-13:30.</p>
         <div class="links">
-          <a href="https://www.zappa-club.co.il/event/%D7%A8%D7%99%D7%99%D7%9B%D7%9C-%D7%A4%D7%A1%D7%A0%D7%AA%D7%A8-%D7%A9%D7%99%D7%A8%D7%99%D7%9D-%D7%96%D7%90%D7%A4%D7%94-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94-22419562/" target="_blank" rel="noopener">המופע של 14:00 ↗</a>
-          <a class="buy" href="https://www.zappa-club.co.il/event/%D7%A8%D7%99%D7%99%D7%9B%D7%9C-%D7%A4%D7%A1%D7%A0%D7%AA%D7%A8-%D7%A9%D7%99%D7%A8%D7%99%D7%9D-%D7%96%D7%90%D7%A4%D7%94-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94-22419561/" target="_blank" rel="noopener">המופע של 21:00 ↗</a>
+          <a href="https://www.zappa-club.co.il/event/%D7%A8%D7%99%D7%99%D7%9B%D7%9C-%D7%A4%D7%A1%D7%A0%D7%AA%D7%A8-%D7%A9%D7%99%D7%A8%D7%99%D7%9D-%D7%96%D7%90%D7%A4%D7%94-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94-22419562/" target="_blank" rel="noopener">14:00 ↗</a>
+          <a class="buy" href="https://www.zappa-club.co.il/event/%D7%A8%D7%99%D7%99%D7%9B%D7%9C-%D7%A4%D7%A1%D7%A0%D7%AA%D7%A8-%D7%A9%D7%99%D7%A8%D7%99%D7%9D-%D7%96%D7%90%D7%A4%D7%94-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94-22419561/" target="_blank" rel="noopener">21:00 ↗</a>
         </div>
       </div>
-    </details>
+    </div>
   </article>
 
-  <!-- ─── מירי מסיקה × קרן פלס ─────────────────────────────── -->
-  <article class="card" data-name="מירי מסיקה × קרן פלס" data-when="מוצ״ש 02.01.2027 ב-20:30" data-where="היכל מנורה, תל אביב" data-price="₪199 / ₪289 / ₪389">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/show-mirikeren.jpg" alt="מירי מסיקה וקרן פלס במופע משותף" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">מירי מסיקה × קרן פלס</span></h3>
-      <div class="where">היכל מנורה תל אביב · יגאל אלון 51 · <b>המופע האחרון בסיבוב המשותף</b></div>
-      <div class="chips">
-        <span class="chip y">הופעה גדולה</span>
-        <span class="chip">₪199 · ₪289 · ₪389</span>
-        <span class="chip r">מסומן ״אחרונים״</span>
-        <span class="chip">מוצ״ש 20:30</span>
+  <!-- ─── מירי מסיקה × קרן פלס ─────────────── -->
+  <article class="card" data-name="מירי מסיקה × קרן פלס" data-when="מוצ״ש 2.1.2027 ב-20:30" data-where="היכל מנורה, תל אביב" data-price="₪199 / ₪289 / ₪389">
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/show-mirikeren.jpg" alt="מירי מסיקה וקרן פלס" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">מירי מסיקה × קרן פלס</span></h3>
+        <div class="where">היכל מנורה, תל אביב · המופע האחרון בסיבוב</div>
+        <p class="key">שתיהן יחד · <b>מוצ״ש 2.1 ב-20:30</b></p>
+        <div class="chips">
+          <span class="chip">₪199 · 289 · 389</span>
+          <span class="chip r">אחרונים</span>
+          <span class="chip">ארנה גדולה</span>
+        </div>
       </div>
-      <p class="hook">שתי האמניות ששמת בשם, על במה אחת, <b>בפעם האחרונה</b> — 20 שנות יצירה וחברות. ״לשם״, ״אם אלה החיים״, ״באת לי פתאום״, ״מבול״, ״אישה חרסינה״.</p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג מירי מסיקה וקרן פלס">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמן המופע</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>על המופע</h4>
-        <p>הן נפגשו ב-2005 בלימודי מוזיקה ברימון, וחוגגות כאן <b>20 שנות יצירה וחברות</b>.
-        מהרשימה שבאתר: ״לשם״, ״אם אלה החיים״, ״באת לי פתאום״, ״עכשיו אתה חוזר בחזרה״, ״ואת״, ״באה אליכם״, ״מבול״, ״אף אחת״, ״שקופים״, ״אישה חרסינה״, ״איתי״, ״ממי״, ״מעבר לנהר״ ו״מפחד עליך״.
-        ניהול והפקה מוזיקלית: אורי זך ועמוס בן דוד.</p>
+        <p>הן נפגשו ב-2005 ברימון וחוגגות 20 שנות יצירה וחברות. מהרשימה: ״לשם״, ״אם אלה החיים״, ״באת לי פתאום״, ״עכשיו אתה חוזר בחזרה״, ״ואת״, ״באה אליכם״, ״מבול״, ״אף אחת״, ״שקופים״, ״אישה חרסינה״, ״איתי״, ״ממי״, ״מעבר לנהר״, ״מפחד עליך״. מהאתר: ״הזדמנות אחרונה לחוות את החיבור המוזיקלי המיוחד על במה אחת״.</p>
         <h4>מתי</h4>
         <div class="scroller">
         <table>
           <thead><tr><th>תאריך</th><th>שעה</th><th>אולם</th></tr></thead>
-          <tbody>
-            <tr class="best"><td><span class="dot g"></span>02.01 ש׳</td><td class="n">20:30</td><td>היכל מנורה</td></tr>
-          </tbody>
+          <tbody><tr class="best"><td>02.01 ש׳</td><td class="n">20:30</td><td>היכל מנורה</td></tr></tbody>
         </table>
         </div>
-        <div class="note2">
-          <b>למה זה מסומן:</b> זה <b>המופע שסוגר את כל הסיבוב</b>. בלשון האתר: ״הזדמנות אחרונה לחוות את החיבור המוזיקלי המיוחד על במה אחת״. הקודמים שלהן — במנורה ובאקספו — נמכרו מראש.
-          <br>💳 ל-<b>Diners יש כאן 50% הנחה מכל רמות המחיר</b>, לא ₪50 כמו בשאר הכרטיסים.
-        </div>
-        <div class="warn">
-          <b>ובכנות, כי ביקשת ״חוויה ולא סתם לשבת באולם״:</b>
-          המופע גדול ומושקע, אבל הוא כן, פשוטו כמשמעו, ישיבה באולם —
-          <b>היכל מנורה הוא ארנה של אלפי מקומות, לא אולם קונצרטים.</b>
-          זה לא פוסל אותו; זה שם אותו במשבצת ״ערב גדול ומוכר״ ולא ״אירוע חד-פעמי״.
-          מה שכן ייחודי בו הוא שזו <b>הפעם האחרונה</b> ששתיהן על במה אחת.
-        </div>
-        <div class="note2">
-          ⚠️ <b>מה לא בדקתי כאן, בניגוד לקברט:</b> כמה מקומות נשארו וכמה כיסאות <b>צמודים</b> ברצף.
-          מפת האולם של קופת תל אביב יושבת בתת-דומיין שאין לי אליו גישה, ולא אמציא מספר. <b>המפה חיה בקישור לרכישה</b> — שם רואים את הרצפים.
-          <br>⚠️ <b>משך המופע לא מופיע</b> בדף הרשמי.
-        </div>
+        <p style="font-size:.76rem">היכל מנורה הוא ארנה של אלפי מקומות. משך המופע לא מופיע. ל-Diners 50% הנחה מכל רמות המחיר.</p>
         <div class="links">
-          <a href="https://www.kupat.co.il/miri_keren" target="_blank" rel="noopener">לדף המופע בקופת תל אביב ↗</a>
-          <a class="buy" href="https://tickets.kupat.co.il/booking/features/2414?display=list&amp;prsntId=56590" target="_blank" rel="noopener">לרכישת כרטיסים ↗</a>
+          <a href="https://www.kupat.co.il/miri_keren" target="_blank" rel="noopener">לדף המופע ↗</a>
+          <a class="buy" href="https://tickets.kupat.co.il/booking/features/2414?display=list&amp;prsntId=56590" target="_blank" rel="noopener">לרכישה ↗</a>
         </div>
       </div>
-    </details>
+    </div>
   </article>
 
-  <!-- ─── ירדנה ארזי ───────────────────────────────────────── -->
-  <article class="card" data-name="ירדנה ארזי חוגגת 75" data-when="שישי 18.12 ב-13:30 (אחרונים) · או 08.02 ב-21:00" data-where="היכל התרבות, תל אביב" data-price="₪169–299">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/show-arazi.jpg" alt="ירדנה ארזי חוגגת 75 — היכל התרבות תל אביב" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">ירדנה ארזי</span> חוגגת 75</h3>
-      <div class="where">היכל התרבות תל אביב · הפקה מוזיקלית: רמי קלינשטיין</div>
-      <div class="chips">
-        <span class="chip y">הופעת יום הולדת</span>
-        <span class="chip g">₪169–299</span>
-        <span class="chip g">שעתיים</span>
-        <span class="chip g">שישי ב-13:30</span>
+  <!-- ─── ירדנה ארזי ───────────────────────── -->
+  <article class="card" data-name="ירדנה ארזי חוגגת 75" data-when="שישי 18.12 ב-13:30 · או 8.2 ב-21:00" data-where="היכל התרבות, תל אביב" data-price="₪169–299">
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/show-arazi.jpg" alt="ירדנה ארזי" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">ירדנה ארזי</span> 75</h3>
+        <div class="where">היכל התרבות, תל אביב</div>
+        <p class="key">עיבודים של רמי קלינשטיין · <b>שישי 13:30</b></p>
+        <div class="chips">
+          <span class="chip g">₪169–299</span>
+          <span class="chip g">שעתיים</span>
+          <span class="chip r">אחרונים</span>
+        </div>
       </div>
-      <p class="hook">כל השירים הגדולים <b>בעיבודים חדשים של רמי קלינשטיין</b>, עם אורחים מפתיעים. <b>ההופעה הקלה ביותר ללוגיסטיקה בעמוד</b> — שישי ב-13:30, לא ערב, וחוזרות לפני שבת.</p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג ירדנה ארזי">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמני המופעים</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>על המופע</h4>
-        <p>משוקולד מנטה מסטיק ועד ״הביתה״ ו״עוד נגיע״, בעיבודים חדשים של רמי קלינשטיין ועם אורחים-חברים.
-        ארזי עצמה בדף: ״הזדמנות לגעת מחדש בשירים שאני מבצעת כבר הרבה שנים… וגם לצרף שירים שלא ביצעתי שנים על במה״.</p>
+        <p>כל השירים הגדולים בעיבודים חדשים של רמי קלינשטיין, עם אורחים. משוקולד מנטה מסטיק ועד ״הביתה״ ו״עוד נגיע״. ארזי בדף: ״הזדמנות לגעת מחדש בשירים שאני מבצעת כבר הרבה שנים… וגם לצרף שירים שלא ביצעתי שנים על במה״.</p>
         <h4>מתי</h4>
         <div class="scroller">
         <table>
           <thead><tr><th>תאריך</th><th>שעה</th><th>הערה</th></tr></thead>
           <tbody>
-            <tr class="best"><td><span class="dot g"></span>18.12 ו׳</td><td class="n">13:30</td><td>שישי בצהריים · ״אחרונים״</td></tr>
+            <tr class="best"><td>18.12 ו׳</td><td class="n">13:30</td><td>שישי בצהריים · אחרונים</td></tr>
             <tr><td>08.02 ב׳</td><td class="n">21:00</td><td>ערב</td></tr>
           </tbody>
         </table>
         </div>
-        <div class="note2">
-          <b>זו ההופעה הכי קלה ללוגיסטיקה בכל העמוד:</b> שישי ב-13:30 — לא ערב, לא נהיגה הביתה בחושך. ומבחינת אמא זה הדור שלה בדיוק, עם מפיק מוזיקלי שמרענן ולא משכפל.
-          <br>⚠️ מועד השישי מסומן <b>״אחרונים״</b>. אם זה המועד שמתאים — זה לא דבר לדחות לשבוע הבא.
-          <br>⚠️ <b>התנגשות:</b> עידן רייכל הוא באותו שישי, 18.12 ב-14:00.
-          <br>(בגרסה קודמת של העמוד כתבתי שמופע הצהריים של 18.12 אזל. זה היה לא נכון — הוא עדיין נמכר.)
-        </div>
-        <div class="links">
-          <a href="https://www.kupat.co.il/yardena_arazi" target="_blank" rel="noopener">לדף המופע בקופת תל אביב ↗</a>
-        </div>
+        <p style="font-size:.76rem">באותו שישי גם עידן רייכל ב-14:00.</p>
+        <div class="links"><a href="https://www.kupat.co.il/yardena_arazi" target="_blank" rel="noopener">לדף המופע ↗</a></div>
       </div>
-    </details>
+    </div>
   </article>
 
-  <!-- ─── ריטה ─────────────────────────────────────────────── -->
+  <!-- ─── ריטה ─────────────────────────────── -->
   <article class="card" data-name="ריטה — ארבעה עשורים" data-when="מוצ״ש 26.12 ב-21:00 · מועד יחיד" data-where="היכל התרבות, תל אביב" data-price="₪169–299">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/show-rita.jpg" alt="ריטה בהופעה — היכל התרבות תל אביב" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">ריטה</span> — ארבעה עשורים</h3>
-      <div class="where">היכל התרבות תל אביב · ״האולם שממנו הכל התחיל״</div>
-      <div class="chips">
-        <span class="chip y">הופעת ציון דרך</span>
-        <span class="chip g">₪169–299</span>
-        <span class="chip g">שעתיים</span>
-        <span class="chip r">מועד יחיד · ״אחרונים״</span>
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/show-rita.jpg" alt="ריטה" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">ריטה</span></h3>
+        <div class="where">היכל התרבות, תל אביב · ארבעה עשורים</div>
+        <p class="key">מועד יחיד · <b>מוצ״ש 26.12 ב-21:00</b></p>
+        <div class="chips">
+          <span class="chip g">₪169–299</span>
+          <span class="chip g">שעתיים</span>
+          <span class="chip r">אחרונים</span>
+        </div>
       </div>
-      <p class="hook">ריטה חוזרת לאולם שבו פרצה ב-1986. <b>ההופעה הכי ״רגש״ ברשימה</b> — קול אדיר, אולם אחד, מועד אחד, בלי סיבוב הופעות.</p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג ריטה">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמן המופע</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>על המופע</h4>
-        <p>מרשימת השירים שבדף: ״עטוף ברחמים״, ״ימי התום״, ״ערב כחול עמוק״, ״אני חיה לי מיום ליום״, ״שביל הבריחה״, ״שרה ברחובות״, ״בוא״, ״תפתח חלון״, ״מחכה״ ו״שיר אהובת הספן״.</p>
+        <p>ריטה חוזרת לאולם שבו פרצה ב-1986. מהרשימה: ״עטוף ברחמים״, ״ימי התום״, ״ערב כחול עמוק״, ״אני חיה לי מיום ליום״, ״שביל הבריחה״, ״שרה ברחובות״, ״בוא״, ״תפתח חלון״, ״מחכה״, ״שיר אהובת הספן״.</p>
         <h4>מתי</h4>
         <div class="scroller">
         <table>
           <thead><tr><th>תאריך</th><th>שעה</th><th>הערה</th></tr></thead>
-          <tbody>
-            <tr><td>26.12 ש׳</td><td class="n">21:00</td><td>פתיחת דלתות 20:00</td></tr>
-          </tbody>
+          <tbody><tr><td>26.12 ש׳</td><td class="n">21:00</td><td>פתיחת דלתות 20:00</td></tr></tbody>
         </table>
         </div>
-        <div class="note2">
-          מצד אחד זו ההופעה הכי מרגשת כאן. מצד שני זה <b>מוצאי שבת ב-21:00</b>, כלומר חוזרות הביתה אחרי חצות — וזה מה שהוריד אותה מהמקום הראשון.
-          <br>⚠️ מועד יחיד, ומסומן <b>״אחרונים״</b>.
-        </div>
-        <div class="links">
-          <a href="https://www.kupat.co.il/rita" target="_blank" rel="noopener">לדף המופע בקופת תל אביב ↗</a>
-        </div>
+        <div class="links"><a href="https://www.kupat.co.il/rita" target="_blank" rel="noopener">לדף המופע ↗</a></div>
       </div>
-    </details>
+    </div>
   </article>
 
-  <!-- ─── מחווה לאבבא ──────────────────────────────────────── -->
+  <!-- ─── מחווה לאבבא ──────────────────────── -->
   <article class="card" data-name="רוקוויל — מחווה לאבבא" data-when="שישי 11.12 ב-21:30" data-where="מועדון זאפה הרצליה" data-price="₪145">
-    <span class="badge"></span>
-    <figure class="thumb"><img src="img/show-abba.jpg" alt="רוקוויל — מחווה לאבבא, זאפה הרצליה" loading="lazy"></figure>
-    <div class="body">
-      <h3><span class="anton">רוקוויל</span> — מחווה לאבבא</h3>
-      <div class="where">מועדון זאפה הרצליה · ״שוב הדיסקו כאן!״</div>
-      <div class="chips">
-        <span class="chip y">מחווה · נוסטלגיה</span>
-        <span class="chip g">₪145</span>
-        <span class="chip g">שולחנות וישיבה</span>
-        <span class="chip">שישי ב-21:30</span>
+    <div class="top">
+      <figure class="thumb"><span class="badge"></span><img src="img/show-abba.jpg" alt="מחווה לאבבא" loading="lazy"></figure>
+      <div class="info">
+        <h3><span class="anton">רוקוויל</span> — אבבא</h3>
+        <div class="where">מועדון זאפה הרצליה · מופע מחווה</div>
+        <p class="key">Dancing Queen · Mamma Mia · Waterloo</p>
+        <div class="chips">
+          <span class="chip g">₪145</span>
+          <span class="chip g">שולחנות וישיבה</span>
+          <span class="chip">11.12 ב-21:30</span>
+        </div>
       </div>
-      <p class="hook">Dancing Queen, Mamma Mia, Waterloo. <b>האופציה הקלה והכי כיפית</b> — אף אחת לא צריכה להכיר רפרטואר חדש. אבל זו להקת מחווה, לא אמן ישראלי.</p>
     </div>
-    <div class="rank" role="group" aria-label="דירוג מחווה לאבבא">
-      <span class="lbl">הדירוג שלי:</span>
+    <div class="foot">
       <button class="rk" data-rank="1" aria-pressed="false">1</button>
       <button class="rk" data-rank="2" aria-pressed="false">2</button>
       <button class="rk" data-rank="3" aria-pressed="false">3</button>
+      <span class="sp"></span>
+      <details class="more"><summary>פרטים</summary></details>
     </div>
-    <details class="more">
-      <summary>כל הפרטים וזמן המופע</summary>
+    <div class="dtl" hidden>
       <div class="inner">
         <h4>מי על הבמה</h4>
-        <p class="cast"><b>נירית מיליס</b> — סולנית · <b>גילה זילבר</b> — סולנית · ליאור עוזרי — בס וניהול מוזיקלי · רועי ברום — תופים · אלעד מרום — גיטרה · טוקי שטרן — קלידים.</p>
+        <p>נירית מיליס וגילה זילבר — סולניות · ליאור עוזרי — בס וניהול מוזיקלי · רועי ברום — תופים · אלעד מרום — גיטרה · טוקי שטרן — קלידים.</p>
         <h4>על המופע</h4>
-        <p>מהדף: ״מוזמנים למופע משובח של אחת הלהקות המצליחות ביותר בכל הזמנים… שתי סולניות מופלאות, חמישה נגנים מעולים — יגישו לכם ערב נוסטלגי ובלתי נשכח״.
-        מהלהיטים שיבוצעו: Gimme! Gimme! Gimme!, Dancing Queen, Waterloo, Mamma Mia, Chiquitita.</p>
+        <p>מופע מחווה ללהקת ABBA. מהלהיטים שיבוצעו: Gimme! Gimme! Gimme!, Dancing Queen, Waterloo, Mamma Mia, Chiquitita. המופע באנגלית.</p>
         <h4>מתי</h4>
         <div class="scroller">
         <table>
           <thead><tr><th>תאריך</th><th>שעה</th><th>פתיחת דלתות</th></tr></thead>
-          <tbody>
-            <tr><td>11.12 ו׳</td><td class="n">21:30</td><td class="n">19:30</td></tr>
-          </tbody>
+          <tbody><tr><td>11.12 ו׳</td><td class="n">21:30</td><td class="n">19:30</td></tr></tbody>
         </table>
         </div>
-        <div class="note2">
-          אותו קונספט מסעדה וישיבה לא מסומנת כמו אצל רייכל — <b>יושבים ליד שולחן, המקומות אינם ממוספרים, כדאי להגיע בפתיחת הדלתות.</b>
-          <br>⚠️ <b>וההסתייגות הכי חשובה:</b> זו לא הופעה בעברית ולא אמן ישראלי — זו להקת מחווה. שמתי אותה כאן כי ביקשת ״חוויה״ ואישרת מועדון, לא כי היא באותה ליגה של מרינה ורייכל.
-        </div>
-        <div class="links">
-          <a href="https://www.zappa-club.co.il/event/%D7%A8%D7%95%D7%A7%D7%95%D7%95%D7%99%D7%9C-%D7%9E%D7%97%D7%95%D7%95%D7%94-%D7%9C%D7%90%D7%91%D7%91%D7%90-%D7%96%D7%90%D7%A4%D7%94-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94-22193216/" target="_blank" rel="noopener">לדף המופע ולרכישה ↗</a>
-        </div>
+        <div class="warn"><b>מהדף של זאפה:</b> ״הישיבה במקומות לא מסומנים והמופע מתקיים בקונספט מסעדה. מומלץ להגיע מוקדם״.</div>
+        <div class="links"><a href="https://www.zappa-club.co.il/event/%D7%A8%D7%95%D7%A7%D7%95%D7%95%D7%99%D7%9C-%D7%9E%D7%97%D7%95%D7%95%D7%94-%D7%9C%D7%90%D7%91%D7%91%D7%90-%D7%96%D7%90%D7%A4%D7%94-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94-22193216/" target="_blank" rel="noopener">לדף המופע ולרכישה ↗</a></div>
       </div>
-    </details>
+    </div>
   </article>
 
 </div>
 
-<h2 class="sec">מה עוד בדקתי <span>· ומה לא נכנס ולמה</span></h2>
-
-<details class="deep">
-  <summary>🪑 על המועדונים — מה שבדקתי אחרי ״מועדון זה בסדר כל עוד אמא יכולה לשבת״</summary>
-  <div class="inner">
-    <p>בדקתי <b>כל 48 האירועים</b> של זאפה בהרצליה ובתל אביב בטווח, אחד לאחד. התשובה אחידה ומפתיעה:
-    <b>בזאפה הרצליה כל המופעים הם ישיבה בקונספט מסעדה, ובכולם ״הישיבה במקומות לא מסומנים״.</b>
-    אין שם מופע אחד עם מושב ממוספר — גם לא באלה שהכרטיס שלהם נמכר תחת הקטגוריה ״אולם״.</p>
-    <p><b>מה זה אומר למעשה:</b> אמא <b>כן</b> תשב, ליד שולחן. אבל <b>איפה</b> תשב נקבע לפי מי שהגיע ראשון,
-    ולכן בכל מופע כזה צריך להגיע בפתיחת הדלתות — שעתיים לפני ההתחלה.</p>
-    <p>⚠️ ובזאפה תל אביב רוב הכרטיסים הם ״<b>לא מסומן</b>״, ובמילון של זאפה עצמו כתוב ש״מקומות לא מסומנים
-    מתייחסים <b>לישיבה או עמידה</b>… ונתפסים על בסיס כל הקודם זוכה״ — כלומר שם אין אפילו הבטחה לשבת.
-    <b>לכן לא הכנסתי אף מופע מזאפה תל אביב.</b></p>
-    <p><b>ועוד בזאפה הרצליה, אם אחד מהשמות מדבר אליכן:</b></p>
-    <ul>
-      <li><b>הסיקסטיז · אורח: אפרים שמיר</b> — שישי 25.12 ב-21:30, ₪125. שירי שנות ה-60, ואפרים שמיר הוא כוורת ותמוז.</li>
-      <li><b>לייב אייד — מופע הענק משנות ה-80</b> — מוצ״ש 26.12 ב-21:30, ₪130.</li>
-      <li><b>ג׳יין בורדו</b> — מוצ״ש 12.12 ב-21:30, ₪164 · <b>ארקדי דוכין</b> — 23.12 ב-21:30, ₪180 · <b>עמיר בניון</b> — 24.12 ב-21:30, ₪174 · <b>רמי דנוך וצלילי העוד</b> — 15.12 ב-21:30, ₪119.</li>
-      <li>🔴 <b>שניים אזלו:</b> דני סנדרסון (10.12) ובניה ברבי (שישי 11.12 ב-13:15) מסומנים ״לא זמין״.</li>
-      <li>ואחד שפסלתי בכוונה: <b>״ללכת שבי אחריה״ של יעל אודם ואביטל דקל חן</b> — שישי 25.12 ב-14:00, ₪129,
-        שעה מושלמת ומופע שמשבחים. אבל הוא על החברות שנרקמה בין עיתונאית לאישה שבעלה היה בשבי.
-        זה לא הערב שלוקחים אליו את אמא לבידור. אם את חושבת אחרת — תגידי.</li>
-    </ul>
-  </div>
-</details>
-
-<details class="deep">
-  <summary>🎤 על מרינה — טעיתי, ושווה לדעת למה</summary>
-  <div class="inner">
-    <p>בסיבוב קודם כתבתי שאין לה כלום חוץ מבארבי. זה היה נכון רק לגבי <b>תל אביב</b>, כי שם חיפשתי.
-    כשירדתי לאתרי הקופות של המועצות האזוריות <b>מצאתי את מופע הפסנתר בגן שמואל</b> — והוא בדיוק מה שתיארת.
-    הלקח: לא לחפש רק באולמות הגדולים.</p>
-    <p>מה שבכל זאת נפסל אצלה: <b>מופע להקה בבארבי ב-1.1 ב-22:00</b> — ובארבי זו עמידה, לא ישיבה.
-    ועוד שלושה דפי מופע שלה בטיקטמאסטר (קו רקיע בפארק אריאל שרון, האנגר 09 בעמק חפר, ואולם לאוי בהיכל התרבות
-    לכבוד ״צלילי חורף 6״) — <b>בכולם אין אף תאריך.</b></p>
-  </div>
-</details>
-
-<details class="deep">
-  <summary>❌ שישה שנבדקו ולא נכנסו</summary>
-  <div class="inner">
-    <ul>
-      <li><b>פסטיבל החורף 8 בהיכל התרבות</b> — 15 הופעות בפברואר בשלושה אולמות: מופע פתיחה ״השיר על הארץ״
-        עם הפילהרמונית וירדנה ארזי, אלון אולארצ׳יק, נגה ארז, תיסלם מארחים את מוניקה סקס, נורית גלרון,
-        שלומי שבן עם יוני רכטר ואביתר בנאי. <b>זה בדיוק ״הופעה גדולה ומושקעת״ — אבל ההיכל עוד לא פרסם אף תאריך.</b>
-        בדקתי את כל 15 דפי המופעים: שדה ״תאריך״ ריק בכולם. שווה לחזור לזה בעוד שבועיים.
-        <a href="https://www.hatarbut.co.il/winter-festival-8/" target="_blank" rel="noopener">לדף הפסטיבל ↗</a></li>
-      <li><b>קרן פלס סולו</b> — בטווח יש לה רק חיפה (7.1, סדרת הזהב עם גיל שוחט), עין השופט (4.2)
-        ומועדון במודיעין (20.2 ב-22:00). אין לה הופעה גדולה בתל אביב או בשרון.</li>
-      <li><b>מירי מסיקה ב-D-ONE דרום השרון, 28.1 ב-21:00</b> — קרוב מאוד, <b>אבל מופיע רק באתרי ריכוז</b>
-        שכותבים בעצמם שהנתונים נאספו אוטומטית ועלולים להיות שגויים, ובקופה לא מצאתי אותו.
-        אפשר לברר בטלפון אם זה המועד שמסתדר.</li>
-      <li><b>מלכת היופי של ירושלים</b> בבית ליסין — על הנייר התאמה מושלמת, אבל נשארו לה בדיוק שתי הצגות:
-        שישי 4.12 ב-21:30 ושבת 5.12 ב-18:00. לא ריאלי לתאם שלוש נשים לזה.</li>
-      <li><b>להתראות ותודה על הקרמשניט</b> בהבימה — טוביה צפיר ויונה אליאן קשת, 90 דקות, ביקורות מעולות,
-        ויש לה הצגות 11:00. <b>פסלתי אותה בגלל העלילה:</b> זוג מבוגרים שהחליטו לשים קץ לחייהם יחד.
-        זו קומדיה, אבל זה לא הנושא שלוקחים אליו את אמא. אם את חושבת אחרת — תגידי ואני מוסיף אותה.</li>
-      <li><b>עלובי החיים</b> — לא רץ בישראל העונה. נבדק בהבימה, בקאמרי, בגשר ובארבעה אתרי כרטיסים.</li>
-    </ul>
-  </div>
-</details>
-
-<details class="deep">
-  <summary>🔎 איך נבדק כל מה שכתוב כאן</summary>
-  <div class="inner">
-    <p>נכנסתי לדף ההצגה או המופע <b>באתר של התיאטרון או בקופה שמוכרת אותו בפועל</b>, פתחתי את רשימת
-    <b>כל</b> התאריכים (גם אלה שמוסתרים מאחורי ״לתאריכים נוספים״), והעתקתי משם תאריך, יום, שעה ואולם.
-    משכי ההצגות נלקחו מהשורה ״משך ההצגה״ באותו דף, ורשימות השחקנים מתוך ״יוצרים ושחקנים״ / ״בהשתתפות״.
-    <b>שדה שלא מופיע בדף — כתוב כאן ״לא מופיע״, ולא הושלם מהזיכרון.</b></p>
-    <p><b>מה לא הצלחתי להביא:</b> מחירים של הבימה והקאמרי בהצגות מסוימות. שני התיאטרונים פותחים מפת אולם
-    בלי מקרא מחירים, והמחיר נחשף רק בשלב ״בחירת סוג כרטיס״ — אחרי שמסמנים מושב.
-    לא סימנתי מושב ולא התחלתי הזמנה.</p>
-    <p>הדרך לדעת מחיר היא טלפון לקופה: <b>הבימה 03-6295555</b> · <b>בית ליסין 03-7255333</b> ·
-    <b>מועצה אזורית מנשה 04-6177311</b> · <b>זאפה *9080</b>.</p>
-  </div>
-</details>
-
-<footer>
-  🎂 לכבוד יום ההולדת של אמא (סוף נובמבר) ושל מיכלי (אמצע ינואר)<br>
-  נבדק ב-2–3 בדצמבר 2026 · מספרי המקומות בקברט נספרו ישירות ממפת האולם<br>
-  מקורות: <a href="https://www.cameri.co.il/" target="_blank" rel="noopener">הקאמרי</a> ·
-  <a href="https://www.habima.co.il/presentations/" target="_blank" rel="noopener">הבימה</a> ·
-  <a href="https://www.lessin.co.il/" target="_blank" rel="noopener">בית ליסין</a> ·
-  <a href="https://www.kupat.co.il/" target="_blank" rel="noopener">קופת תל אביב</a> ·
-  <a href="https://menashe.smarticket.co.il/" target="_blank" rel="noopener">קופת מועצה אזורית מנשה</a> ·
-  <a href="https://www.zappa-club.co.il/" target="_blank" rel="noopener">זאפה</a> ·
-  <a href="https://www.hatarbut.co.il/events/" target="_blank" rel="noopener">היכל התרבות</a>
-</footer>
+<footer>נבדק ב-2–3 בדצמבר 2026 באתרי הקאמרי, הבימה, בית ליסין, קופת תל אביב, קופת מועצה אזורית מנשה וזאפה</footer>
 
 </div>
 
-<!-- ─── sticky send bar ──────────────────────────────────────── -->
 <div class="bar">
   <div class="panel" id="panel">
     <div class="panelin">
       <h3>🎉 ההודעה מוכנה</h3>
-      <p class="sub">אפשר לערוך את הטקסט לפני השליחה. הכפתור רק <b>פותח</b> את וואטסאפ או את המייל עם ההודעה — את לוחצת ״שלח״ בעצמך.</p>
       <textarea class="msg" id="msg" aria-label="ההודעה שתישלח"></textarea>
       <div class="acts">
         <a class="wa" id="wa" href="#" target="_blank" rel="noopener">לפתוח בוואטסאפ</a>
         <a id="mail" href="#">לפתוח במייל</a>
-        <button id="copy" type="button">להעתיק את הטקסט</button>
+        <button id="copy" type="button">להעתיק</button>
       </div>
       <div class="phone">
-        <label for="tel">רוצה שהוואטסאפ ייפתח ישר על צ׳אט מסוים? אפשר להדביק מספר (לא חובה — בלי מספר וואטסאפ פשוט ישאל למי לשלוח, כולל ״הודעה לעצמי״).</label>
-        <input id="tel" type="tel" inputmode="tel" placeholder="972501234567" autocomplete="off">
-        <span id="telnote" style="margin-inline-start:8px"></span>
-        <br><span style="color:var(--dim)">המספר נשמר רק בדפדפן הזה, על המכשיר הזה. הוא לא נשמר בעמוד ואף אחד אחר לא רואה אותו.</span>
+        מספר לוואטסאפ (לא חובה) <input id="tel" type="tel" inputmode="tel" placeholder="972501234567" autocomplete="off"> <span id="telnote"></span>
+        <br>נשמר רק בדפדפן הזה.
       </div>
       <button id="close" type="button">לסגור</button>
     </div>
   </div>
   <div class="barin">
     <div class="slots" id="slots" aria-live="polite">
-      <span class="s empty" data-s="1"><i>1</i>טרם נבחר מקום ראשון</span>
-      <span class="s empty" data-s="2"><i>2</i>טרם נבחר מקום שני</span>
-      <span class="s empty" data-s="3"><i>3</i>טרם נבחר מקום שלישי</span>
+      <span class="s empty" data-s="1"><i>1</i>—</span>
+      <span class="s empty" data-s="2"><i>2</i>—</span>
+      <span class="s empty" data-s="3"><i>3</i>—</span>
     </div>
-    <button id="open" type="button" disabled>לשלוח את הבחירות</button>
+    <button id="open" type="button" disabled>לשלוח</button>
   </div>
 </div>
 
@@ -1112,6 +785,12 @@ footer a{color:var(--soft)}
   var KEY='hatzagot.rank.v1', TELKEY='hatzagot.tel';
   var cards=[].slice.call(document.querySelectorAll('.card[data-name]'));
   var byName={}; cards.forEach(function(c){ byName[c.dataset.name]=c; });
+
+  /* move each card's detail block inside its own <details> */
+  cards.forEach(function(c){
+    var d=c.querySelector('details.more'), dtl=c.querySelector('.dtl');
+    if(d&&dtl){ dtl.removeAttribute('hidden'); d.appendChild(dtl); }
+  });
 
   function read(){
     try{ var o=JSON.parse(localStorage.getItem(KEY)||'{}');
@@ -1122,16 +801,10 @@ footer a{color:var(--soft)}
   function write(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
   var rank=read();
 
-  var slots=document.getElementById('slots');
-  var openBtn=document.getElementById('open');
-  var panel=document.getElementById('panel');
-  var msg=document.getElementById('msg');
-  var wa=document.getElementById('wa');
-  var mail=document.getElementById('mail');
-  var tel=document.getElementById('tel');
-  var telnote=document.getElementById('telnote');
-  var labels={'1':'מקום ראשון','2':'מקום שני','3':'מקום שלישי'};
-  var empty={'1':'טרם נבחר מקום ראשון','2':'טרם נבחר מקום שני','3':'טרם נבחר מקום שלישי'};
+  var slots=document.getElementById('slots'), openBtn=document.getElementById('open');
+  var panel=document.getElementById('panel'), msg=document.getElementById('msg');
+  var wa=document.getElementById('wa'), mail=document.getElementById('mail');
+  var tel=document.getElementById('tel'), telnote=document.getElementById('telnote');
 
   function text(){
     var out=['🎂 ערב יום ההולדת של אמא ומיכלי — הבחירות שלי:',''];
@@ -1143,7 +816,7 @@ footer a{color:var(--soft)}
       out.push('    '+c.dataset.where+' · '+c.dataset.price);
       out.push('');
     });
-    out.push('כל הפרטים, התאריכים והמחירים: '+location.href.split('#')[0]);
+    out.push(location.href.split('#')[0]);
     return out.join('\n');
   }
 
@@ -1154,17 +827,17 @@ footer a{color:var(--soft)}
       [].slice.call(c.querySelectorAll('.rk')).forEach(function(b){
         var on=rank[b.dataset.rank]===c.dataset.name;
         b.setAttribute('aria-pressed',on?'true':'false');
-        if(on){ c.classList.add('r'+b.dataset.rank); if(badge) badge.textContent=labels[b.dataset.rank]; }
+        if(on){ c.classList.add('r'+b.dataset.rank); if(badge) badge.textContent=b.dataset.rank; }
       });
     });
     [].slice.call(slots.querySelectorAll('.s')).forEach(function(s){
       var k=s.dataset.s, n=rank[k];
       s.className='s'+(n?'':' empty');
-      s.innerHTML='<i>'+k+'</i>'+(n?n:empty[k]);
+      s.innerHTML='<i>'+k+'</i>'+(n?n:'—');
     });
     var any=!!(rank['1']||rank['2']||rank['3']);
     openBtn.disabled=!any;
-    if(!any && panel.classList.contains('on')) panel.classList.remove('on');
+    if(!any) panel.classList.remove('on');
     if(panel.classList.contains('on')) msg.value=text();
     sync();
   }
@@ -1173,8 +846,8 @@ footer a{color:var(--soft)}
     var t=encodeURIComponent(msg.value||text());
     var num=(tel.value||'').replace(/[^\d]/g,'');
     wa.href='https://wa.me/'+(num?num:'')+'?text='+t;
-    mail.href='mailto:?subject='+encodeURIComponent('🎂 ערב יום ההולדת של אמא ומיכלי — הבחירות שלי')+'&body='+t;
-    telnote.textContent=num?('ייפתח על '+num):'';
+    mail.href='mailto:?subject='+encodeURIComponent('🎂 ערב יום ההולדת של אמא ומיכלי')+'&body='+t;
+    telnote.textContent=num?('→ '+num):'';
   }
 
   cards.forEach(function(c){
@@ -1182,36 +855,23 @@ footer a{color:var(--soft)}
       b.addEventListener('click',function(){
         var r=b.dataset.rank, n=c.dataset.name;
         if(rank[r]===n){ delete rank[r]; }
-        else {
-          ['1','2','3'].forEach(function(k){ if(rank[k]===n) delete rank[k]; });
-          rank[r]=n;
-        }
+        else { ['1','2','3'].forEach(function(k){ if(rank[k]===n) delete rank[k]; }); rank[r]=n; }
         write(rank); paint();
       });
     });
   });
 
-  openBtn.addEventListener('click',function(){
-    msg.value=text(); sync();
-    panel.classList.add('on');
-    msg.focus();
-  });
+  openBtn.addEventListener('click',function(){ msg.value=text(); sync(); panel.classList.add('on'); msg.focus(); });
   document.getElementById('close').addEventListener('click',function(){ panel.classList.remove('on'); });
   msg.addEventListener('input',sync);
-  tel.addEventListener('input',function(){
-    try{ localStorage.setItem(TELKEY,tel.value); }catch(e){}
-    sync();
-  });
+  tel.addEventListener('input',function(){ try{ localStorage.setItem(TELKEY,tel.value); }catch(e){} sync(); });
   try{ tel.value=localStorage.getItem(TELKEY)||''; }catch(e){}
 
   document.getElementById('copy').addEventListener('click',function(){
     var b=this, t=msg.value||text();
-    function done(ok){ b.textContent=ok?'✓ הועתק':'סמני והעתיקי ידנית';
-      setTimeout(function(){ b.textContent='להעתיק את הטקסט'; },2200); }
+    function done(ok){ b.textContent=ok?'✓ הועתק':'סמני והעתיקי'; setTimeout(function(){ b.textContent='להעתיק'; },2000); }
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).then(function(){done(true);},function(){
-        msg.select(); done(false);
-      });
+      navigator.clipboard.writeText(t).then(function(){done(true);},function(){ msg.select(); done(false); });
     } else { msg.select(); done(false); }
   });
 
