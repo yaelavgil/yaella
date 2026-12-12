@@ -90,6 +90,18 @@ p{margin:0}
 .pickhint{font-size:14.5px;color:var(--muted);margin-top:8px}
 .pickhint b{color:var(--ink)}
 .together{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;background:#0d3a2e;color:var(--good);white-space:nowrap;margin-inline-end:4px}
+.ctl{margin:18px 0 6px;display:grid;gap:11px}
+.ctlrow{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.ctllbl{font-size:14px;font-weight:800;color:var(--muted);min-width:104px}
+.pick{display:flex;flex-wrap:wrap;gap:7px}
+.pick button{font-family:var(--body);font-size:15px;font-weight:800;cursor:pointer;border-radius:999px;padding:9px 17px;border:1.5px solid var(--line);background:var(--plate);color:var(--muted)}
+.pick button.on{background:var(--sun);color:#1f1403;border-color:var(--sun)}
+.pick button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.pickhint{font-size:15px;color:var(--ink);margin:10px 0 2px;font-weight:700}
+.together{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;background:#0d3a2e;color:var(--good);white-space:nowrap;margin-inline-end:5px}
+.bk{display:inline-block;font-size:13px;font-weight:800;white-space:nowrap;color:#1f1403;background:var(--aqua);border-radius:7px;padding:5px 11px;text-decoration:none}
+.bk:hover{filter:brightness(1.12)}
+.mine{font-weight:800;font-size:17px;color:var(--sun)}
 .tw{overflow-x:auto;margin-top:20px;border-radius:16px;border:1px solid var(--line)}
 table.big{width:100%;border-collapse:collapse;font-size:15px;min-width:780px;font-variant-numeric:tabular-nums}
 table.big th,table.big td{padding:11px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
@@ -199,7 +211,7 @@ footer a{color:inherit}
   <div class="wrap in">
     <span class="tag"><b>יוון</b> · <bdi dir="ltr">7–15.8.2027</bdi> · 8 לילות · 3 משפחות</span>
     <h1>ארבעה עשר אנשים<span>ומה כל משפחה משלמת</span></h1>
-    <p class="sub">שבעה יעדים עם טיסה ישירה מתל אביב — ורק מקומות שעוד לא הייתם בהם.<br>ל־2, ל־3 ול־4 משפחות.</p>
+    <p class="sub">שבעה יעדים עם טיסה ישירה מתל אביב — ורק מקומות שעוד לא הייתם בהם.<br>בוחרים הרכב, משפחה ומספר לילות — והמחיר מתעדכן.</p>
     <div class="cta">
       <a class="btn solid" href="#price">המחיר למשפחה</a>
       <a class="btn ghost" href="#slides">ריזורטים עם מגלשות</a>
@@ -210,16 +222,16 @@ footer a{color:inherit}
 </header>
 
 <div class="stamp">
-  <b>כל המחיר בדף נשלף ב־11.12.2026</b>
-  <span>מחירים לאוגוסט 2027 זזים. בכל כרטיס רשום התאריך שלו — אל תסמכו על מספר בלי תאריך.</span>
+  <b>לינה נשלפה ב־11–12.12.2026 · טיסות ב־13.12.2026</b>
+  <span>ושימו לב כמה מהר זה זז: טיסת קוס עלתה מ־₪1,249 ל־₪1,269 ביומיים, וחופשה שלמה התייקרה ב־₪100. אל תסמכו על מספר בלי תאריך.</span>
 </div>
 
 <main class="wrap">
 
   <div class="facts" aria-label="בקצרה">
-    <div><b>2·3·4</b><span>משפחות — לכל הרכב טבלה משלו</span></div>
+    <div><b>7·8·10</b><span>לילות · ו־2, 3 או 4 משפחות</span></div>
     <div><b>8</b><span>לילות · <bdi dir="ltr">7–15.8.2027</bdi></span></div>
-    <div><b class="num">₪10,629</b><span>הכי זול למשפחה של 4, הכול כולל</span></div>
+    <div><b class="num">₪9,724</b><span>הכי זול למשפחה של 4 — 2 משפחות, 7 לילות</span></div>
     <div><b class="num">1:40</b><span>שעות הטיסה הקצרה ביותר</span></div>
   </div>
 
@@ -252,116 +264,67 @@ footer a{color:inherit}
   <section id="price">
     <p class="eyebrow">השורה התחתונה</p>
     <h2>כמה המשפחה שלך משלמת</h2>
-    <p class="lead">הכול כלול: טיסה ישירה הלוך־חזור, לינה ל־8 לילות, רכב שכור, אוכל ואטרקציות. ממוין מהזול ליקר — ועכשיו גם ל־2, ל־3 ול־4 משפחות.</p>
-    <div class="pick" role="tablist" aria-label="כמה משפחות">
-      <button role="tab" id="t2" aria-controls="tab2" aria-selected="false">2 משפחות · 9 נפש</button>
-      <button role="tab" id="t3" aria-controls="tab3" aria-selected="true">3 משפחות · 14 נפש</button>
-      <button role="tab" id="t4" aria-controls="tab4" aria-selected="false">4 משפחות · 18 נפש</button>
-    </div>
-    <p class="pickhint">בחרו הרכב והטבלה מתחלפת. <b>הטור שחשוב הוא מה המשפחה שלכם משלמת</b> — לא הסה״כ.</p>
+    <p class="lead">בחרו שלושה דברים ואני מחשב: כמה משפחות נוסעות, איזו משפחה אתם, וכמה לילות.<br>המחיר כולל טיסה ישירה הלוך־חזור, לינה, רכב שכור, אוכל ואטרקציות. גם הלינק להזמנה נבנה לפי מה שבחרתם.</p>
 
-    <div id="tab2" role="tabpanel" aria-labelledby="t2" hidden>
-      <div class="note"><p><b>2 משפחות = 9 נפש</b> — אחת של 4 ואחת של 5, בשתי יחידות.</p>
-        <p>כאן כמעט הכול פתוח: ווילות קטנות, דירות ומלונות.</p></div>
-      <div class="tw"><table class="big"><thead><tr><th>המקום</th><th>איפה</th><th>משפחה של 4</th><th>משפחה של 5</th><th>לינה, סה״כ</th></tr></thead><tbody>
-            <tr><td class="nm">Namare Luxury Apartments<small>Booking 8.5</small></td><td class="sm">תאסוס</td><td class="p4 num">₪10,693</td><td class="p5 num">₪13,112</td><td class="sm num">₪4,644</td></tr>
-            <tr><td class="nm">Holiday Home ליד שדה התעופה<small>Booking 9.6 · 27</small></td><td class="sm">חלקידיקי</td><td class="p4 num">₪11,151</td><td class="p5 num">₪13,684</td><td class="sm num">₪5,674</td></tr>
-            <tr><td class="nm">Carolina Apartment's<small>Booking 9.5</small></td><td class="sm">תאסוס</td><td class="p4 num">₪11,283</td><td class="p5 num">₪13,850</td><td class="sm num">₪5,972</td></tr>
-            <tr><td class="nm">VILLA ELENI<small>Booking 8.9</small></td><td class="sm">תאסוס</td><td class="p4 num">₪11,522</td><td class="p5 num">₪14,149</td><td class="sm num">₪6,510</td></tr>
-            <tr><td class="nm">Haris Papa Villa Kallithea<small>Booking 9.0</small></td><td class="sm">חלקידיקי · קליתיאה</td><td class="p4 num">₪11,533</td><td class="p5 num">₪14,162</td><td class="sm num">₪6,534</td></tr>
-            <tr><td class="nm">Villa Tasos-Potos<small>Booking 9.9</small></td><td class="sm">תאסוס · פוטוס</td><td class="p4 num">₪11,710</td><td class="p5 num">₪14,383</td><td class="sm num">₪6,932</td></tr>
-            <tr><td class="nm">Art Hotel Panorama<small>Booking 8.7</small></td><td class="sm">חלקידיקי</td><td class="p4 num">₪11,916</td><td class="p5 num">₪14,641</td><td class="sm num">₪7,396</td></tr>
-            <tr><td class="nm">Fourtounis Hotel<small>Booking 8.9</small></td><td class="sm">קוס</td><td class="p4 num">₪12,890</td><td class="p5 num">₪15,835</td><td class="sm num">₪8,144</td></tr>
-            <tr><td class="nm">Anthoulis Studios<small>Booking 9.2</small></td><td class="sm">קוס</td><td class="p4 num">₪13,066</td><td class="p5 num">₪16,057</td><td class="sm num">₪8,542</td></tr>
-            <tr><td class="nm">Sweet Kalimera Apartments<small>Booking 9.1</small></td><td class="sm">קוס</td><td class="p4 num">₪13,136</td><td class="p5 num">₪16,143</td><td class="sm num">₪8,698</td></tr>
-            <tr><td class="nm">🎢 Horizon Beach<small>הכל כלול · ⚠️ TripAdvisor 3.0</small></td><td class="sm">כרתים · סטליס</td><td class="p4 num">₪15,615</td><td class="p5 num">₪19,263</td><td class="sm num">₪21,978</td></tr>
-            <tr><td class="nm">🎢 Atali Grand Resort<small>הכל כלול · 9.0 / 4.8 / 4.6</small></td><td class="sm">כרתים · באלי</td><td class="p4 num">₪16,420</td><td class="p5 num">₪20,270</td><td class="sm num">₪23,790</td></tr>
-      </tbody></table></div>
+    <div class="ctl">
+      <div class="ctlrow"><span class="ctllbl">כמה משפחות</span>
+        <div class="pick" data-k="fam">
+          <button data-v="2">2 · 9 נפש</button><button data-v="3" class="on">3 · 14 נפש</button><button data-v="4">4 · 18 נפש</button>
+        </div></div>
+      <div class="ctlrow"><span class="ctllbl">המשפחה שלי</span>
+        <div class="pick" data-k="me">
+          <button data-v="4">2 ילדים · 4 נפש</button><button data-v="5" class="on">3 ילדים · 5 נפש</button>
+        </div></div>
+      <div class="ctlrow"><span class="ctllbl">כמה לילות</span>
+        <div class="pick" data-k="ni">
+          <button data-v="7">7 לילות</button><button data-v="8" class="on">8 לילות</button><button data-v="10">10 לילות</button>
+        </div></div>
+    </div>
+    <p class="pickhint" id="sel"></p>
+
+    <div class="tw"><table class="big"><thead>
+      <tr><th>המקום</th><th>איפה</th><th id="hcol">המשפחה שלי</th><th>לינה, כולם</th><th>הזמנה</th></tr>
+    </thead><tbody id="prows"></tbody></table></div>
+    <p class="thint" id="tnote"></p>
+
+    <div class="note" id="n4" hidden>
+      <p>✅ <b>החשש שלך מארבע משפחות לא מתממש — לא צריך לקוות לחדרים קרובים.</b></p>
+      <p>בכל מקום שמסומן <span class="together">כולם יחד</span> Booking מצא <b>ארבע יחידות באותו נכס</b> לתאריכים שלנו.</p>
+      <p>ב־<b>Studio Charis</b> וב־<b>Ilios and Irene</b> זה אפילו לא ״קרובים״: הנכס כולו הוא ארבע דירות, כך שארבע משפחות לוקחות את כל המתחם.</p>
+      <p>⚠️ <b>ובזה צדקת:</b> ווילה אחת ל־18 נפש כמעט לא קיימת. לכן הרשימה הזו היא מלונות ומלוניות דירות.</p>
     </div>
 
-    <div id="tab4" role="tabpanel" aria-labelledby="t4" hidden>
-      <div class="note">
-        <p><b>4 משפחות = 18 נפש</b>, בארבע יחידות.</p>
-        <p>✅ <b>והחשש שלך לא מתממש — לא צריך לקוות לחדרים קרובים.</b> בכל מקום שמסומן <span class="together">כולם יחד</span> Booking מצא <b>ארבע יחידות באותו נכס</b> בתאריכים שלנו.</p>
-        <p>ב-<b>Studio Charis</b> וב-<b>Ilios and Irene</b> זה אפילו לא ״קרובים״: הנכס כולו הוא ארבע דירות. ארבע משפחות פשוט לוקחות את כל המתחם.</p>
-        <p>⚠️ <b>ובזה צדקת:</b> ווילה אחת ל-18 נפש כמעט לא קיימת. לכן הרשימה הזו היא מלונות ומלוניות דירות.</p>
+    <div class="note">
+      <p><b>💡 הממצא שהכי הפתיע אותי: מספר המשפחות כמעט לא משנה את המחיר למשפחה.</b></p>
+      <p>Ilios and Irene, משפחה של 5, 8 לילות — <b>₪16,131</b> בשלוש משפחות מול <b>₪16,105</b> בארבע.</p>
+      <p>Atali Grand, אותה משפחה — <b>₪20,340</b> בשתיים, <b>₪20,328</b> בשלוש, <b>₪20,075</b> בארבע.</p>
+      <p>הסיבה: טיסה, אוכל ואטרקציות הם ממילא לפי נפש, והלינה גדלה כמעט ביחס ישר. ההוצאה היחידה שקבועה למשפחה היא הרכב.</p>
+      <p><b>כלומר ההחלטה אם נוסעים 2, 3 או 4 משפחות היא לא החלטה כספית</b> — היא החלטה על לוגיסטיקה ועל כיף.</p>
+    </div>
+
+    <div class="note">
+      <p>🔴 <b>מלכודת שנתקלתי בה, והיא שקטה לגמרי:</b></p>
+      <p>ל־Booking יש תקרה של <b>10 ילדים בחיפוש אחד.</b> כשחיפשתי 11 הוא לא הודיע כלום — הוא <b>מחק את כולם</b> וציטט מחיר ל־8 מבוגרים.</p>
+      <p>התוצאה נראתה הגיונית: 4 משפחות יצאו <b>זולות יותר</b> מ־3. תפסתי את זה רק כי המספר היה טוב מדי, ואימתתי מול שורת התפוסה בעמוד הנכס.</p>
+      <p>לכן ״4 משפחות״ כאן הוא <b>18 נפש</b> — 8 מבוגרים ו־10 ילדים. אם למשפחה הרביעית שלושה ילדים, המחיר יעלה מעט ואי אפשר לבדוק זאת בחיפוש אחד.</p>
+    </div>
+
+    <details class="tr"><summary>איך בדיוק חישבתי, ומה אומת מול מה</summary>
+      <div class="trb">
+        <p><b>נשלף מהמקור, לכל אורך חופשה בנפרד:</b></p>
+        <p>• <b>לינה</b> — Booking ו־Airbnb, לתאריכים ולהרכב המדויק, כולל מסים. אימתתי בכל חיפוש ששורת התפוסה אומרת את מספר המבוגרים והילדים הנכון.</p>
+        <p>• <b>טיסה</b> — Skyscanner, הלוך־חזור לאדם, ישיר בלבד, נבדק בנפרד ל־7, ל־8 ול־10 לילות. המחירים באמת שונים: הרקליון ₪1,113 / ₪997 / ₪1,199, ואתונה דווקא <b>זולה יותר ב־10 לילות</b> — ₪931.</p>
+        <p><b>מחושב, ואני אומר את זה בפירוש:</b></p>
+        <p>• <b>לינה ל־7 ול־10 לילות</b> — לפי מחיר הלילה מתוך סכום 8 הלילות שנשלף. בדקתי שזה נכון: Ilios and Irene יצא ₪1,661 ללילה ב־7 לילות, ₪1,652 ב־8 ו־₪1,661 ב־10. Castle Pontos — ₪1,847 ללילה בדיוק בשני האורכים. סטייה של פחות מאחוז.</p>
+        <p>• <b>רכב, אוכל ואטרקציות</b> — לפי יום, מתוך הסכום שנבדק ל־8 ימים.</p>
+        <p>• <b>הסכום למשפחה</b> — חלק הלינה לפי מספר הנפשות, ועוד טיסה לכל נפש, רכב אחד למשפחה, אוכל ואטרקציות.</p>
+        <p>🔴 <b>ומה שלא אומת:</b> מחירי Airbnb ל־7 ול־10 לילות מחושבים כמו של Booking, אבל ב־Airbnb יש הנחות שבוע שעשויות לשנות את זה. בשורות של Airbnb — לחצו על הלינק ובדקו את המספר האמיתי.</p>
       </div>
-      <div class="tw"><table class="big"><thead><tr><th>המקום</th><th>איפה</th><th>משפחה של 4</th><th>משפחה של 5</th><th>לינה, סה״כ</th></tr></thead><tbody>
-            <tr><td class="nm"><span class="together">כולם יחד</span>Namare Luxury Apartments<small>Booking 8.5</small></td><td class="sm">תאסוס</td><td class="p4 num">₪10,629</td><td class="p5 num">₪13,033</td><td class="sm num">₪9,002</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>Carolina Apartment's<small>Booking 9.5</small></td><td class="sm">תאסוס</td><td class="p4 num">₪11,283</td><td class="p5 num">₪13,850</td><td class="sm num">₪11,944</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>Art Hotel Panorama<small>Booking 8.7 · מלון</small></td><td class="sm">חלקידיקי</td><td class="p4 num">₪11,916</td><td class="p5 num">₪14,641</td><td class="sm num">₪14,792</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>Thalassenia Studios &amp; Apt 3<small>Booking 9.0 · 98</small></td><td class="sm">חלקידיקי · חניוטי</td><td class="p4 num">₪11,916</td><td class="p5 num">₪14,641</td><td class="sm num">₪14,792</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>Thalassenia Studios<small>Booking 9.4</small></td><td class="sm">חלקידיקי · חניוטי</td><td class="p4 num">₪12,069</td><td class="p5 num">₪14,832</td><td class="sm num">₪15,480</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>VILLA ELENI<small>Booking 8.9</small></td><td class="sm">תאסוס</td><td class="p4 num">₪12,115</td><td class="p5 num">₪14,890</td><td class="sm num">₪15,688</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>Studio Charis<small>Booking 9.2 · 32 · 4 דירות = כל המתחם</small></td><td class="sm">תאסוס · סקאלה פוטמיאס</td><td class="p4 num">₪12,246</td><td class="p5 num">₪15,053</td><td class="sm num">₪16,275</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>Mavridis Studios<small>Booking 9.1</small></td><td class="sm">חלקידיקי</td><td class="p4 num">₪12,334</td><td class="p5 num">₪15,164</td><td class="sm num">₪16,674</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>Aurelea Luxury Apartments<small>⚠️ 9.8 אבל מ-23 ביקורות בלבד</small></td><td class="sm">קוס</td><td class="p4 num">₪12,609</td><td class="p5 num">₪15,485</td><td class="sm num">₪15,025</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>Fourtounis Hotel<small>Booking 8.9 · מלון</small></td><td class="sm">קוס</td><td class="p4 num">₪12,890</td><td class="p5 num">₪15,835</td><td class="sm num">₪16,288</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>Ilios and Irene<small>Booking 9.2 · 763 · 4 דירות = כל המתחם</small></td><td class="sm">קוס · מסטיחארי</td><td class="p4 num">₪13,026</td><td class="p5 num">₪16,005</td><td class="sm num">₪16,900</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>🎢 Horizon Beach<small>הכל כלול · ⚠️ TripAdvisor 3.0</small></td><td class="sm">כרתים · סטליס</td><td class="p4 num">₪15,991</td><td class="p5 num">₪19,734</td><td class="sm num">₪45,650</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>🎢 Atali Grand Resort<small>הכל כלול · 9.0 / 4.8 / 4.6</small></td><td class="sm">כרתים · באלי</td><td class="p4 num">₪16,209</td><td class="p5 num">₪20,005</td><td class="sm num">₪46,627</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>🎢 Sunshine Corfu Hotel<small>הכל כלול · ⚠️ Booking 6.6 בלבד</small></td><td class="sm">קורפו</td><td class="p4 num">₪17,155</td><td class="p5 num">₪21,130</td><td class="sm num">₪42,858</td></tr>
-            <tr><td class="nm"><span class="together">כולם יחד</span>🎢 Iolida Sidari Resort<small>הכל כלול · 8.4 · 748</small></td><td class="sm">קורפו · סידרי</td><td class="p4 num">₪19,672</td><td class="p5 num">₪24,276</td><td class="sm num">₪54,185</td></tr>
-      </tbody></table></div>
-    </div>
-
-    <div id="tab3" role="tabpanel" aria-labelledby="t3">
-    <div class="tw">
-      <table class="big">
-        <thead>
-          <tr>
-            <th>המקום</th>
-            <th>איפה</th>
-            <th>משפחה של 4</th>
-            <th>משפחה של 5</th>
-            <th>חדרי רחצה</th>
-            <th>לינה ל־14</th>
-            <th>ציון</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Villa Elaia Mirtila<small>7 חדרי שינה · 50 מ׳ מהים</small></td><td class="sm">אוויה · אלמירופוטמוס</td><td class="p4 num">₪11,296</td><td class="p5 num">₪13,849</td><td class="bath">7.5</td><td class="sm num">₪9,650</td><td class="sm"><b style="color:var(--bad)">4.67 · 3 ביקורות</b></td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>ווילה משפחתית ל־14–16<small>״House 7״ · 4 חדרי שינה · 7 מיטות</small></td><td class="sm">חלקידיקי · נאה קליקרטיה</td><td class="p4 num">₪11,749</td><td class="p5 num">₪14,432</td><td class="bath" style="color:var(--bad)">2.5</td><td class="sm num">₪10,920</td><td class="sm">4.84 · 19</td></tr>
-          <tr><td class="nm"><span class="tt apt">דירות</span>Thalassenia Studios &amp; Apt 3<small>3 יחידות נפרדות</small></td><td class="sm">חלקידיקי · חניוטי</td><td class="p4 num">₪12,262</td><td class="p5 num">₪15,073</td><td class="bath">3</td><td class="sm num">₪12,715</td><td class="sm">Booking 9.0 · 98</td></tr>
-          <tr><td class="nm"><span class="tt apt">דירות</span>Studio Charis<small>4 דירות · 12 מיטות</small></td><td class="sm">תאסוס · סקאלה פוטמיאס</td><td class="p4 num">₪12,349</td><td class="p5 num">₪15,182</td><td class="bath" style="color:var(--good)">4</td><td class="sm num">₪13,020</td><td class="sm">Booking 9.2 · 32</td></tr>
-          <tr><td class="nm"><span class="tt apt">ווילה</span>ווילה 6 חדרים עם בריכה פרטית<small>250 מ״ר</small></td><td class="sm">אוויה · דרוסיה</td><td class="p4 num">₪12,863</td><td class="p5 num">₪15,808</td><td class="bath" style="color:var(--good)">4</td><td class="sm num">₪15,135</td><td class="sm">Booking 8.8 · 16<br>Airbnb 4.92 · 13</td></tr>
-          <tr><td class="nm"><span class="tt apt">דירות</span>Castle Pontos<small>3 דירות · 6 חדרי שינה · 12 מיטות</small></td><td class="sm">תאסוס · סקאלה פוטמיאס</td><td class="p4 num">₪12,851</td><td class="p5 num">₪15,810</td><td class="bath">3</td><td class="sm num">₪14,778</td><td class="sm"><b style="color:var(--good)">Booking 9.2 · 256</b></td></tr>
-          <tr><td class="nm"><span class="tt apt">דירות</span>Ilios and Irene<small>4 דירות · 16 מיטות</small></td><td class="sm">קוס · מסטיחארי</td><td class="p4 num">₪13,046</td><td class="p5 num">₪16,031</td><td class="bath" style="color:var(--good)">4</td><td class="sm num">₪13,215</td><td class="sm">B 9.2·763 · TA 4.6·160</td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Beachfront family house<small>4 חדרי שינה · 10 מיטות · על החוף</small></td><td class="sm">חלקידיקי · סוזופולי</td><td class="p4 num">₪13,376</td><td class="p5 num">₪16,465</td><td class="bath" style="color:var(--bad)">2</td><td class="sm num">₪16,613</td><td class="sm">4.87 · <b>69</b></td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Farmhouse for 14 people<small>4 חדרי שינה · בריכה · ליד החוף</small></td><td class="sm">אוויה · אמרינתוס</td><td class="p4 num">₪13,531</td><td class="p5 num">₪16,643</td><td class="bath" style="color:var(--good)">4.5</td><td class="sm num">₪17,473</td><td class="sm">4.9 · 10 · Guest&nbsp;favorite</td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>The River House on the Red Rock<small>5 חדרי שינה · 13 מיטות</small></td><td class="sm">אוויה</td><td class="p4 num">₪13,563</td><td class="p5 num">₪16,683</td><td class="bath">3</td><td class="sm num">₪17,584</td><td class="sm"><b style="color:var(--good)">5.0 · 72 ביקורות</b></td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Beautiful Villa<small>6 חדרי שינה · 10 מיטות</small></td><td class="sm">חלקידיקי · נאה קליקרטיה</td><td class="p4 num">₪14,429</td><td class="p5 num">₪17,782</td><td class="bath">3</td><td class="sm num">₪20,299</td><td class="sm">4.87 · 15</td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Luxury Villa Natura<small>6 חדרי שינה · בריכה מחוממת</small></td><td class="sm">כרתים · טריה מונסטיריה</td><td class="p4 num">₪16,131</td><td class="p5 num">₪19,945</td><td class="bath" style="color:var(--good)">6</td><td class="sm num">₪28,550</td><td class="sm">4.96 · 28</td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Sweet Sunshine Villa<small>2 בריכות · מגרש משחקים · 12 מיטות</small></td><td class="sm">כרתים · אגיה, ליד חאניה</td><td class="p4 num">₪16,215</td><td class="p5 num">₪20,050</td><td class="bath" style="color:var(--good)">7</td><td class="sm num">₪24,782</td><td class="sm"><b style="color:var(--good)">5.0 · 19</b></td></tr>
-          <tr><td class="nm"><span class="tt slide">מגלשות</span>Atali Grand Resort &amp; Aqua Park<small>הכל כלול</small></td><td class="sm">כרתים · באלי</td><td class="p4 num">₪16,411</td><td class="p5 num">₪20,258</td><td class="bath sm">חדרי מלון</td><td class="sm num">₪36,974</td><td class="sm"><b style="color:var(--good)">B 9.0·165 · TA 4.8·2,320<br>Google 4.6·3,141</b></td></tr>
-          <tr><td class="nm"><span class="tt slide">מגלשות</span>Horizon Beach<small>הכל כלול</small></td><td class="sm">כרתים · סטליס</td><td class="p4 num">₪16,516</td><td class="p5 num">₪20,389</td><td class="bath sm">חדרי מלון</td><td class="sm num">₪37,340</td><td class="sm">B 8.4·151 · <b style="color:var(--bad)">TA 3.0·1,288</b></td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Beachfront Villa Bellevue<small>7 חדרי שינה · על החוף</small></td><td class="sm">קורפו · אגיוס סטפנוס</td><td class="p4 num">₪16,617</td><td class="p5 num">₪20,494</td><td class="bath" style="color:var(--good)">4</td><td class="sm num">₪24,005</td><td class="sm">4.65 · 17</td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Villa Filis<small>5 חדרי שינה</small></td><td class="sm">לפקדה</td><td class="p4 num">₪16,704</td><td class="p5 num">₪20,552</td><td class="bath" style="color:var(--good)">4</td><td class="sm num">₪20,651</td><td class="sm"><b style="color:var(--warn)">4.0 · 4 ביקורות</b></td></tr>
-          <tr><td class="nm"><span class="tt apt">ווילות</span>Anthidon Nature Estate &amp; Farm<small>3 ווילות סביב בריכה משותפת</small></td><td class="sm">אוויה · חלקידה</td><td class="p4 num">₪17,100</td><td class="p5 num">₪21,104</td><td class="bath">3</td><td class="sm num">₪29,962</td><td class="sm">Booking 8.9 · 948</td></tr>
-          <tr><td class="nm"><span class="tt slide">מגלשות</span>Aqualand Resort<small>הכל כלול · צמוד לפארק המים הגדול ביוון</small></td><td class="sm">קורפו</td><td class="p4 num">₪24,531</td><td class="p5 num">₪30,350</td><td class="bath sm">חדרי מלון</td><td class="sm num">₪59,149</td><td class="sm">Booking 8.3 · 403</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="thint">B = Booking · TA = TripAdvisor · המספר אחרי הנקודה הוא כמות הביקורות. מחירי לינה כוללים מסים, לכל 14 האנשים ול־8 הלילות.</p>
-    </div>
+    </details>
 
     <div class="note">
-      <p><b>💡 הממצא שהכי הפתיע אותי בסבב הזה: מספר המשפחות כמעט לא משנה את המחיר למשפחה.</b></p>
-      <p>Ilios and Irene בקוס, למשפחה של 5 — <b>₪16,031</b> בשלוש משפחות, <b>₪16,005</b> בארבע.</p>
-      <p>Atali Grand בכרתים, למשפחה של 5 — <b>₪20,270</b> בשתיים, <b>₪20,258</b> בשלוש, <b>₪20,005</b> בארבע.</p>
-      <p>הסיבה פשוטה: טיסה, אוכל ואטרקציות הם ממילא לפי נפש, והלינה גדלה כמעט ביחס ישר. ההוצאה היחידה שבאמת קבועה למשפחה היא הרכב.</p>
-      <p><b>כלומר ההחלטה אם נוסעים 2, 3 או 4 משפחות היא לא החלטה כספית.</b> היא החלטה על לוגיסטיקה ועל כיף.</p>
-    </div>
-
-    <div class="note">
-      <p>🔴 <b>מלכודת שנתקלתי בה ושווה שתדעו, כי היא שקטה לגמרי:</b></p>
-      <p>ל-Booking יש תקרה של <b>10 ילדים בחיפוש אחד.</b> כשחיפשתי 11 ילדים הוא לא הודיע כלום — הוא פשוט <b>מחק את כולם</b> וציטט מחיר ל-8 מבוגרים בלבד.</p>
-      <p>התוצאה נראתה הגיונית לגמרי: 4 משפחות יצאו <b>זולות יותר</b> מ-3. גיליתי את זה רק כי המספר היה טוב מדי.</p>
-      <p>לכן טבלת 4 המשפחות כאן היא <b>18 נפש</b> — 10 ילדים ו-8 מבוגרים. אם למשפחה הרביעית שלושה ילדים ולא שניים, המחיר יעלה מעט, ואי אפשר לבדוק את זה בחיפוש אחד.</p>
-    </div>
-    <div class="note">
-      <p><b>🚿 שימו לב לעמודת חדרי הרחצה.</b> היא לא קישוט — היא מה שמחליט אם בוקר של שלוש משפחות עובד או לא.</p>
-      <p>חלק מהמקומות הזולים בטבלה נותנים <b>2 או 2.5 חדרי רחצה ל־14 אנשים.</b> לכן סימנתי אותם באדום, ואת מי שיש לו 4 ומעלה בירוק.</p>
+      <p><b>🚿 ולמי שנשאר בשלוש משפחות — שימו לב לעמודת חדרי הרחצה שבפירוט כל מקום.</b></p>
+      <p>חלק מהמקומות הזולים נותנים <b>2 או 2.5 חדרי רחצה ל־14 אנשים.</b></p>
     </div>
   </section>
 
@@ -934,15 +897,60 @@ footer a{color:inherit}
 
 <script>
 (function(){
-  var tabs=document.querySelectorAll('.pick button');
-  function show(id){
-    tabs.forEach(function(b){
-      var on=b.id===id;
-      b.setAttribute('aria-selected',on?'true':'false');
-      document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
+var ROWS=[{"n":"Namare Luxury Apartments","r":"תאסוס","ap":"SKG","sc":"Booking 8.5","lod":{"2":4644,"4":9002},"rg":"Thassos","tg":1},{"n":"Carolina Apartment&#39;s","r":"תאסוס","ap":"SKG","sc":"Booking 9.5","lod":{"2":5972,"4":11944},"rg":"Thassos","tg":1},{"n":"Holiday Home ליד שדה התעופה","r":"חלקידיקי","ap":"SKG","sc":"Booking 9.6","lod":{"2":5674},"rg":"Halkidiki"},{"n":"VILLA ELENI","r":"תאסוס","ap":"SKG","sc":"Booking 8.9","lod":{"2":6510,"4":15688},"rg":"Thassos","tg":1},{"n":"Haris Papa Villa Kallithea","r":"חלקידיקי · קליתיאה","ap":"SKG","sc":"Booking 9.0","lod":{"2":6534},"rg":"Halkidiki"},{"n":"Villa Tasos-Potos","r":"תאסוס · פוטוס","ap":"SKG","sc":"Booking 9.9","lod":{"2":6932},"rg":"Thassos"},{"n":"Art Hotel Panorama","r":"חלקידיקי","ap":"SKG","sc":"Booking 8.7 · מלון","lod":{"2":7396,"4":14792},"rg":"Halkidiki","tg":1},{"n":"Fourtounis Hotel","r":"קוס","ap":"KGS","sc":"Booking 8.9 · מלון","lod":{"2":8144,"4":16288},"rg":"Kos","tg":1},{"n":"Anthoulis Studios","r":"קוס","ap":"KGS","sc":"Booking 9.2","lod":{"2":8542},"rg":"Kos"},{"n":"Sweet Kalimera Apartments","r":"קוס","ap":"KGS","sc":"Booking 9.1","lod":{"2":8698},"rg":"Kos"},{"n":"Villa Elaia Mirtila","r":"אוויה · אלמירופוטמוס","ap":"ATH","sc":"Airbnb · ⚠️ 3 ביקורות","lod":{"3":9650},"ab":"1129612934325781168"},{"n":"ווילה ל-14–16 „House 7”","r":"חלקידיקי · נאה קליקרטיה","ap":"SKG","sc":"Airbnb","lod":{"3":10920},"ab":"1143439910947946652"},{"n":"Thalassenia Studios &amp; Apt 3","r":"חלקידיקי · חניוטי","ap":"SKG","sc":"Booking 9.0 · 98","lod":{"3":12715,"4":14792},"bk":"thalassenia-studios-amp-apartments-3","tg":1},{"n":"Thalassenia Studios","r":"חלקידיקי · חניוטי","ap":"SKG","sc":"Booking 9.4","lod":{"4":15480},"rg":"Halkidiki","tg":1},{"n":"Studio Charis","r":"תאסוס · סקאלה פוטמיאס","ap":"SKG","sc":"Booking 9.2 · 32 · 4 דירות = כל המתחם","lod":{"3":13020,"4":16275},"bk":"studio-charis","tg":1},{"n":"Castle Pontos","r":"תאסוס · סקאלה פוטמיאס","ap":"SKG","sc":"Booking 9.1","lod":{"3":14778},"bk":"pontios"},{"n":"Mavridis Studios","r":"חלקידיקי","ap":"SKG","sc":"Booking 9.1","lod":{"4":16674},"rg":"Halkidiki","tg":1},{"n":"Aurelea Luxury Apartments","r":"קוס","ap":"KGS","sc":"⚠️ 9.8 אבל מ-23 ביקורות בלבד","lod":{"4":15025},"rg":"Kos","tg":1},{"n":"Ilios and Irene","r":"קוס · מסטיחארי","ap":"KGS","sc":"Booking 9.2 · 763 · 4 דירות = כל המתחם","lod":{"3":13215,"4":16900},"bk":"ilios-and-irene","tg":1},{"n":"ווילה 6 חדרים עם בריכה","r":"אוויה · דרוסיה","ap":"ATH","sc":"Booking","lod":{"3":15135},"bk":"luxurious-6-bedroom-villa"},{"n":"Beachfront family house","r":"חלקידיקי · סוזופולי","ap":"SKG","sc":"Airbnb","lod":{"3":16613},"ab":"13450031"},{"n":"Farmhouse for 14 people","r":"אוויה · אמרינתוס","ap":"ATH","sc":"Airbnb","lod":{"3":17473},"ab":"891739676602545548"},{"n":"The River House on the Red Rock","r":"אוויה","ap":"ATH","sc":"Airbnb","lod":{"3":17584},"ab":"50005920"},{"n":"Beautiful Villa","r":"חלקידיקי · נאה קליקרטיה","ap":"SKG","sc":"Airbnb","lod":{"3":20299},"ab":"918009048591901460"},{"n":"Villa Filis","r":"לפקדה","ap":"PVK","sc":"Airbnb","lod":{"3":20651},"ab":"27514940"},{"n":"Beachfront Villa Bellevue","r":"קורפו · אגיוס סטפנוס","ap":"CFU","sc":"Airbnb","lod":{"3":24005},"ab":"739722214176317618"},{"n":"Sweet Sunshine Villa · 2 בריכות","r":"כרתים · אגיה (חאניה)","ap":"CHQ","sc":"Airbnb","lod":{"3":24782},"ab":"1107816168946332327"},{"n":"Luxury Villa Natura","r":"כרתים · טריה מונסטיריה","ap":"HER","sc":"Booking","lod":{"3":28550},"rg":"Crete"},{"n":"Anthidon Nature Estate &amp; Farm","r":"אוויה · חלקידה","ap":"ATH","sc":"Booking","lod":{"3":29962},"bk":"anthidon-estate"},{"n":"🎢 Atali Grand Resort &amp; Aqua Park","r":"כרתים · באלי","ap":"HER","sc":"הכל כלול · 9.0 / TA 4.8 / Google 4.6","lod":{"2":23790,"3":36974,"4":46627},"bk":"atali-grand-resort","ai":1,"wp":1,"tg":1},{"n":"🎢 Horizon Beach","r":"כרתים · סטליס","ap":"HER","sc":"הכל כלול · 8.4 · ⚠️ TripAdvisor 3.0","lod":{"2":21978,"3":37340,"4":45650},"bk":"horizon-beach-stalas","ai":1,"wp":1,"tg":1},{"n":"🎢 Sunshine Corfu Hotel","r":"קורפו","ap":"CFU","sc":"הכל כלול · ⚠️ Booking 6.6 בלבד","lod":{"4":42858},"rg":"Corfu","ai":1,"wp":1,"tg":1},{"n":"🎢 Iolida Sidari Resort","r":"קורפו · סידרי","ap":"CFU","sc":"הכל כלול · 8.4 · 748","lod":{"4":54185},"rg":"Corfu","ai":1,"wp":1,"tg":1},{"n":"🎢 Aqualand Resort","r":"קורפו · אגיוס יואניס","ap":"CFU","sc":"הכל כלול · פארק מים בתוך המלון","lod":{"3":59149},"bk":"aqualand-agios-ioannis","ai":1,"wp":1}], FL={"HER":{"7":1113,"8":997,"10":1199},"CHQ":{"7":1249,"8":1259,"10":1448},"KGS":{"7":1259,"8":1269,"10":1557},"SKG":{"7":1064,"8":1113,"10":1242},"ATH":{"7":1143,"8":1136,"10":931},"CFU":{"7":1352,"8":1352,"10":1502},"PVK":{"7":1269,"8":1584,"10":1411}};
+var TOT={2:9,3:14,4:18}, N0=8;
+var LIVE_SC={4:2383,5:2916}, LIVE_AI={4:739,5:825}, ATTR={4:1031,5:1290}, ATTR_WP={4:548,5:685};
+var CAR={HER:628,CHQ:628,KGS:860,SKG:771,ATH:837,CFU:860,PVK:1066};
+var st={fam:3,me:5,ni:8};
+var OUT={7:'2027-08-14',8:'2027-08-15',10:'2027-08-17'};
+var AGES={2:[6,9,10,12,13],3:[6,6,9,10,10,12,13,13],4:[6,6,6,9,10,10,10,12,13,13]};
+var AD={2:4,3:6,4:8};
+function ils(n){return '\u20aa'+Math.round(n).toLocaleString('en-US')}
+function price(r){
+  var f=st.fam, me=st.me, ni=st.ni, lod=r.lod[f]; if(lod==null) return null;
+  var per=lod/N0*ni*me/TOT[f];
+  var fly=FL[r.ap][ni]*me;
+  var car=CAR[r.ap]/N0*ni;
+  var live=(r.ai?LIVE_AI:LIVE_SC)[me]/N0*ni;
+  var att=(r.wp?ATTR_WP:ATTR)[me]/N0*ni;
+  return {me:per+fly+car+live+att, all:lod/N0*ni};
+}
+function link(r){
+  var f=st.fam, ni=st.ni, ci='2027-08-07', co=OUT[ni], ag=AGES[f];
+  if(r.ab) return 'https://www.airbnb.com/rooms/'+r.ab+'?check_in='+ci+'&check_out='+co+'&adults='+AD[f]+'&children='+ag.length+'&currency=ILS';
+  var q='checkin='+ci+'&checkout='+co+'&group_adults='+AD[f]+'&group_children='+ag.length+'&'+ag.map(function(a){return 'age='+a}).join('&')+'&no_rooms='+f+'&selected_currency=ILS';
+  if(r.bk) return 'https://www.booking.com/hotel/gr/'+r.bk+'.he.html?'+q;
+  return 'https://www.booking.com/searchresults.he.html?ss='+encodeURIComponent(r.rg)+'&dest_type=region&order=price&'+q;
+}
+function render(){
+  var out=[], n=0;
+  ROWS.map(function(r){var p=price(r); return p?{r:r,p:p}:null}).filter(Boolean)
+    .sort(function(a,b){return a.p.me-b.p.me})
+    .forEach(function(x){
+      n++;
+      var tg=(st.fam==4&&x.r.tg)?'<span class="together">כולם יחד</span>':'';
+      out.push('<tr><td class="nm">'+tg+x.r.n+'<small>'+x.r.sc+'</small></td>'
+        +'<td class="sm">'+x.r.r+'</td>'
+        +'<td class="num mine">'+ils(x.p.me)+'</td>'
+        +'<td class="num sm">'+ils(x.p.all)+'</td>'
+        +'<td><a class="bk" href="'+link(x.r)+'" target="_blank" rel="noopener">בדקו מחיר</a></td></tr>');
     });
-  }
-  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.id)})});
+  document.getElementById('prows').innerHTML=out.join('');
+  document.getElementById('hcol').textContent='משפחה של '+st.me;
+  document.getElementById('n4').hidden=(st.fam!=4);
+  var kids=st.me==5?'3 ילדים':'2 ילדים';
+  document.getElementById('sel').textContent=st.fam+' משפחות · אני '+kids+' ('+st.me+' נפש) · '+st.ni+' לילות · '+n+' מקומות';
+  document.getElementById('tnote').textContent='טור ״המשפחה שלי״ = הכול לאותה משפחה: טיסה, חלקה בלינה, רכב, אוכל ואטרקציות. טור ״לינה, כולם״ = כל הלינה לכל '+TOT[st.fam]+' האנשים. ה־7.8.2027 הוא יום היציאה בכל האפשרויות.';
+}
+document.querySelectorAll('.pick').forEach(function(g){
+  g.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    st[g.dataset.k]=+b.dataset.v;
+    g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+    render();
+  });
+});
+render();
 })();
 </script>
 </body>
