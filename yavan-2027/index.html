@@ -103,8 +103,10 @@ table.big td.bath{font-weight:800;white-space:nowrap}
 
 .stays{display:grid;gap:15px;margin-top:20px}
 .stay{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:var(--plate);border-radius:18px;overflow:hidden}
-.stay .ph{display:grid;min-height:100%;background:#061b2c}
-.stay .ph img{width:100%;height:100%;object-fit:cover;min-height:200px}
+.stay .ph{display:grid;grid-template-rows:1fr 1fr;gap:3px;min-height:100%;background:#061b2c}
+.stay .ph figure{margin:0;position:relative;overflow:hidden;min-height:0}
+.stay .ph img{width:100%;height:100%;object-fit:cover;min-height:150px;display:block}
+.stay .ph figcaption{position:absolute;inset-inline:0;bottom:0;padding:22px 10px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:12px;font-weight:700;line-height:1.3}
 .sb{padding:20px;display:grid;gap:11px;align-content:start;min-width:0}
 .where{font-size:13px;font-weight:800;color:var(--aqua);letter-spacing:.03em}
 .stay h3{font-family:var(--display);font-size:clamp(22px,3vw,29px);line-height:1.15;font-weight:400}
@@ -123,7 +125,7 @@ table.big td.bath{font-weight:800;white-space:nowrap}
 .mini b{color:var(--ink)}
 .asof{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px;margin-top:2px}
 .asof b{color:var(--sun);font-weight:800}
-@media (max-width:780px){.stay{grid-template-columns:1fr}.stay .ph img{min-height:0;aspect-ratio:16/9}}
+@media (max-width:780px){.stay{grid-template-columns:1fr}.stay .ph{grid-template-rows:none;grid-template-columns:1fr 1fr}.stay .ph img{min-height:0;aspect-ratio:4/3}}
 
 .dests{display:grid;gap:15px;margin-top:20px}
 .dest{background:var(--plate);border-radius:18px;overflow:hidden}
@@ -294,7 +296,7 @@ footer a{color:inherit}
     <div class="stays">
 
       <article class="stay">
-        <div class="ph"><img src="img/cre-balos.jpg" alt="החוף והלגונה בצפון כרתים" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/atali-1.jpg" alt="Atali Grand Resort — המלון והבריכה מול הים" loading="lazy"><figcaption>המלון והבריכה מול הים</figcaption></figure><figure><img src="prop/atali-2.jpg" alt="Atali Grand Resort — מרפסת חדר מעל הבריכה" loading="lazy"><figcaption>מרפסת חדר מעל הבריכה</figcaption></figure></div>
         <div class="sb">
           <p class="where">כרתים · באלי · 84 דק׳ משדה התעופה הרקליון</p>
           <h3>Atali Grand Resort &amp; Aqua Park</h3>
@@ -311,7 +313,7 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/cfu-paleo.jpg" alt="המפרץ של פליאוקסטריצה בקורפו" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/aqualand-1.jpg" alt="Aqualand Resort — פארק המים — המגלשות" loading="lazy"><figcaption>פארק המים — המגלשות</figcaption></figure><figure><img src="prop/aqualand-2.jpg" alt="Aqualand Resort — חדר במלון" loading="lazy"><figcaption>חדר במלון</figcaption></figure></div>
         <div class="sb">
           <p class="where">קורפו · צמוד ל־Aqualand · 7 דק׳ מעיר קורפו</p>
           <h3>Aqualand Resort</h3>
@@ -328,7 +330,7 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/cre-chania.jpg" alt="הנמל הוונציאני של חאניה" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/horizon-1.jpg" alt="Horizon Beach — הבריכה הגדולה" loading="lazy"><figcaption>הבריכה הגדולה</figcaption></figure><figure><img src="prop/horizon-2.jpg" alt="Horizon Beach — המגלשות מאחורי הבר" loading="lazy"><figcaption>המגלשות מאחורי הבר</figcaption></figure></div>
         <div class="sb">
           <p class="where">כרתים · סטליס · <b>כאן דווקא כדי להראות משהו</b></p>
           <h3>Horizon Beach</h3>
@@ -359,7 +361,7 @@ footer a{color:inherit}
     <div class="stays">
 
       <article class="stay">
-        <div class="ph"><img src="img/tha-golden.jpg" alt="בר חוף מתחת לעץ אורן בחוף הזהב, תאסוס" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/charis-1.jpg" alt="Studio Charis — חדר עם מיטת קומתיים" loading="lazy"><figcaption>חדר עם מיטת קומתיים</figcaption></figure><figure><img src="prop/charis-2.jpg" alt="Studio Charis — המטבחון בדירה" loading="lazy"><figcaption>המטבחון בדירה</figcaption></figure></div>
         <div class="sb">
           <p class="where">תאסוס · סקאלה פוטמיאס · ⚠️ כ־3.5 שעות משדה התעופה</p>
           <h3>Studio Charis</h3>
@@ -377,7 +379,7 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/tha-limenas.jpg" alt="טיילת השיש של לימנאס, בירת תאסוס, על שפת הים" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/pontos-1.jpg" alt="Castle Pontos — מבני האבן בירק" loading="lazy"><figcaption>מבני האבן בירק</figcaption></figure><figure><img src="prop/pontos-2.jpg" alt="Castle Pontos — סלון ומטבח בדירה" loading="lazy"><figcaption>סלון ומטבח בדירה</figcaption></figure></div>
         <div class="sb">
           <p class="where">תאסוס · סקאלה פוטמיאס</p>
           <h3>Castle Pontos</h3>
@@ -394,7 +396,7 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/evi-beach.jpg" alt="החוף והאיים הקטנים מול ארטריה באוויה" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/farmhouse-1.jpg" alt="Farmhouse for 14 — הבריכה והגן" loading="lazy"><figcaption>הבריכה והגן</figcaption></figure><figure><img src="prop/farmhouse-2.jpg" alt="Farmhouse for 14 — הבית והבריכה" loading="lazy"><figcaption>הבית והבריכה</figcaption></figure></div>
         <div class="sb">
           <p class="where">אוויה · אמרינתוס · כ־2 שעות משדה התעופה אתונה</p>
           <h3>Farmhouse for 14 people with pool near beach</h3>
@@ -411,7 +413,7 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/evi-karystos.jpg" alt="מצודת בורצי בקריסטוס שבאוויה, על שפת הים" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/river-1.jpg" alt="The River House — הבית מלמעלה, בתוך היער" loading="lazy"><figcaption>הבית מלמעלה, בתוך היער</figcaption></figure><figure><img src="prop/river-2.jpg" alt="The River House — הסלון הגדול" loading="lazy"><figcaption>הסלון הגדול</figcaption></figure></div>
         <div class="sb">
           <p class="where">אוויה · חוות נופש</p>
           <h3>The River House on the Red Rock</h3>
@@ -428,7 +430,7 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/kgs-mastichari.jpg" alt="נמל הדייגים של מסטיחארי בקוס" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/ilios-1.jpg" alt="Ilios and Irene — המבנה בערב" loading="lazy"><figcaption>המבנה בערב</figcaption></figure><figure><img src="prop/ilios-2.jpg" alt="Ilios and Irene — פינת האוכל המוצלת" loading="lazy"><figcaption>פינת האוכל המוצלת</figcaption></figure></div>
         <div class="sb">
           <p class="where">קוס · מסטיחארי · <b>13 דקות משדה התעופה</b></p>
           <h3>Ilios and Irene</h3>
@@ -446,7 +448,7 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/cre-elafonissi.jpg" alt="החוף הוורוד באלפוניסי, כרתים" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/sweet-1.jpg" alt="Sweet Sunshine Villa — הווילה והבריכה הראשונה" loading="lazy"><figcaption>הווילה והבריכה הראשונה</figcaption></figure><figure><img src="prop/sweet-2.jpg" alt="Sweet Sunshine Villa — הבריכה השנייה והנוף" loading="lazy"><figcaption>הבריכה השנייה והנוף</figcaption></figure></div>
         <div class="sb">
           <p class="where">כרתים · אגיה, ליד חאניה</p>
           <h3>Sweet Sunshine Villa · שתי בריכות ומגרש משחקים</h3>
@@ -464,7 +466,7 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/hal-karidi.jpg" alt="חוף קרידי בווורווורו, סיתוניה" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/thal-1.jpg" alt="Thalassenia Studios — המבנה והגן" loading="lazy"><figcaption>המבנה והגן</figcaption></figure><figure><img src="prop/thal-2.jpg" alt="Thalassenia Studios — מטבחון ביחידה" loading="lazy"><figcaption>מטבחון ביחידה</figcaption></figure></div>
         <div class="sb">
           <p class="where">חלקידיקי · חניוטי · 66–85 דק׳ משדה התעופה סלוניקי</p>
           <h3>Thalassenia Studios &amp; Apartments 3</h3>
@@ -481,7 +483,7 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/evi-beach.jpg" alt="מפרץ באוויה" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/drosia-1.jpg" alt="ווילת דרוסיה — הבריכה הפרטית" loading="lazy"><figcaption>הבריכה הפרטית</figcaption></figure><figure><img src="prop/drosia-2.jpg" alt="ווילת דרוסיה — הסלון והמטבח" loading="lazy"><figcaption>הסלון והמטבח</figcaption></figure></div>
         <div class="sb">
           <p class="where">אוויה · דרוסיה · 76 דק׳ משדה התעופה אתונה</p>
           <h3>ווילה 6 חדרים עם בריכה פרטית</h3>
@@ -499,7 +501,7 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/evi-karystos.jpg" alt="קריסטוס, אוויה" loading="lazy"></div>
+        <div class="ph"><figure><img src="prop/elaia-1.jpg" alt="Villa Elaia Mirtila — הווילה — צילום אמיתי" loading="lazy"><figcaption>הווילה — צילום אמיתי</figcaption></figure><figure><img src="prop/elaia-2.jpg" alt="Villa Elaia Mirtila — הים, 50 מ׳ מהבית" loading="lazy"><figcaption>הים, 50 מ׳ מהבית</figcaption></figure></div>
         <div class="sb">
           <p class="where">אוויה · אלמירופוטמוס · 50 מ׳ מהים</p>
           <h3>Villa Elaia Mirtila</h3>
@@ -510,6 +512,7 @@ footer a{color:inherit}
             <div class="pbox t"><span>לינה ל־14</span><b>₪9,650</b></div>
           </div>
           <p class="mini"><b>⚠️ הזול ביותר בדף — ולכן גם זה שהכי כדאי לבדוק.</b> ₪9,650 ל־8 לילות עם 7 חדרי שינה ו־7.5 חדרי רחצה הוא מחיר חריג. שלוש ביקורות בלבד זה בסיס דק מדי להחלטה. שווה לפתוח, לקרוא ולשאול את המארח — לא להזמין על סמך הטבלה.</p>
+          <p class="mini">🔴 <b>ועוד משהו שגיליתי כשהורדתי את התמונות:</b> התמונה הראשית שלו ב-Airbnb היא <b>הדמיה ממוחשבת של הבניין, לא צילום.</b> שמתי כאן שני צילומים אמיתיים במקומה. הבית קיים — אבל כרטיס שמוביל בהדמיה, עם שלוש ביקורות, מחייב לדבר עם המארח לפני שמזמינים.</p>
           <a class="btn solid wide" href="https://www.airbnb.com/rooms/1129612934325781168?check_in=2027-08-07&amp;check_out=2027-08-15&amp;adults=6&amp;children=8&amp;currency=ILS">לצפייה ב־Airbnb</a>
           <p class="asof">מחיר נשלף ב־<b>11.12.2026</b></p>
         </div>
@@ -848,7 +851,8 @@ footer a{color:inherit}
 <footer class="wrap">
   <p><b>כל המחירים בדף נשלפו ב־11.12.2026</b> לתאריכים 7–15.8.2027, ל־14 אנשים (6 מבוגרים, 8 ילדים), בשקלים כולל מסים.</p>
   <p>מחירי אוגוסט 2027 ימשיכו לזוז. לפני שמזמינים — לפתוח את הקישור ולראות את המחיר הנוכחי.</p>
-  <p>כל התמונות מוויקישיתוף, ברישיון חופשי, עם קרדיט ליד כל אחת.</p>
+  <p><b>תמונות הנכסים</b> — שתיים בכל כרטיס לינה — הן צילומי הנכס עצמו מ-Booking.com ומ-Airbnb, מוצגות ליד כפתור ההזמנה אליו.</p>
+  <p><b>תמונות הנוף והאתרים</b> מוויקישיתוף, ברישיון חופשי, עם קרדיט ליד כל אחת.</p>
   <p>נבנה בשביל יעל · דצמבר 2026</p>
 </footer>
 
