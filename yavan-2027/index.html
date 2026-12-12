@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="יוון באוגוסט 2027 לשלוש משפחות, 14 אנשים, 8 לילות. מחיר למשפחה, ריזורטים עם מגלשות, ווילות ליד הים, זמני טיסה ונסיעה — הכול עם מחירים אמיתיים ותאריך שליפה.">
+<meta name="description" content="יוון באוגוסט 2027 לשלוש משפחות, 14 אנשים, 8 לילות — רק מקומות שעוד לא היינו בהם. מחיר למשפחה, ריזורטים עם מגלשות, ווילות ליד הים, זמני טיסה ונסיעה, ותאריך שליפה לכל מחיר.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="יוון 2027 · שלוש משפחות, ארבעה עשר אנשים">
-<meta property="og:description" content="7–15.8.2027 · מ־₪11,296 למשפחה · ריזורטים עם מגלשות, ווילות ליד הים, ומה באמת עולה כל אחד">
+<meta property="og:description" content="7–15.8.2027 · מ־₪11,296 למשפחה · רק מקומות חדשים: תאסוס, אוויה, חלקידיקי, קוס, כרתים, קורפו, לפקדה">
 <meta property="og:url" content="https://yaelavgil.github.io/yaella/yavan-2027/">
 <meta name="twitter:card" content="summary_large_image">
 <title>יוון 2027 · שלוש משפחות</title>
@@ -22,17 +22,10 @@
 /* Layout: an Aegean night. Full-bleed sea hero, a loud date stamp (prices go stale and that is the trap),
    then one price table that answers "what does MY family pay", and cards that open for detail. */
 :root{
-  --sea:#07243a;        /* page ground, deep water */
-  --plate:#0e3350;      /* raised surfaces */
-  --plate2:#124063;
-  --line:#1d4a6b;
-  --ink:#f3efe4;        /* limestone */
-  --muted:#9fb6c7;
-  --sun:#ffb02e;        /* the one loud colour */
-  --aqua:#4fd1c5;       /* secondary highlight */
-  --good:#6ee7b7;
-  --warn:#ffb02e;
-  --bad:#ff8f7a;
+  --sea:#07243a; --plate:#0e3350; --plate2:#124063; --line:#1d4a6b;
+  --ink:#f3efe4; --muted:#9fb6c7;
+  --sun:#ffb02e; --aqua:#4fd1c5;
+  --good:#6ee7b7; --warn:#ffb02e; --bad:#ff8f7a;
   --display:"Suez One","Arial Hebrew",Georgia,serif;
   --body:"Assistant","Arial Hebrew",system-ui,sans-serif;
   color-scheme:dark;
@@ -53,10 +46,9 @@ p{margin:0}
 .lead{color:var(--muted);max-width:60ch;font-size:18px}
 .num{font-variant-numeric:tabular-nums}
 
-/* hero */
 .hero{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;overflow:hidden;background:#000}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:.82}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--sea) 3%,rgba(7,36,58,.82) 36%,rgba(7,36,58,.15) 72%,rgba(7,36,58,.4) 100%)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.8}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--sea) 3%,rgba(7,36,58,.84) 36%,rgba(7,36,58,.15) 72%,rgba(7,36,58,.4) 100%)}
 .hero .in{position:relative;z-index:1;padding-block:110px 30px;display:grid;gap:13px}
 .tag{justify-self:start;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 15px;font-size:14px;font-weight:700;backdrop-filter:blur(6px);background:rgba(0,0,0,.3)}
 .tag b{color:var(--sun)}
@@ -72,19 +64,16 @@ p{margin:0}
 .credit{font-size:11px;color:rgba(255,255,255,.55);direction:ltr;text-align:left}
 .credit a{color:inherit}
 
-/* the date stamp — the whole point */
 .stamp{background:var(--sun);color:#1f1403;font-weight:700;text-align:center;padding:13px 20px;font-size:16px;line-height:1.5}
 .stamp b{font-size:18px;font-weight:800}
 .stamp span{display:block;font-weight:600;opacity:.82;font-size:14.5px;margin-top:2px}
 
-/* fact strip */
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-top:10px}
 .facts div{padding:18px 14px;display:grid;gap:2px;border-inline-start:1px solid var(--line)}
 .facts div:first-child{border-inline-start:0;padding-inline-start:0}
 .facts b{font-family:var(--display);font-size:clamp(26px,4.4vw,36px);line-height:1.1;color:var(--sun);font-weight:400;font-variant-numeric:tabular-nums}
 .facts span{font-size:14px;color:var(--muted)}
 
-/* families */
 .fams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .fam{background:var(--plate);border-radius:16px;padding:18px;display:grid;gap:6px;align-content:start}
 .fam b{font-family:var(--display);font-size:34px;color:var(--aqua);font-weight:400;line-height:1}
@@ -94,26 +83,24 @@ p{margin:0}
 .note b{color:var(--ink)}
 .note p+p{margin-top:8px}
 
-/* the big table */
 .tw{overflow-x:auto;margin-top:20px;border-radius:16px;border:1px solid var(--line)}
-table.big{width:100%;border-collapse:collapse;font-size:15px;min-width:760px;font-variant-numeric:tabular-nums}
+table.big{width:100%;border-collapse:collapse;font-size:15px;min-width:780px;font-variant-numeric:tabular-nums}
 table.big th,table.big td{padding:11px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
 table.big thead th{background:var(--plate2);font-size:13.5px;font-weight:800;color:var(--ink);position:sticky;top:0;white-space:nowrap}
 table.big tbody tr:nth-child(odd){background:rgba(255,255,255,.025)}
 table.big tbody tr:last-child td{border-bottom:0}
-table.big .nm{font-weight:800;min-width:170px}
+table.big .nm{font-weight:800;min-width:175px}
 table.big .nm small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
 table.big .p4{color:var(--aqua);font-weight:800;white-space:nowrap}
 table.big .p5{color:var(--sun);font-weight:800;white-space:nowrap}
 table.big td.sm{color:var(--muted);font-size:13.5px}
+table.big td.bath{font-weight:800;white-space:nowrap}
 .tt{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin:0 0 2px 4px;white-space:nowrap}
 .tt.slide{background:#3b2a05;color:var(--sun)}
-.tt.ai{background:#052e2b;color:var(--aqua)}
 .tt.apt{background:#1d2b3c;color:#b9cfe0}
 .tt.bnb{background:#3a1420;color:#ff9fb0}
 .thint{font-size:13.5px;color:var(--muted);margin-top:8px}
 
-/* stay cards */
 .stays{display:grid;gap:15px;margin-top:20px}
 .stay{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:var(--plate);border-radius:18px;overflow:hidden}
 .stay .ph{display:grid;min-height:100%;background:#061b2c}
@@ -138,7 +125,6 @@ table.big td.sm{color:var(--muted);font-size:13.5px}
 .asof b{color:var(--sun);font-weight:800}
 @media (max-width:780px){.stay{grid-template-columns:1fr}.stay .ph img{min-height:0;aspect-ratio:16/9}}
 
-/* destinations */
 .dests{display:grid;gap:15px;margin-top:20px}
 .dest{background:var(--plate);border-radius:18px;overflow:hidden}
 .dest>figure{margin:0;position:relative;aspect-ratio:21/8;background:#061b2c}
@@ -162,7 +148,6 @@ table.big td.sm{color:var(--muted);font-size:13.5px}
 .gal figcaption small a{color:inherit}
 @media (max-width:620px){.gal{grid-template-columns:1fr 1fr}.fams{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-inline-start:0;padding-inline-start:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
 
-/* voices */
 .voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .voice{background:var(--plate);border-radius:14px;padding:16px 18px;display:grid;gap:7px;align-content:start}
 .voice .src{font-size:12px;font-weight:800;color:var(--aqua);letter-spacing:.04em}
@@ -170,7 +155,6 @@ table.big td.sm{color:var(--muted);font-size:13.5px}
 .voice b{color:var(--ink)}
 @media (max-width:620px){.voices{grid-template-columns:1fr}}
 
-/* details */
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;font-weight:800;font-size:17px}
@@ -202,17 +186,17 @@ footer a{color:inherit}
 <body>
 
 <header class="hero">
-  <img src="img/hero-lindos.jpg" alt="המפרץ של לינדוס ברודוס, הכפר הלבן והאקרופוליס מעליו">
+  <img src="img/cre-balos.jpg" alt="הלגונה של באלוס בצפון־מערב כרתים, מים טורקיז רדודים">
   <div class="wrap in">
     <span class="tag"><b>יוון</b> · <bdi dir="ltr">7–15.8.2027</bdi> · 8 לילות · 3 משפחות</span>
     <h1>ארבעה עשר אנשים<span>ומה כל משפחה משלמת</span></h1>
-    <p class="sub">שישה איים ויעדים עם טיסה ישירה מתל אביב. ריזורטים עם מגלשות, ווילות עם בריכה ליד הים — והמחיר האמיתי של כל אחד.</p>
+    <p class="sub">שבעה יעדים עם טיסה ישירה מתל אביב — ורק מקומות שעוד לא הייתם בהם.</p>
     <div class="cta">
       <a class="btn solid" href="#price">המחיר למשפחה</a>
       <a class="btn ghost" href="#slides">ריזורטים עם מגלשות</a>
       <a class="btn ghost" href="#dest">היעדים</a>
     </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Lindos_Acropolis_and_Beach,_Rhodes_(5675982342).jpg">Paul Stephenson</a> · CC BY 2.0</p>
+    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Balos_Beach_and_Lagoon_on_Crete,_Greece.jpg">dronepicr</a> · CC BY 2.0</p>
   </div>
 </header>
 
@@ -231,6 +215,16 @@ footer a{color:inherit}
   </div>
 
   <section>
+    <p class="eyebrow">הכלל שקובע מי בפנים</p>
+    <h2>רק מקומות שעוד לא הייתם בהם</h2>
+    <p class="lead">זה הקריטריון העליון, והוא גובר על מחיר ועל ציון. כל מקום שכבר ביקרתם בו ירד מהרשימה — גם כאלה שהיו מושלמים. מה שנשאר כאן הוא חדש לגמרי.</p>
+    <div class="note">
+      <p><b>ומה שנפל בדרך מסיבה אחרת:</b> נאקסוס, פארוס, זקינתוס, סקיאתוס וקפלוניה — כולם נבדקו, ולאף אחד מהם אין טיסה ישירה מתל אביב בתאריכים האלה.</p>
+      <p>הפירוט המלא בקיפול ״מה לא נכנס לרשימה״ למטה.</p>
+    </div>
+  </section>
+
+  <section>
     <p class="eyebrow">למה המחיר מתחלק ככה</p>
     <h2>שלוש משפחות, ולא בגודל אחד</h2>
     <p class="lead">זה המספר שקובע הכול. ״לחלק לשלוש״ לא נכון כאן, כי משפחה אחת קטנה בנפש אחת מהשתיים האחרות.</p>
@@ -242,7 +236,7 @@ footer a{color:inherit}
     <div class="note">
       <p><b>איך חילקתי:</b> לינה לפי נפש — משפחה של 4 משלמת 4/14, משפחה של 5 משלמת 5/14.</p>
       <p>טיסות, אוכל ואטרקציות — לפי נפש ממילא. רכב — אחד לכל משפחה.</p>
-      <p><b>החלופה:</b> לחלק את הלינה בדיוק לשלוש. אז משפחה א׳ משלמת יותר והאחרות פחות — הפרש של ₪300–900 בלינה, תלוי במקום. זו החלטה שלכם, לא של הטבלה.</p>
+      <p><b>החלופה:</b> לחלק את הלינה בדיוק לשלוש. אז משפחה א׳ משלמת יותר והאחרות פחות — הפרש של ₪300–900 בלינה. זו החלטה שלכם, לא של הטבלה.</p>
     </div>
   </section>
 
@@ -258,39 +252,45 @@ footer a{color:inherit}
             <th>איפה</th>
             <th>משפחה של 4</th>
             <th>משפחה של 5</th>
+            <th>חדרי רחצה</th>
             <th>לינה ל־14</th>
-            <th>ציונים</th>
+            <th>ציון</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Villa Elaia Mirtila<small>7 חדרי שינה · 7.5 רחצה · 50 מ׳ מהים</small></td><td class="sm">אוויה · אלמירופוטמוס</td><td class="p4 num">₪11,296</td><td class="p5 num">₪13,849</td><td class="sm num">₪9,650</td><td class="sm">4.67 · 3 ביקורות בלבד ⚠️</td></tr>
-          <tr><td class="nm"><span class="tt apt">דירות</span>Thalassenia Studios &amp; Apt 3<small>3 יחידות נפרדות</small></td><td class="sm">חלקידיקי · חניוטי</td><td class="p4 num">₪12,262</td><td class="p5 num">₪15,073</td><td class="sm num">₪12,715</td><td class="sm">Booking 9.0 · 98</td></tr>
-          <tr><td class="nm"><span class="tt apt">ווילה</span>ווילה 6 חדרים עם בריכה פרטית<small>250 מ״ר · 4 חדרי רחצה</small></td><td class="sm">אוויה · דרוסיה</td><td class="p4 num">₪12,863</td><td class="p5 num">₪15,808</td><td class="sm num">₪15,135</td><td class="sm">Booking 8.8 · 16<br>Airbnb 4.92 · 13</td></tr>
-          <tr><td class="nm"><span class="tt apt">דירות</span>7Palms Rhodes Luxury Suites<small>4 יחידות · 4 רחצה · בריכה</small></td><td class="sm">רודוס · העיר</td><td class="p4 num">₪12,935</td><td class="p5 num">₪15,890</td><td class="sm num">₪14,909</td><td class="sm">B 9.2·586 · TA 4.6·132<br>Google 4.6·247</td></tr>
-          <tr><td class="nm"><span class="tt apt">דירות</span>Emmanuel Apartments</td><td class="sm">רודוס · העיר</td><td class="p4 num">₪12,993</td><td class="p5 num">₪15,967</td><td class="sm num">₪14,008</td><td class="sm">B 8.9·299 · <b style="color:var(--bad)">TA 3.8·15</b></td></tr>
-          <tr><td class="nm"><span class="tt apt">דירות</span>Ilios and Irene<small>4 דירות · 4 רחצה · 16 מיטות</small></td><td class="sm">קוס · מסטיחארי</td><td class="p4 num">₪13,046</td><td class="p5 num">₪16,030</td><td class="sm num">₪13,215</td><td class="sm">B 9.2·763 · TA 4.6·160</td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Farmhouse for 14 people<small>4 חדרי שינה · 4.5 רחצה · בריכה</small></td><td class="sm">אוויה · אמרינתוס</td><td class="p4 num">₪13,531</td><td class="p5 num">₪16,643</td><td class="sm num">₪17,473</td><td class="sm">4.9 · 10 · Guest&nbsp;favorite</td></tr>
-          <tr><td class="nm"><span class="tt bnb">Airbnb</span>The River House on the Red Rock<small>5 חדרי שינה · 13 מיטות · 3 רחצה</small></td><td class="sm">אוויה</td><td class="p4 num">₪13,563</td><td class="p5 num">₪16,683</td><td class="sm num">₪17,584</td><td class="sm"><b style="color:var(--good)">5.0 · 72 ביקורות</b></td></tr>
-          <tr><td class="nm"><span class="tt ai">הכל כלול</span>Asterias Bay Hotel</td><td class="sm">רודוס · תיאולוגוס</td><td class="p4 num">₪14,164</td><td class="p5 num">₪17,389</td><td class="sm num">₪26,656</td><td class="sm">Booking 8.3 · 119</td></tr>
-          <tr><td class="nm"><span class="tt slide">מגלשות</span><span class="tt ai">הכל כלול</span>Atali Grand Resort &amp; Aqua Park</td><td class="sm">כרתים · באלי</td><td class="p4 num">₪16,411</td><td class="p5 num">₪20,258</td><td class="sm num">₪36,974</td><td class="sm"><b style="color:var(--good)">B 9.0·165 · TA 4.8·2,320<br>Google 4.6·3,141</b></td></tr>
-          <tr><td class="nm"><span class="tt slide">מגלשות</span><span class="tt ai">הכל כלול</span>Olive Garden Hotel</td><td class="sm">רודוס · לרדוס</td><td class="p4 num">₪16,686</td><td class="p5 num">₪20,542</td><td class="sm num">₪35,484</td><td class="sm">B 8.2·468 · <b style="color:var(--warn)">TA 4.0·1,617</b></td></tr>
-          <tr><td class="nm"><span class="tt apt">ווילות</span>Anthidon Nature Estate &amp; Farm<small>3 ווילות סביב בריכה משותפת</small></td><td class="sm">אוויה · חלקידה</td><td class="p4 num">₪17,100</td><td class="p5 num">₪21,104</td><td class="sm num">₪29,962</td><td class="sm">Booking 8.9 · 948</td></tr>
-          <tr><td class="nm"><span class="tt slide">מגלשות</span><span class="tt ai">הכל כלול</span>Aiora Aqua Resort</td><td class="sm">רודוס · לרדוס/פפקי</td><td class="p4 num">₪19,012</td><td class="p5 num">₪23,449</td><td class="sm num">₪43,625</td><td class="sm">B 8.6·81 · TA 4.5·302</td></tr>
-          <tr><td class="nm"><span class="tt slide">מגלשות</span><span class="tt ai">הכל כלול</span>Aqualand Resort<small>צמוד לפארק המים הגדול ביוון</small></td><td class="sm">קורפו</td><td class="p4 num">₪24,531</td><td class="p5 num">₪30,350</td><td class="sm num">₪59,149</td><td class="sm">Booking 8.3 · 403</td></tr>
+          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Villa Elaia Mirtila<small>7 חדרי שינה · 50 מ׳ מהים</small></td><td class="sm">אוויה · אלמירופוטמוס</td><td class="p4 num">₪11,296</td><td class="p5 num">₪13,849</td><td class="bath">7.5</td><td class="sm num">₪9,650</td><td class="sm"><b style="color:var(--bad)">4.67 · 3 ביקורות</b></td></tr>
+          <tr><td class="nm"><span class="tt bnb">Airbnb</span>ווילה משפחתית ל־14–16<small>״House 7״ · 4 חדרי שינה · 7 מיטות</small></td><td class="sm">חלקידיקי · נאה קליקרטיה</td><td class="p4 num">₪11,749</td><td class="p5 num">₪14,432</td><td class="bath" style="color:var(--bad)">2.5</td><td class="sm num">₪10,920</td><td class="sm">4.84 · 19</td></tr>
+          <tr><td class="nm"><span class="tt apt">דירות</span>Thalassenia Studios &amp; Apt 3<small>3 יחידות נפרדות</small></td><td class="sm">חלקידיקי · חניוטי</td><td class="p4 num">₪12,262</td><td class="p5 num">₪15,073</td><td class="bath">3</td><td class="sm num">₪12,715</td><td class="sm">Booking 9.0 · 98</td></tr>
+          <tr><td class="nm"><span class="tt apt">דירות</span>Studio Charis<small>4 דירות · 12 מיטות</small></td><td class="sm">תאסוס · סקאלה פוטמיאס</td><td class="p4 num">₪12,349</td><td class="p5 num">₪15,182</td><td class="bath" style="color:var(--good)">4</td><td class="sm num">₪13,020</td><td class="sm">Booking 9.2 · 32</td></tr>
+          <tr><td class="nm"><span class="tt apt">ווילה</span>ווילה 6 חדרים עם בריכה פרטית<small>250 מ״ר</small></td><td class="sm">אוויה · דרוסיה</td><td class="p4 num">₪12,863</td><td class="p5 num">₪15,808</td><td class="bath" style="color:var(--good)">4</td><td class="sm num">₪15,135</td><td class="sm">Booking 8.8 · 16<br>Airbnb 4.92 · 13</td></tr>
+          <tr><td class="nm"><span class="tt apt">דירות</span>Castle Pontos<small>3 דירות · 6 חדרי שינה · 12 מיטות</small></td><td class="sm">תאסוס · סקאלה פוטמיאס</td><td class="p4 num">₪12,851</td><td class="p5 num">₪15,810</td><td class="bath">3</td><td class="sm num">₪14,778</td><td class="sm"><b style="color:var(--good)">Booking 9.2 · 256</b></td></tr>
+          <tr><td class="nm"><span class="tt apt">דירות</span>Ilios and Irene<small>4 דירות · 16 מיטות</small></td><td class="sm">קוס · מסטיחארי</td><td class="p4 num">₪13,046</td><td class="p5 num">₪16,031</td><td class="bath" style="color:var(--good)">4</td><td class="sm num">₪13,215</td><td class="sm">B 9.2·763 · TA 4.6·160</td></tr>
+          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Beachfront family house<small>4 חדרי שינה · 10 מיטות · על החוף</small></td><td class="sm">חלקידיקי · סוזופולי</td><td class="p4 num">₪13,376</td><td class="p5 num">₪16,465</td><td class="bath" style="color:var(--bad)">2</td><td class="sm num">₪16,613</td><td class="sm">4.87 · <b>69</b></td></tr>
+          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Farmhouse for 14 people<small>4 חדרי שינה · בריכה · ליד החוף</small></td><td class="sm">אוויה · אמרינתוס</td><td class="p4 num">₪13,531</td><td class="p5 num">₪16,643</td><td class="bath" style="color:var(--good)">4.5</td><td class="sm num">₪17,473</td><td class="sm">4.9 · 10 · Guest&nbsp;favorite</td></tr>
+          <tr><td class="nm"><span class="tt bnb">Airbnb</span>The River House on the Red Rock<small>5 חדרי שינה · 13 מיטות</small></td><td class="sm">אוויה</td><td class="p4 num">₪13,563</td><td class="p5 num">₪16,683</td><td class="bath">3</td><td class="sm num">₪17,584</td><td class="sm"><b style="color:var(--good)">5.0 · 72 ביקורות</b></td></tr>
+          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Beautiful Villa<small>6 חדרי שינה · 10 מיטות</small></td><td class="sm">חלקידיקי · נאה קליקרטיה</td><td class="p4 num">₪14,429</td><td class="p5 num">₪17,782</td><td class="bath">3</td><td class="sm num">₪20,299</td><td class="sm">4.87 · 15</td></tr>
+          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Luxury Villa Natura<small>6 חדרי שינה · בריכה מחוממת</small></td><td class="sm">כרתים · טריה מונסטיריה</td><td class="p4 num">₪16,131</td><td class="p5 num">₪19,945</td><td class="bath" style="color:var(--good)">6</td><td class="sm num">₪28,550</td><td class="sm">4.96 · 28</td></tr>
+          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Sweet Sunshine Villa<small>2 בריכות · מגרש משחקים · 12 מיטות</small></td><td class="sm">כרתים · אגיה, ליד חאניה</td><td class="p4 num">₪16,215</td><td class="p5 num">₪20,050</td><td class="bath" style="color:var(--good)">7</td><td class="sm num">₪24,782</td><td class="sm"><b style="color:var(--good)">5.0 · 19</b></td></tr>
+          <tr><td class="nm"><span class="tt slide">מגלשות</span>Atali Grand Resort &amp; Aqua Park<small>הכל כלול</small></td><td class="sm">כרתים · באלי</td><td class="p4 num">₪16,411</td><td class="p5 num">₪20,258</td><td class="bath sm">חדרי מלון</td><td class="sm num">₪36,974</td><td class="sm"><b style="color:var(--good)">B 9.0·165 · TA 4.8·2,320<br>Google 4.6·3,141</b></td></tr>
+          <tr><td class="nm"><span class="tt slide">מגלשות</span>Horizon Beach<small>הכל כלול</small></td><td class="sm">כרתים · סטליס</td><td class="p4 num">₪16,516</td><td class="p5 num">₪20,389</td><td class="bath sm">חדרי מלון</td><td class="sm num">₪37,340</td><td class="sm">B 8.4·151 · <b style="color:var(--bad)">TA 3.0·1,288</b></td></tr>
+          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Beachfront Villa Bellevue<small>7 חדרי שינה · על החוף</small></td><td class="sm">קורפו · אגיוס סטפנוס</td><td class="p4 num">₪16,617</td><td class="p5 num">₪20,494</td><td class="bath" style="color:var(--good)">4</td><td class="sm num">₪24,005</td><td class="sm">4.65 · 17</td></tr>
+          <tr><td class="nm"><span class="tt bnb">Airbnb</span>Villa Filis<small>5 חדרי שינה</small></td><td class="sm">לפקדה</td><td class="p4 num">₪16,704</td><td class="p5 num">₪20,552</td><td class="bath" style="color:var(--good)">4</td><td class="sm num">₪20,651</td><td class="sm"><b style="color:var(--warn)">4.0 · 4 ביקורות</b></td></tr>
+          <tr><td class="nm"><span class="tt apt">ווילות</span>Anthidon Nature Estate &amp; Farm<small>3 ווילות סביב בריכה משותפת</small></td><td class="sm">אוויה · חלקידה</td><td class="p4 num">₪17,100</td><td class="p5 num">₪21,104</td><td class="bath">3</td><td class="sm num">₪29,962</td><td class="sm">Booking 8.9 · 948</td></tr>
+          <tr><td class="nm"><span class="tt slide">מגלשות</span>Aqualand Resort<small>הכל כלול · צמוד לפארק המים הגדול ביוון</small></td><td class="sm">קורפו</td><td class="p4 num">₪24,531</td><td class="p5 num">₪30,350</td><td class="bath sm">חדרי מלון</td><td class="sm num">₪59,149</td><td class="sm">Booking 8.3 · 403</td></tr>
         </tbody>
       </table>
     </div>
     <p class="thint">B = Booking · TA = TripAdvisor · המספר אחרי הנקודה הוא כמות הביקורות. מחירי לינה כוללים מסים, לכל 14 האנשים ול־8 הלילות.</p>
     <div class="note">
-      <p><b>הדבר הכי מפתיע בטבלה:</b> הפער בין ריזורט עם מגלשות לדירה עם מטבח הוא רק כ־₪4,400 למשפחה של 5.</p>
-      <p>כי ״הכול כלול״ מוחק את שורת האוכל — ₪2,916 למשפחה של 5 ל־8 ימים.</p>
+      <p><b>🚿 שימו לב לעמודת חדרי הרחצה.</b> היא לא קישוט — היא מה שמחליט אם בוקר של שלוש משפחות עובד או לא.</p>
+      <p>חלק מהמקומות הזולים בטבלה נותנים <b>2 או 2.5 חדרי רחצה ל־14 אנשים.</b> לכן סימנתי אותם באדום, ואת מי שיש לו 4 ומעלה בירוק.</p>
     </div>
   </section>
 
   <section id="slides">
     <p class="eyebrow">אופציה 1</p>
     <h2>🎢 ריזורטים עם מגלשות</h2>
-    <p class="lead">הכול כלול, פארק מים בתוך המלון או צמוד אליו, ומועדון ילדים. לא צריך לבשל, לא צריך לנסוע לשום מקום.</p>
+    <p class="lead">הכול כלול, פארק מים בתוך המלון או צמוד אליו. לא צריך לבשל ולא צריך לנסוע.</p>
     <div class="stays">
 
       <article class="stay">
@@ -311,51 +311,17 @@ footer a{color:inherit}
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/rho-tsambika.jpg" alt="חוף צמביקה ברודוס מלמעלה" loading="lazy"></div>
-        <div class="sb">
-          <p class="where">רודוס · לרדוס · כ־40 דק׳ משדה התעופה</p>
-          <h3>Olive Garden Hotel</h3>
-          <ul class="sc"><li><b>8.2</b> Booking · 468</li><li><b>4.0</b> TripAdvisor · 1,617</li><li><b>4.1</b> Google · 1,134</li><li>פארק מים</li></ul>
-          <div class="price">
-            <div class="pbox a"><span>משפחה של 4</span><b>₪16,686</b></div>
-            <div class="pbox b"><span>משפחה של 5</span><b>₪20,542</b></div>
-            <div class="pbox t"><span>לינה ל־14</span><b>₪35,484</b></div>
-          </div>
-          <p class="mini"><b>⚠️ כאן הציונים חלוקים.</b> ב־Booking 8.2, בטריפאדוויזר רק 4.0 מתוך 5 — מקום 119 מתוך 509. ב־Trip.com ציון המיקום הוא 6.0 בלבד. פארק מים יש, אבל זה לא המקום הכי מוערך ברשימה.</p>
-          <a class="btn solid wide" href="https://www.booking.com/searchresults.he.html?ss=Olive+Garden+Hotel+Lardos+Rhodes&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS">לצפייה והזמנה ב־Booking</a>
-          <p class="asof">מחיר נשלף ב־<b>11.12.2026</b> · טיסה RHO ₪1,098 לאדם, 1:30–1:40 שעות</p>
-        </div>
-      </article>
-
-      <article class="stay">
-        <div class="ph"><img src="img/rho-oldtown.jpg" alt="רחוב האבירים בעיר העתיקה של רודוס" loading="lazy"></div>
-        <div class="sb">
-          <p class="where">רודוס · לרדוס/פפקי</p>
-          <h3>Aiora Aqua Resort</h3>
-          <ul class="sc"><li><b>8.6</b> Booking · 81</li><li><b>4.5</b> TripAdvisor · 302</li><li><b>4.5</b> Google · 217</li><li>פארק מים</li></ul>
-          <div class="price">
-            <div class="pbox a"><span>משפחה של 4</span><b>₪19,012</b></div>
-            <div class="pbox b"><span>משפחה של 5</span><b>₪23,449</b></div>
-            <div class="pbox t"><span>לינה ל־14</span><b>₪43,625</b></div>
-          </div>
-          <p class="mini">ציונים עקביים ויפים בשלוש הפלטפורמות, אבל על בסיס מעט ביקורות. יקר יותר מ־Olive Garden באותו אזור, ומוערך יותר.</p>
-          <a class="btn solid wide" href="https://www.booking.com/searchresults.he.html?ss=Aiora+Aqua+Resort+Rhodes&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS">לצפייה והזמנה ב־Booking</a>
-          <p class="asof">מחיר נשלף ב־<b>11.12.2026</b></p>
-        </div>
-      </article>
-
-      <article class="stay">
         <div class="ph"><img src="img/cfu-paleo.jpg" alt="המפרץ של פליאוקסטריצה בקורפו" loading="lazy"></div>
         <div class="sb">
-          <p class="where">קורפו · צמוד ל־Aqualand</p>
+          <p class="where">קורפו · צמוד ל־Aqualand · 7 דק׳ מעיר קורפו</p>
           <h3>Aqualand Resort</h3>
-          <ul class="sc"><li><b>8.3</b> Booking · 403</li><li>פארק המים הגדול ביוון</li><li>7 דק׳ מעיר קורפו</li></ul>
+          <ul class="sc"><li><b>8.3</b> Booking · 403</li><li>פארק המים הגדול ביוון</li></ul>
           <div class="price">
             <div class="pbox a"><span>משפחה של 4</span><b>₪24,531</b></div>
             <div class="pbox b"><span>משפחה של 5</span><b>₪30,350</b></div>
             <div class="pbox t"><span>לינה ל־14</span><b>₪59,149</b></div>
           </div>
-          <p class="mini"><b>היקר ביותר ברשימה — והכי גדול.</b> Aqualand קורפו הוא פארק המים הגדול ביוון: כרטיס יומי €39 מראש או €45 בקופה למבוגר, €30/€35 לילד 4–11.5, מתחת ל־3.5 בחינם. כרטיס יומיים €75/€55.</p>
+          <p class="mini"><b>היקר ביותר בדף — והכי גדול.</b> Aqualand קורפו הוא פארק המים הגדול ביוון: €39 מראש או €45 בקופה למבוגר, €30/€35 לילד 4–11.5, מתחת ל־3.5 בחינם. כרטיס יומיים €75/€55.</p>
           <a class="btn solid wide" href="https://www.booking.com/searchresults.he.html?ss=Aqualand+Resort+Corfu&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS">לצפייה והזמנה ב־Booking</a>
           <p class="asof">מחיר לינה נשלף ב־<b>11.12.2026</b> · מחירי הפארק הם לעונת 2026, 2027 טרם פורסם</p>
         </div>
@@ -364,19 +330,25 @@ footer a{color:inherit}
       <article class="stay">
         <div class="ph"><img src="img/cre-chania.jpg" alt="הנמל הוונציאני של חאניה" loading="lazy"></div>
         <div class="sb">
-          <p class="where">כרתים · סטליס · 2 אופציות נוספות עם מגלשות</p>
-          <h3>Horizon Beach ועוד</h3>
-          <ul class="sc"><li>Horizon <b>8.4</b> Booking · 151</li><li><b style="color:var(--bad)">3.0</b> TripAdvisor · 1,288</li><li>Star Beach · ₪88,896</li></ul>
+          <p class="where">כרתים · סטליס · <b>כאן דווקא כדי להראות משהו</b></p>
+          <h3>Horizon Beach</h3>
+          <ul class="sc"><li><b>8.4</b> Booking · 151</li><li><b style="color:var(--bad)">3.0</b> TripAdvisor · 1,288</li><li>פארק מים</li></ul>
           <div class="price">
-            <div class="pbox t"><span>Horizon · לינה ל־14</span><b>₪37,340</b></div>
-            <div class="pbox t"><span>Star Beach · לינה ל־14</span><b>₪88,896</b></div>
+            <div class="pbox a"><span>משפחה של 4</span><b>₪16,516</b></div>
+            <div class="pbox b"><span>משפחה של 5</span><b>₪20,389</b></div>
+            <div class="pbox t"><span>לינה ל־14</span><b>₪37,340</b></div>
           </div>
-          <p class="mini"><b>🔴 אלה דווקא הדוגמה לפער.</b> Horizon Beach מקבל 8.4 ב־Booking, אבל 3.0 מתוך 5 בטריפאדוויזר מ־1,288 ביקורות — מקום 352 מתוך 1,514. לא המלצתי עליו, הוא כאן כדי שתראו למה לא מספיק להסתכל על ציון אחד.</p>
+          <p class="mini"><b>🔴 אני לא ממליץ עליו, והוא כאן בכוונה.</b> ב־Booking הוא מקבל 8.4 ונראה מצוין. בטריפאדוויזר הוא 3.0 מתוך 5 מ־1,288 ביקורות — מקום 352 מתוך 1,514.</p>
+          <p class="mini">זו הסיבה שבכל שורה בטבלה למעלה יש יותר מציון אחד.</p>
           <a class="btn ghost wide" href="https://www.booking.com/searchresults.he.html?ss=Crete&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;nflt=mealplan%3D4%3Breview_score%3D80&amp;order=price">כל ה״הכול כלול״ בכרתים ב־Booking</a>
           <p class="asof">מחירים נשלפו ב־<b>11.12.2026</b></p>
         </div>
       </article>
 
+    </div>
+    <div class="note">
+      <p><b>שתי אופציות מגלשות אמיתיות, לא שלוש.</b> Atali Grand בכרתים ו־Aqualand בקורפו הם היחידים שגם זמינים ל־14 אנשים וגם מקבלים ציון טוב ביותר ממקור אחד.</p>
+      <p>Star Beach Village &amp; Water Park בכרתים זמין גם הוא — ב־<b>₪88,896</b> ללינה. לא הכנסתי אותו לטבלה.</p>
     </div>
   </section>
 
@@ -385,6 +357,41 @@ footer a{color:inherit}
     <h2>🏠 ווילות ודירות ליד הים</h2>
     <p class="lead">מטבח, חדר רחצה לכל משפחה, ולרוב בריכה. זול בהרבה — אבל צריך לקנות, לבשל ולנסוע.</p>
     <div class="stays">
+
+      <article class="stay">
+        <div class="ph"><img src="img/tha-golden.jpg" alt="בר חוף מתחת לעץ אורן בחוף הזהב, תאסוס" loading="lazy"></div>
+        <div class="sb">
+          <p class="where">תאסוס · סקאלה פוטמיאס · ⚠️ כ־3.5 שעות משדה התעופה</p>
+          <h3>Studio Charis</h3>
+          <ul class="sc"><li><b>9.2</b> Booking · 32</li><li>4 דירות · 12 מיטות</li><li><b>4</b> חדרי רחצה</li></ul>
+          <div class="price">
+            <div class="pbox a"><span>משפחה של 4</span><b>₪12,349</b></div>
+            <div class="pbox b"><span>משפחה של 5</span><b>₪15,182</b></div>
+            <div class="pbox t"><span>לינה ל־14</span><b>₪13,020</b></div>
+          </div>
+          <p class="mini"><b>ארבע דירות נפרדות וארבעה חדרי רחצה</b> — יחידה לכל משפחה ועוד אחת. תאסוס היא האי הזול ביותר בדף, ואף ישראלי כמעט לא מגיע אליה.</p>
+          <p class="mini">🔴 <b>החיסרון האמיתי:</b> אין שדה תעופה באי. מגיעים לסלוניקי, נוסעים 166 דקות לנמל קרמוטי, ואז מעבורת של כ־40 דקות. <b>סך הכול כ־3.5 שעות</b> אחרי טיסה של שעתיים וחצי.</p>
+          <a class="btn solid wide" href="https://www.booking.com/searchresults.he.html?ss=Thassos&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price&amp;nflt=entire_place_bedroom_count%3D4%3Breview_score%3D80">לצפייה והזמנה ב־Booking</a>
+          <p class="asof">מחיר נשלף ב־<b>11.12.2026</b> · טיסה SKG ₪1,111 לאדם, 2:20–2:35 שעות</p>
+        </div>
+      </article>
+
+      <article class="stay">
+        <div class="ph"><img src="img/tha-limenas.jpg" alt="טיילת השיש של לימנאס, בירת תאסוס, על שפת הים" loading="lazy"></div>
+        <div class="sb">
+          <p class="where">תאסוס · סקאלה פוטמיאס</p>
+          <h3>Castle Pontos</h3>
+          <ul class="sc"><li><b>9.2</b> Booking · <b>256 ביקורות</b></li><li>3 דירות · 6 חדרי שינה</li><li>12 מיטות · 3 חדרי רחצה</li></ul>
+          <div class="price">
+            <div class="pbox a"><span>משפחה של 4</span><b>₪12,851</b></div>
+            <div class="pbox b"><span>משפחה של 5</span><b>₪15,810</b></div>
+            <div class="pbox t"><span>לינה ל־14</span><b>₪14,778</b></div>
+          </div>
+          <p class="mini"><b>9.2 מ־256 ביקורות</b> — הרבה יותר ראיות מ־Studio Charis, באותו מחיר כמעט. שלוש דירות, אחת לכל משפחה, וחדר רחצה לכל אחת.</p>
+          <a class="btn solid wide" href="https://www.booking.com/searchresults.he.html?ss=Thassos&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price&amp;nflt=entire_place_bedroom_count%3D4%3Breview_score%3D80">לצפייה והזמנה ב־Booking</a>
+          <p class="asof">מחיר נשלף ב־<b>11.12.2026</b></p>
+        </div>
+      </article>
 
       <article class="stay">
         <div class="ph"><img src="img/evi-beach.jpg" alt="החוף והאיים הקטנים מול ארטריה באוויה" loading="lazy"></div>
@@ -414,7 +421,7 @@ footer a{color:inherit}
             <div class="pbox b"><span>משפחה של 5</span><b>₪16,683</b></div>
             <div class="pbox t"><span>לינה ל־14</span><b>₪17,584</b></div>
           </div>
-          <p class="mini"><b>הציון הכי חזק בכל הדף: 5.0 מ־72 ביקורות.</b> 13 מיטות, מספיק לכולם. החיסרון היחיד — 3 חדרי רחצה לשלוש משפחות, אחד לכל משפחה בדיוק.</p>
+          <p class="mini"><b>הציון הכי חזק בכל הדף: 5.0 מ־72 ביקורות.</b> 13 מיטות, מספיק לכולם. החיסרון היחיד — 3 חדרי רחצה, אחד לכל משפחה בדיוק.</p>
           <a class="btn solid wide" href="https://www.airbnb.com/rooms/50005920?check_in=2027-08-07&amp;check_out=2027-08-15&amp;adults=6&amp;children=8&amp;currency=ILS">לצפייה והזמנה ב־Airbnb</a>
           <p class="asof">מחיר נשלף ב־<b>11.12.2026</b></p>
         </div>
@@ -428,29 +435,31 @@ footer a{color:inherit}
           <ul class="sc"><li><b>9.2</b> Booking · 763</li><li><b>4.6</b> TripAdvisor · 160</li><li>4 דירות · 4 חדרי רחצה</li><li>16 מיטות</li></ul>
           <div class="price">
             <div class="pbox a"><span>משפחה של 4</span><b>₪13,046</b></div>
-            <div class="pbox b"><span>משפחה של 5</span><b>₪16,030</b></div>
+            <div class="pbox b"><span>משפחה של 5</span><b>₪16,031</b></div>
             <div class="pbox t"><span>לינה ל־14</span><b>₪13,215</b></div>
           </div>
-          <p class="mini"><b>הנסיעה הכי קצרה בכל הדף — 13 דקות.</b> מקום 9 מתוך 91 בקטגוריה שלו בטריפאדוויזר. ביטול חינם. ובאותו כפר בדיוק נמצא <b>Lido Waterpark</b>, 75,000 מ״ר, שמכריז ״נתראה ב־2027״.</p>
+          <p class="mini"><b>הנסיעה הכי קצרה בכל הדף — 13 דקות.</b> 16 מיטות וארבעה חדרי רחצה, יותר ממה שצריך. מקום 9 מתוך 91 בקטגוריה שלו בטריפאדוויזר. ביטול חינם.</p>
+          <p class="mini">ובאותו כפר בדיוק נמצא <b>Lido Waterpark</b>, 75,000 מ״ר, שמכריז ״נתראה ב־2027״.</p>
           <a class="btn solid wide" href="https://www.booking.com/searchresults.he.html?ss=Kos&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price">לצפייה והזמנה ב־Booking</a>
           <p class="asof">מחיר נשלף ב־<b>11.12.2026</b> · טיסה KGS ₪1,249 לאדם, 1:40 שעות · <b>Blue Bird בלבד</b></p>
         </div>
       </article>
 
       <article class="stay">
-        <div class="ph"><img src="img/rho-oldtown.jpg" alt="העיר העתיקה של רודוס" loading="lazy"></div>
+        <div class="ph"><img src="img/cre-elafonissi.jpg" alt="החוף הוורוד באלפוניסי, כרתים" loading="lazy"></div>
         <div class="sb">
-          <p class="where">רודוס · עיר רודוס · 19 דק׳ משדה התעופה</p>
-          <h3>7Palms Rhodes Luxury Suites</h3>
-          <ul class="sc"><li><b>9.2</b> Booking · 586</li><li><b>4.6</b> TripAdvisor · 132</li><li><b>4.6</b> Google · 247</li><li>4 יחידות · בריכה</li></ul>
+          <p class="where">כרתים · אגיה, ליד חאניה</p>
+          <h3>Sweet Sunshine Villa · שתי בריכות ומגרש משחקים</h3>
+          <ul class="sc"><li><b style="color:var(--good)">5.0</b> Airbnb · 19</li><li>Guest favorite</li><li>6 חדרי שינה · 12 מיטות</li><li><b>7</b> חדרי רחצה</li></ul>
           <div class="price">
-            <div class="pbox a"><span>משפחה של 4</span><b>₪12,935</b></div>
-            <div class="pbox b"><span>משפחה של 5</span><b>₪15,890</b></div>
-            <div class="pbox t"><span>לינה ל־14</span><b>₪14,909</b></div>
+            <div class="pbox a"><span>משפחה של 4</span><b>₪16,215</b></div>
+            <div class="pbox b"><span>משפחה של 5</span><b>₪20,050</b></div>
+            <div class="pbox t"><span>לינה ל־14</span><b>₪24,782</b></div>
           </div>
-          <p class="mini"><b>הכי עקבי בציונים מבין כל המקומות.</b> 9.2 · 4.6 · 4.6 · ו־9.0 ב־Expedia מ־152 ביקורות. ארבע יחידות, ארבעה חדרי רחצה, בריכה, ובעיר עצמה — אפשר ללכת ברגל.</p>
-          <a class="btn solid wide" href="https://www.booking.com/searchresults.he.html?ss=7Palms+Rhodes+Luxury+Suites&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS">לצפייה והזמנה ב־Booking</a>
-          <p class="asof">מחיר נשלף ב־<b>11.12.2026</b> · טיסה RHO ₪1,098 לאדם, 1:30–1:40 שעות</p>
+          <p class="mini"><b>הווילה הכי מתאימה למשפחות בכל הדף.</b> שתי בריכות, מגרש משחקים, שבעה חדרי רחצה ל־14 אנשים. 5.0 מ־19 ביקורות. ליד חאניה, כלומר גם העיר העתיקה וגם אלפוניסי בהישג יד.</p>
+          <p class="mini">יקרה יותר — אבל באותו מחיר של ריזורט עם מגלשות, עם הרבה יותר מקום.</p>
+          <a class="btn solid wide" href="https://www.airbnb.com/rooms/1107816168946332327?check_in=2027-08-07&amp;check_out=2027-08-15&amp;adults=6&amp;children=8&amp;currency=ILS">לצפייה והזמנה ב־Airbnb</a>
+          <p class="asof">מחיר נשלף ב־<b>11.12.2026</b> · טיסה CHQ ₪1,273 לאדם · רכב ₪628, הזול ביותר</p>
         </div>
       </article>
 
@@ -465,7 +474,7 @@ footer a{color:inherit}
             <div class="pbox b"><span>משפחה של 5</span><b>₪15,073</b></div>
             <div class="pbox t"><span>לינה ל־14</span><b>₪12,715</b></div>
           </div>
-          <p class="mini"><b>הזול ביותר מבין המקומות עם הרבה ביקורות.</b> שלוש יחידות נפרדות באותו מתחם. חלקידיקי היא לא אי — נוסעים מסלוניקי, והחופים שלה (קרידי, ווורווורו) הם מהיפים ביוון.</p>
+          <p class="mini"><b>הזול ביותר מבין המקומות עם הרבה ביקורות ויחידה לכל משפחה.</b> חלקידיקי היא לא אי — נוסעים מסלוניקי, והחופים שלה (קרידי, ווורווורו) הם מהיפים ביוון.</p>
           <a class="btn solid wide" href="https://www.booking.com/searchresults.he.html?ss=Halkidiki&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price">לצפייה והזמנה ב־Booking</a>
           <p class="asof">מחיר נשלף ב־<b>11.12.2026</b> · טיסה SKG ₪1,111 לאדם, 2:20–2:35 שעות</p>
         </div>
@@ -482,7 +491,7 @@ footer a{color:inherit}
             <div class="pbox b"><span>משפחה של 5</span><b>₪15,808</b></div>
             <div class="pbox t"><span>לינה ל־14</span><b>₪15,135</b></div>
           </div>
-          <p class="mini"><b>🔴 אותה ווילה בדיוק, שני מחירים:</b> ב־Booking ₪15,135, ב־Airbnb ₪17,771. הפרש של <b>₪2,636</b> על אותו נכס. שווה לבדוק בשניהם לפני שמזמינים — בכל מקום, לא רק כאן.</p>
+          <p class="mini">🔴 <b>אותה ווילה בדיוק, שני מחירים:</b> ב־Booking ₪15,135, ב־Airbnb ₪17,771. הפרש של <b>₪2,636</b> על אותו נכס. שווה לבדוק בשניהם לפני שמזמינים — בכל מקום, לא רק כאן.</p>
           <a class="btn solid wide" href="https://www.booking.com/searchresults.he.html?ss=Chalkida&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price">ב־Booking · ₪15,135</a>
           <a class="btn ghost wide" href="https://www.airbnb.com/rooms/50427996?check_in=2027-08-07&amp;check_out=2027-08-15&amp;adults=6&amp;children=8&amp;currency=ILS">ב־Airbnb · ₪17,771</a>
           <p class="asof">שני המחירים נשלפו ב־<b>11.12.2026</b></p>
@@ -514,134 +523,70 @@ footer a{color:inherit}
   </section>
 
   <section id="dest">
-    <p class="eyebrow">אופציה 3 — ואיפה כל זה יושב</p>
-    <h2>ששת היעדים</h2>
-    <p class="lead">כולם עם טיסה ישירה מתל אביב. לחצו על ״מה עושים שם״ כדי לפתוח.</p>
+    <p class="eyebrow">איפה כל זה יושב</p>
+    <h2>שבעת היעדים</h2>
+    <p class="lead">כולם עם טיסה ישירה מתל אביב, וכולם חדשים. לחצו על ״מה עושים שם״ כדי לפתוח.</p>
     <div class="dests">
 
       <article class="dest">
-        <figure><img src="img/rho-tsambika.jpg" alt="חוף צמביקה ברודוס, מבט מלמעלה" loading="lazy"><figcaption>חוף צמביקה<small><a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Tsambika_Beach,_Rhodes,_Greece_(51698551526).jpg">dronepicr</a> · CC BY 2.0</small></figcaption></figure>
+        <figure><img src="img/tha-limenas.jpg" alt="טיילת השיש של לימנאס, בירת תאסוס" loading="lazy"><figcaption>טיילת השיש בלימנאס<small><a href="https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_A_LOAD_OF_BOLLARDS...jpg">Ronald Saunders</a> · CC BY-SA 2.0</small></figcaption></figure>
         <div class="db">
-          <h3>רודוס<em>הכי הרבה מועדוני ילדים · הכי הרבה טיסות</em></h3>
+          <h3>תאסוס<em>🆕 הגילוי של הסבב הזה · הזול ביותר · ההגעה הארוכה ביותר</em></h3>
           <dl class="spec">
-            <div><dt>טיסה מתל אביב</dt><dd>1:30–1:40<small>ישיר · Israir, Blue Bird, Arkia</small></dd></div>
-            <div><dt>מחיר טיסה</dt><dd>₪1,098<small>לאדם, הלוך־חזור, כולל מסים</small></dd></div>
-            <div><dt>מהשדה ללינה</dt><dd>18–35 דק׳<small>לינדוס 18 · העיר 19 · פאליראקי 21 · קולימביה 35</small></dd></div>
-            <div><dt>רכב ל־8 ימים</dt><dd>₪869<small>מיניוואן ₪989 · ואן ₪1,862</small></dd></div>
+            <div><dt>טיסה מתל אביב</dt><dd>2:20–2:35<small>לסלוניקי (SKG) · TUS, Arkia, Fly Lili</small></dd></div>
+            <div><dt>מחיר טיסה</dt><dd>₪1,111<small>לאדם, הלוך־חזור</small></dd></div>
+            <div><dt>מהשדה ללינה</dt><dd style="color:var(--bad)">כ־3.5 שעות<small>166 דק׳ לקרמוטי + מעבורת 40 דק׳</small></dd></div>
+            <div><dt>רכב ל־8 ימים</dt><dd>₪771</dd></div>
           </dl>
           <details>
-            <summary>מה עושים שם</summary>
+            <summary>מה עושים שם, ולמה זה שווה את הנסיעה</summary>
             <div class="dt">
+              <p><b>תאסוס היא האי הצפוני ביותר ביוון, והיא עשויה שיש.</b> אפילו הטיילת של הבירה לימנאס רצופה לוחות שיש לבן — זה מה שרואים בתמונה למעלה.</p>
               <ul>
-                <li><b>העיר העתיקה של רודוס</b> — אתר מורשת עולמית של אונסק״ו, העיר המבוצרת המיושבת הגדולה באירופה. רחוב האבירים, ארמון המגיסטר.</li>
-                <li><b>לינדוס</b> — כפר לבן על מפרץ, ואקרופוליס עתיק על הצוק מעליו. התמונה בראש הדף היא משם.</li>
-                <li><b>עמק הפרפרים (פטלודס)</b> — יער עם נחל, ובקיץ אלפי פרפרים על הגזעים.</li>
-                <li><b>צמביקה</b> — החוף הכי מצולם של האי.</li>
-                <li><b>פארק מים פאליראקי</b> — €27–32 למבוגר, €18–20 לילד. <b>לא אומת</b> — המחיר ממדריך טיולים ולא מהאתר הרשמי.</li>
+                <li><b>לגונת ג׳יולה</b> — בריכה טבעית חצובה בסלע מעל הים, אחד המקומות המצולמים ביוון.</li>
+                <li><b>חוף הזהב (Chrysi Ammoudia)</b> — חול רך וים רדוד, מתאים לילדים.</li>
+                <li><b>התיאטרון העתיק ואגורה של לימנאס</b> — אתר ארכיאולוגי בתוך העיר, ליד הנמל.</li>
+                <li><b>כפרי ההרים</b> — פנאגיה ותיאולוגוס, בתי אבן מסורתיים ביער אורנים.</li>
+                <li><b>מחצבות השיש</b> — תאסוס מספקת שיש מאז העת העתיקה, וזה נראה בכל כפר.</li>
               </ul>
-              <p><b>מה אומרים הורים בפורומים:</b> רודוס היא הבחירה המומלצת מגיל 8 ומעלה, עם הכי הרבה מועדוני ילדים.</p>
+              <p><b>המחירים:</b> 183 נכסים זמינים ל־14 אנשים — יותר מאשר באוויה פי חמישה, ובמחירים נמוכים משמעותית.</p>
+              <p>🔴 <b>והחיסרון שאי אפשר לעקוף:</b> אין שדה תעופה באי ואין טיסה ישירה לקוואלה. מגיעים לסלוניקי, נוסעים כמעט שלוש שעות לנמל קרמוטי, ואז מעבורת. <b>זו ההגעה הארוכה ביותר בדף.</b></p>
             </div>
           </details>
           <div class="gal">
-            <figure><img src="img/rho-oldtown.jpg" alt="רחוב האבירים בעיר העתיקה" loading="lazy"><figcaption>רחוב האבירים<small><a href="https://commons.wikimedia.org/wiki/File:Auberge_of_Provence_and_Arcade_of_the_Street_of_the_Knights,_Medieval_City_of_Rhodes,_Greece.jpg">Julian Lupyan</a> · CC0</small></figcaption></figure>
-            <figure><img src="img/rho-butterfly.jpg" alt="עמק הפרפרים ברודוס" loading="lazy"><figcaption>עמק הפרפרים<small><a href="https://commons.wikimedia.org/wiki/File:Petaloudes,_Rhodes_Greece.jpg">Nikolepap</a> · CC BY-SA 4.0</small></figcaption></figure>
-            <figure><img src="img/hero-lindos.jpg" alt="לינדוס" loading="lazy"><figcaption>לינדוס<small><a href="https://commons.wikimedia.org/wiki/File:Lindos_Acropolis_and_Beach,_Rhodes_(5675982342).jpg">Paul Stephenson</a> · CC BY 2.0</small></figcaption></figure>
+            <figure><img src="img/tha-golden.jpg" alt="חוף הזהב בתאסוס" loading="lazy"><figcaption>חוף הזהב<small><a href="https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_BEACH_BAR_IN_GOLDEN_BEACH._THASSOS_GREECE..jpg">Ronald Saunders</a> · CC BY-SA 2.0</small></figcaption></figure>
           </div>
-          <a class="btn ghost wide" href="https://www.booking.com/searchresults.he.html?ss=Rhodes&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price">כל מה שפנוי ברודוס ל־14 אנשים</a>
-        </div>
-      </article>
-
-      <article class="dest">
-        <figure><img src="img/kgs-mastichari.jpg" alt="נמל מסטיחארי בקוס" loading="lazy"><figcaption>מסטיחארי<small><a href="https://commons.wikimedia.org/wiki/File:Mastichari_Harbour_-_panoramio.jpg">Robert Powell</a> · CC BY-SA 3.0</small></figcaption></figure>
-        <div class="db">
-          <h3>קוס<em>הנסיעה הכי קצרה · הכי טוב לקטנים</em></h3>
-          <dl class="spec">
-            <div><dt>טיסה מתל אביב</dt><dd>1:40<small>ישיר · <b>Blue Bird בלבד</b>, 2 לוחות</small></dd></div>
-            <div><dt>מחיר טיסה</dt><dd>₪1,249<small>לאדם, הלוך־חזור</small></dd></div>
-            <div><dt>מהשדה ללינה</dt><dd>13–41 דק׳<small>מסטיחארי 13 · טיגאקי 25 · עיר קוס 41</small></dd></div>
-            <div><dt>רכב ל־8 ימים</dt><dd>₪860</dd></div>
-          </dl>
-          <details>
-            <summary>מה עושים שם</summary>
-            <div class="dt">
-              <ul>
-                <li><b>אסקלפיון</b> — בית החולים העתיק של היפוקרטס, על מדרגות עם נוף לים ולטורקיה.</li>
-                <li><b>Lido Waterpark במסטיחארי</b> — 75,000 מ״ר. האתר מכריז ״נתראה ב־2027״ אבל טרם פרסם מחירים.</li>
-                <li><b>האי שטוח ורכוב על אופניים</b> — קוס היא האי הכי נוח לילדים קטנים מבין כל הרשימה. שבילי אופניים לאורך החוף.</li>
-                <li><b>שייט לניסירוס</b> — אי געשי עם לוע שאפשר לרדת לתוכו.</li>
-              </ul>
-              <p><b>אזהרה אחת:</b> לקוס יש חברת תעופה ישירה אחת בלבד. אם Blue Bird מבטלת, אין חלופה ישירה.</p>
-            </div>
-          </details>
-          <div class="gal">
-            <figure><img src="img/kgs-asklepion.jpg" alt="אסקלפיון בקוס" loading="lazy"><figcaption>אסקלפיון<small><a href="https://commons.wikimedia.org/wiki/File:Asklepion,_Kos,_Greece_(5652986451).jpg">Michal Osmenda</a> · CC BY-SA 2.0</small></figcaption></figure>
-            <figure><img src="img/kgs-bike.jpg" alt="העיר העתיקה של קוס" loading="lazy"><figcaption>עיר קוס<small><a href="https://commons.wikimedia.org/wiki/File:Kos-Kos_city-old_town-01ESD.jpg">Rikki Mitterer</a> · CC BY-SA 4.0</small></figcaption></figure>
-          </div>
-          <a class="btn ghost wide" href="https://www.booking.com/searchresults.he.html?ss=Kos&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price">כל מה שפנוי בקוס ל־14 אנשים</a>
-        </div>
-      </article>
-
-      <article class="dest">
-        <figure><img src="img/cre-balos.jpg" alt="הלגונה של באלוס בכרתים" loading="lazy"><figcaption>הלגונה של באלוס<small><a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Balos_Beach_and_Lagoon_on_Crete,_Greece.jpg">dronepicr</a> · CC BY 2.0</small></figcaption></figure>
-        <div class="db">
-          <h3>כרתים<em>הכי מגוון · הטיסה הזולה ביותר · חייבים רכב</em></h3>
-          <dl class="spec">
-            <div><dt>טיסה מתל אביב</dt><dd>1:40–1:55<small>הרקליון (HER) · חאניה (CHQ)</small></dd></div>
-            <div><dt>מחיר טיסה</dt><dd>₪983<small>HER — הזולה ביותר · CHQ ₪1,273</small></dd></div>
-            <div><dt>מהשדה ללינה</dt><dd>9–84 דק׳<small>הרקליון 9 · חאניה 27 · רתימנו 82 · באלי 84</small></dd></div>
-            <div><dt>רכב ל־8 ימים</dt><dd>₪628<small>הזול ביותר מכל היעדים (CHQ)</small></dd></div>
-          </dl>
-          <details>
-            <summary>מה עושים שם</summary>
-            <div class="dt">
-              <ul>
-                <li><b>קנוסוס</b> — ארמון מינואי בן 3,500 שנה, המבוך של המינוטאור. כ־€20 למבוגר.</li>
-                <li><b>באלוס</b> — לגונה עם מים טורקיז רדודים. מגיעים בשייט או בדרך עפר ארוכה.</li>
-                <li><b>אלפוניסי</b> — חוף החול הוורוד. רדוד מאוד, מצוין לילדים קטנים.</li>
-                <li><b>חאניה</b> — הנמל הוונציאני והמגדלור, העיר הכי יפה בכרתים.</li>
-                <li><b>פארקי מים:</b> WaterCity €32.50 מבוגר / €22.50 ילד · Acqua Plus €30→€24.90 / €20→€16.60 (מחירי 2026).</li>
-              </ul>
-              <p><b>החיסרון:</b> כרתים גדולה. בלי רכב לא רואים כלום, והמרחקים אמיתיים — רתימנו היא שעה וחצי מכל שדה תעופה.</p>
-            </div>
-          </details>
-          <div class="gal">
-            <figure><img src="img/cre-knossos.jpg" alt="חדר הכס בקנוסוס" loading="lazy"><figcaption>קנוסוס<small><a href="https://commons.wikimedia.org/wiki/File:Column_capital,_Throne_room_Knossos_Palace.jpg">Jebulon</a> · CC0</small></figcaption></figure>
-            <figure><img src="img/cre-elafonissi.jpg" alt="החוף הוורוד באלפוניסי" loading="lazy"><figcaption>אלפוניסי<small><a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Elafonisi_Lagoon_on_the_south-west_coast_of_Crete,_Greece.jpg">dronepicr</a> · CC BY 2.0</small></figcaption></figure>
-            <figure><img src="img/cre-chania.jpg" alt="הנמל הוונציאני בחאניה" loading="lazy"><figcaption>חאניה<small><a href="https://commons.wikimedia.org/wiki/File:Chania_-_Venetian_harbor_2.jpg">Lapplaender</a> · CC BY-SA 3.0 de</small></figcaption></figure>
-          </div>
-          <a class="btn ghost wide" href="https://www.booking.com/searchresults.he.html?ss=Crete&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price">כל מה שפנוי בכרתים ל־14 אנשים</a>
+          <a class="btn ghost wide" href="https://www.booking.com/searchresults.he.html?ss=Thassos&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price">כל מה שפנוי בתאסוס ל־14 אנשים</a>
         </div>
       </article>
 
       <article class="dest">
         <figure><img src="img/evi-beach.jpg" alt="החוף והאיים הקטנים מול ארטריה, אוויה" loading="lazy"><figcaption>ארטריה<small><a href="https://commons.wikimedia.org/wiki/File:Agia_Triada_and_Aspronisos_islands_Eretria_Euboea_Greece.jpg">Jebulon</a> · CC0</small></figcaption></figure>
         <div class="db">
-          <h3>אוויה<em>האי הזול ביותר · ווילות פרטיות · נוסעים אליו בגשר</em></h3>
+          <h3>אוויה<em>הווילות הזולות ביותר · נוסעים אליה בגשר</em></h3>
           <dl class="spec">
             <div><dt>טיסה מתל אביב</dt><dd>2:00–2:10<small>לאתונה (ATH) · Aegean, Blue Bird</small></dd></div>
             <div><dt>מחיר טיסה</dt><dd>₪1,072<small>לאדם, הלוך־חזור</small></dd></div>
             <div><dt>מהשדה ללינה</dt><dd>76–120 דק׳<small>חלקידה 76 · ארטריה 106 · אמרינתוס 120</small></dd></div>
-            <div><dt>רכב ל־8 ימים</dt><dd>₪837<small>מיניוואן ₪1,106 · ואן ₪1,069</small></dd></div>
+            <div><dt>רכב ל־8 ימים</dt><dd>₪837<small>מיניוואן ₪1,106</small></dd></div>
           </dl>
           <details>
             <summary>מה עושים שם, ולמה זה היעד המעניין</summary>
             <div class="dt">
-              <p><b>אוויה היא האי השני בגודלו ביוון, והישראלים כמעט לא מגיעים אליה.</b> היא מחוברת ליבשת בגשר, אז מגיעים אליה ברכב מאתונה.</p>
+              <p><b>אוויה היא האי השני בגודלו ביוון, והישראלים כמעט לא מגיעים אליה.</b> היא מחוברת ליבשת בגשר, אז מגיעים אליה ברכב מאתונה — בלי מעבורת.</p>
               <ul>
                 <li><b>הזרם של חלקידה (אווריפוס)</b> — תעלה שמחליפה כיוון כל כמה שעות. אריסטו כתב עליה ועדיין אין לה הסבר מלא.</li>
                 <li><b>קריסטוס</b> — עיירת נמל עם מצודה ונציאנית על שפת הים, ומעליה הרי אוחי.</li>
                 <li><b>ארטריה</b> — אתר ארכיאולוגי ובית מרחץ עתיק, מול איים קטנים ירוקים.</li>
                 <li><b>לוטרה אדיפסו</b> — מעיינות חמים גופריתיים שפועלים מהעת העתיקה.</li>
-                <li><b>אתונה עצמה</b> — האקרופוליס בדרך הביתה, שעה ורבע מחלקידה.</li>
               </ul>
-              <p><b>🔴 וממצא שחשוב לדעת:</b> ב־Booking יש רק <b>35</b> נכסים זמינים לקבוצה כזו באוויה, מול 329 ברודוס ו־445 בחלקידיקי.</p>
+              <p>🔴 <b>וממצא שחשוב לדעת:</b> ב־Booking יש רק <b>35</b> נכסים זמינים לקבוצה כזו באוויה.</p>
               <p>ב־<b>Airbnb התמונה הפוכה לגמרי</b> — עשרות ווילות עם בריכה, חלקן זולות במיוחד. לכן כל אופציות אוויה בדף הזה מגיעות משם.</p>
-              <p><b>החיסרון:</b> הנסיעה משדה התעופה היא הארוכה ביותר ברשימה — שעה וחצי עד שעתיים, אחרי טיסה.</p>
+              <p><b>החיסרון:</b> הנסיעה משדה התעופה היא שעה וחצי עד שעתיים, אחרי טיסה.</p>
             </div>
           </details>
           <div class="gal">
             <figure><img src="img/evi-karystos.jpg" alt="מצודת בורצי בקריסטוס" loading="lazy"><figcaption>קריסטוס<small><a href="https://commons.wikimedia.org/wiki/File:Bourtzi_castle_Karystos_Euboea_Greece.jpg">Jebulon</a> · CC0</small></figcaption></figure>
-            <figure><img src="img/evi-beach.jpg" alt="החוף מול ארטריה" loading="lazy"><figcaption>החוף מול ארטריה<small><a href="https://commons.wikimedia.org/wiki/File:Agia_Triada_and_Aspronisos_islands_Eretria_Euboea_Greece.jpg">Jebulon</a> · CC0</small></figcaption></figure>
           </div>
           <a class="btn ghost wide" href="https://www.airbnb.com/s/Evia--Greece/homes?checkin=2027-08-07&amp;checkout=2027-08-15&amp;adults=6&amp;children=8&amp;currency=ILS&amp;min_bedrooms=4">כל הווילות באוויה ב־Airbnb</a>
         </div>
@@ -654,7 +599,7 @@ footer a{color:inherit}
           <dl class="spec">
             <div><dt>טיסה מתל אביב</dt><dd>2:20–2:35<small>סלוניקי (SKG) · TUS, Arkia, Fly Lili</small></dd></div>
             <div><dt>מחיר טיסה</dt><dd>₪1,111<small>לאדם, הלוך־חזור</small></dd></div>
-            <div><dt>מהשדה ללינה</dt><dd>66–105 דק׳<small>קליתיאה 66 · ניקיטי 83 · פוסידי 84 · נאוס מרמרס 105</small></dd></div>
+            <div><dt>מהשדה ללינה</dt><dd>66–105 דק׳<small>קליתיאה 66 · ניקיטי 83 · פוסידי 84</small></dd></div>
             <div><dt>רכב ל־8 ימים</dt><dd>₪771</dd></div>
           </dl>
           <details>
@@ -666,8 +611,9 @@ footer a{color:inherit}
                 <li><b>סלוניקי</b> — המגדל הלבן, השוק, והאוכל הכי טוב ביוון. שעה נסיעה.</li>
                 <li><b>שלוש אצבעות</b> — קסנדרה (התיירותית), סיתוניה (הטבעית), אתוס (סגורה).</li>
               </ul>
-              <p><b>החיסרון הגדול:</b> אין פארק מים אחד באזור, וה״הכול כלול״ מתחיל ב־₪44,047 — הרבה מעל רודוס וכרתים.</p>
-              <p><b>היתרון:</b> הלינה הזולה ביותר בדף הזה לדירות — ₪12,715 ל־14 אנשים.</p>
+              <p><b>החיסרון הגדול:</b> אין פארק מים אחד באזור, וה״הכול כלול״ מתחיל ב־₪44,047.</p>
+              <p><b>היתרון:</b> הלינה הזולה ביותר לדירות — ₪12,715 ל־14 אנשים, עם יחידה לכל משפחה.</p>
+              <p>⚠️ <b>ושימו לב:</b> הווילות הזולות ב־Airbnb כאן נותנות 2–3 חדרי רחצה בלבד. זה המקום שבו עמודת חדרי הרחצה בטבלה חשובה במיוחד.</p>
             </div>
           </details>
           <div class="gal">
@@ -679,13 +625,77 @@ footer a{color:inherit}
       </article>
 
       <article class="dest">
+        <figure><img src="img/kgs-mastichari.jpg" alt="נמל מסטיחארי בקוס" loading="lazy"><figcaption>מסטיחארי<small><a href="https://commons.wikimedia.org/wiki/File:Mastichari_Harbour_-_panoramio.jpg">Robert Powell</a> · CC BY-SA 3.0</small></figcaption></figure>
+        <div class="db">
+          <h3>קוס<em>הנסיעה הכי קצרה · הכי טוב לקטנים · האי השטוח</em></h3>
+          <dl class="spec">
+            <div><dt>טיסה מתל אביב</dt><dd>1:40<small>ישיר · <b>Blue Bird בלבד</b>, 2 לוחות</small></dd></div>
+            <div><dt>מחיר טיסה</dt><dd>₪1,249<small>לאדם, הלוך־חזור</small></dd></div>
+            <div><dt>מהשדה ללינה</dt><dd style="color:var(--good)">13–41 דק׳<small>מסטיחארי 13 · טיגאקי 25 · עיר קוס 41</small></dd></div>
+            <div><dt>רכב ל־8 ימים</dt><dd>₪860</dd></div>
+          </dl>
+          <details>
+            <summary>מה עושים שם</summary>
+            <div class="dt">
+              <ul>
+                <li><b>אסקלפיון</b> — בית החולים העתיק של היפוקרטס, על מדרגות עם נוף לים ולטורקיה.</li>
+                <li><b>Lido Waterpark במסטיחארי</b> — 75,000 מ״ר. האתר מכריז ״נתראה ב־2027״ אבל טרם פרסם מחירים.</li>
+                <li><b>האי שטוח ורכוב על אופניים</b> — קוס היא האי הכי נוח לילדים קטנים ברשימה. שבילי אופניים לאורך החוף.</li>
+                <li><b>שייט לניסירוס</b> — אי געשי עם לוע שאפשר לרדת לתוכו.</li>
+              </ul>
+              <p><b>אזהרה אחת:</b> לקוס יש חברת תעופה ישירה אחת בלבד, Blue Bird, בשני לוחות זמנים. אם היא מבטלת — אין חלופה ישירה.</p>
+              <p>⚠️ וב־Airbnb אי אפשר לסמוך על החיפוש כאן: הוא מחזיר ווילות ב<b>בודרום שבטורקיה</b>, מעבר למים. הממצא של קוס מגיע מ־Booking.</p>
+            </div>
+          </details>
+          <div class="gal">
+            <figure><img src="img/kgs-asklepion.jpg" alt="אסקלפיון בקוס" loading="lazy"><figcaption>אסקלפיון<small><a href="https://commons.wikimedia.org/wiki/File:Asklepion,_Kos,_Greece_(5652986451).jpg">Michal Osmenda</a> · CC BY-SA 2.0</small></figcaption></figure>
+            <figure><img src="img/kgs-bike.jpg" alt="העיר העתיקה של קוס" loading="lazy"><figcaption>עיר קוס<small><a href="https://commons.wikimedia.org/wiki/File:Kos-Kos_city-old_town-01ESD.jpg">Rikki Mitterer</a> · CC BY-SA 4.0</small></figcaption></figure>
+          </div>
+          <a class="btn ghost wide" href="https://www.booking.com/searchresults.he.html?ss=Kos&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price">כל מה שפנוי בקוס ל־14 אנשים</a>
+        </div>
+      </article>
+
+      <article class="dest">
+        <figure><img src="img/cre-chania.jpg" alt="הנמל הוונציאני והמגדלור של חאניה" loading="lazy"><figcaption>חאניה<small><a href="https://commons.wikimedia.org/wiki/File:Chania_-_Venetian_harbor_2.jpg">Lapplaender</a> · CC BY-SA 3.0 de</small></figcaption></figure>
+        <div class="db">
+          <h3>כרתים<em>הכי מגוון · הטיסה והרכב הזולים ביותר · חייבים רכב</em></h3>
+          <dl class="spec">
+            <div><dt>טיסה מתל אביב</dt><dd>1:40–1:55<small>הרקליון (HER) · חאניה (CHQ)</small></dd></div>
+            <div><dt>מחיר טיסה</dt><dd>₪983<small>HER — הזולה ביותר · CHQ ₪1,273</small></dd></div>
+            <div><dt>מהשדה ללינה</dt><dd>9–84 דק׳<small>הרקליון 9 · חאניה 27 · רתימנו 82 · באלי 84</small></dd></div>
+            <div><dt>רכב ל־8 ימים</dt><dd style="color:var(--good)">₪628<small>הזול ביותר מכל היעדים</small></dd></div>
+          </dl>
+          <details>
+            <summary>מה עושים שם</summary>
+            <div class="dt">
+              <ul>
+                <li><b>קנוסוס</b> — ארמון מינואי בן 3,500 שנה, המבוך של המינוטאור. כ־€20 למבוגר.</li>
+                <li><b>באלוס</b> — הלגונה שבתמונה בראש הדף. מים טורקיז רדודים, מגיעים בשייט או בדרך עפר ארוכה.</li>
+                <li><b>אלפוניסי</b> — חוף החול הוורוד. רדוד מאוד, מצוין לילדים קטנים.</li>
+                <li><b>חאניה</b> — הנמל הוונציאני והמגדלור, העיר הכי יפה בכרתים.</li>
+                <li><b>פארקי מים:</b> WaterCity €32.50 מבוגר / €22.50 ילד · Acqua Plus €30→€24.90 / €20→€16.60 (מחירי 2026).</li>
+              </ul>
+              <p><b>החיסרון:</b> כרתים גדולה. בלי רכב לא רואים כלום, והמרחקים אמיתיים.</p>
+              <p><b>היתרון:</b> גם הטיסה הזולה ביותר וגם הרכב הזול ביותר, וגם הווילה הכי מתאימה למשפחות בדף (Sweet Sunshine, 7 חדרי רחצה ושתי בריכות).</p>
+            </div>
+          </details>
+          <div class="gal">
+            <figure><img src="img/cre-knossos.jpg" alt="חדר הכס בקנוסוס" loading="lazy"><figcaption>קנוסוס<small><a href="https://commons.wikimedia.org/wiki/File:Column_capital,_Throne_room_Knossos_Palace.jpg">Jebulon</a> · CC0</small></figcaption></figure>
+            <figure><img src="img/cre-elafonissi.jpg" alt="החוף הוורוד באלפוניסי" loading="lazy"><figcaption>אלפוניסי<small><a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Elafonisi_Lagoon_on_the_south-west_coast_of_Crete,_Greece.jpg">dronepicr</a> · CC BY 2.0</small></figcaption></figure>
+            <figure><img src="img/cre-balos.jpg" alt="הלגונה של באלוס" loading="lazy"><figcaption>באלוס<small><a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Balos_Beach_and_Lagoon_on_Crete,_Greece.jpg">dronepicr</a> · CC BY 2.0</small></figcaption></figure>
+          </div>
+          <a class="btn ghost wide" href="https://www.booking.com/searchresults.he.html?ss=Crete&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price">כל מה שפנוי בכרתים ל־14 אנשים</a>
+        </div>
+      </article>
+
+      <article class="dest">
         <figure><img src="img/cfu-paleo.jpg" alt="המפרצים של פליאוקסטריצה בקורפו" loading="lazy"><figcaption>פליאוקסטריצה<small><a href="https://commons.wikimedia.org/wiki/File:Paleokastritsa-panorama-from-BellaVista.jpg">Rob Hooft</a> · CC BY-SA 2.5</small></figcaption></figure>
         <div class="db">
           <h3>קורפו<em>פארק המים הגדול ביוון · גם הטיסה וגם הלינה היקרות ביותר</em></h3>
           <dl class="spec">
             <div><dt>טיסה מתל אביב</dt><dd>2:25–2:40<small>ישיר · TUS, Israir, Arkia</small></dd></div>
             <div><dt>מחיר טיסה</dt><dd>₪1,371<small>לאדם — היקרה ביותר ברשימה</small></dd></div>
-            <div><dt>מהשדה ללינה</dt><dd>7–48 דק׳<small>עיר קורפו 7 · דפנילה 18 · סידרי 48</small></dd></div>
+            <div><dt>מהשדה ללינה</dt><dd style="color:var(--good)">7–48 דק׳<small>עיר קורפו 7 · דפנילה 18 · סידרי 48</small></dd></div>
             <div><dt>רכב ל־8 ימים</dt><dd>₪860</dd></div>
           </dl>
           <details>
@@ -697,7 +707,7 @@ footer a{color:inherit}
                 <li><b>פליאוקסטריצה</b> — מפרצים ירוקים ומנזר על צוק, בתמונה למעלה.</li>
                 <li><b>האי הירוק ביותר ביוון</b> — חורשות זית עתיקות בכל מקום, נוף שונה לגמרי משאר האיים.</li>
               </ul>
-              <p><b>החיסרון:</b> גם הטיסה וגם הלינה הן היקרות ביותר. משפחה של 5 ב־Aqualand Resort משלמת ₪30,350 — פי שניים ויותר מאוויה.</p>
+              <p><b>החיסרון:</b> גם הטיסה וגם הלינה הן היקרות ביותר. משפחה של 5 ב־Aqualand Resort משלמת ₪30,350 — יותר מפי שניים מאוויה.</p>
             </div>
           </details>
           <div class="gal">
@@ -705,6 +715,37 @@ footer a{color:inherit}
             <figure><img src="img/cfu-green.jpg" alt="חורשת זיתים בקורפו" loading="lazy"><figcaption>חורשות הזית<small><a href="https://commons.wikimedia.org/wiki/File:Korfu_(GR),_Agii_Douli,_Olivenhain_--_2018_--_1218.jpg">Dietmar Rabich</a> · CC BY-SA 4.0</small></figcaption></figure>
           </div>
           <a class="btn ghost wide" href="https://www.booking.com/searchresults.he.html?ss=Corfu&amp;dest_type=region&amp;checkin=2027-08-07&amp;checkout=2027-08-15&amp;group_adults=6&amp;group_children=8&amp;age=6&amp;age=6&amp;age=9&amp;age=10&amp;age=10&amp;age=12&amp;age=13&amp;age=13&amp;no_rooms=3&amp;selected_currency=ILS&amp;order=price">כל מה שפנוי בקורפו ל־14 אנשים</a>
+        </div>
+      </article>
+
+      <article class="dest">
+        <figure><img src="img/lef-portokatsiki.jpg" alt="חוף פורטו קציקי בלפקדה, מצוק לבן מעל ים טורקיז" loading="lazy"><figcaption>פורטו קציקי<small><a href="https://commons.wikimedia.org/wiki/File:Lefkada-beaches-infinityweb-porto-katsiki-2.jpg">Cboursinos46</a> · CC BY-SA 4.0</small></figcaption></figure>
+        <div class="db">
+          <h3>לפקדה<em>החופים הדרמטיים ביותר · והיקרה ביותר להגיע אליה</em></h3>
+          <dl class="spec">
+            <div><dt>טיסה מתל אביב</dt><dd>2:25–2:40<small>פרבזה (PVK)</small></dd></div>
+            <div><dt>מחיר טיסה</dt><dd style="color:var(--bad)">₪1,581<small>לאדם — היקרה בדף</small></dd></div>
+            <div><dt>מהשדה ללינה</dt><dd>31–66 דק׳<small>העיר 31 · נידרי 50 · סיווטה 66</small></dd></div>
+            <div><dt>רכב ל־8 ימים</dt><dd style="color:var(--bad)">₪1,066<small>מיניוואן ₪2,718 · ואן ₪7,195</small></dd></div>
+          </dl>
+          <details>
+            <summary>מה עושים שם, ולמה היא בכל זאת בדף</summary>
+            <div class="dt">
+              <p><b>לפקדה מחוברת ליבשת בגשר צף</b>, כלומר מגיעים אליה ברכב בלי מעבורת — יתרון אמיתי מול תאסוס.</p>
+              <ul>
+                <li><b>פורטו קציקי</b> — החוף שבתמונה. מצוק לבן בגובה עשרות מטרים מעל ים כחול־חשמלי. אחד המפורסמים ביוון.</li>
+                <li><b>אגרמני</b> — חוף ארוך מתחת למצוק, מגיעים במדרגות או בסירה.</li>
+                <li><b>ניקיאנה ונידרי</b> — נמלים קטנים, ומשם שייט לאיים הקטנים (סקורפיוס של אונאסיס).</li>
+                <li><b>קאריה</b> — כפר הרים מסורתי עם רקמה ידנית.</li>
+              </ul>
+              <p>🔴 <b>למה היא לא מובילה:</b> הטיסה ₪1,581 לאדם — ₪500 יותר מאוויה. הרכב ₪1,066, ומיניוואן קופץ ל־₪2,718. הלינה ב־Booking התחילה ב־₪47,687, וגם ב־Airbnb הווילה הסבירה ביותר (Villa Filis) עומדת על ₪20,651 עם 4 ביקורות בלבד.</p>
+              <p>היא בדף כי החופים שלה באמת יוצאי דופן, ואם זה מה שמחפשים — זו הסיבה לשלם.</p>
+            </div>
+          </details>
+          <div class="gal">
+            <figure><img src="img/lef-egremni.jpg" alt="חוף אגרמני בלפקדה" loading="lazy"><figcaption>אגרמני<small><a href="https://commons.wikimedia.org/wiki/File:Egremni.JPG">Moumouza</a> · נחלת הכלל</small></figcaption></figure>
+          </div>
+          <a class="btn ghost wide" href="https://www.airbnb.com/s/Lefkada--Greece/homes?checkin=2027-08-07&amp;checkout=2027-08-15&amp;adults=6&amp;children=8&amp;currency=ILS&amp;min_bedrooms=4">כל הווילות בלפקדה ב־Airbnb</a>
         </div>
       </article>
 
@@ -716,10 +757,10 @@ footer a{color:inherit}
     <h2>מה אומרים הורים שהיו שם</h2>
     <p class="lead">מפורומים של הורים ומטיילים מכל העולם — Mumsnet ופורומי TripAdvisor. לא נכנסתי לקבוצות פייסבוק, כי הן דורשות התחברות בשם שלכם.</p>
     <div class="voices">
-      <div class="voice"><p class="src">MUMSNET · הורה לילדים 4–11</p><p>המליץ על <b>Atlantica Aegean Blue בקולימביה</b> ברודוס: מגלשות, נהר עצל, ו<b>פארק מים נפרד וקטן לפעוטות</b> — הוא אישר את זה מניסיון.</p></div>
       <div class="voice"><p class="src">פורומי TRIPADVISOR</p><p>בכרתים חוזרים שני שמות: <b>Stella Palace</b> באנליפסי (מועדון ילדים 4–12) ו־<b>Lyttos Beach</b> — ״בלי תורים״.</p></div>
-      <div class="voice"><p class="src">קונצנזוס של המדריכים</p><p><b>קוס לקטנים · רודוס מגיל 8 · כרתים הכי מגוון אבל צריך רכב · קורפו — פארקי המים הטובים ביותר.</b></p></div>
-      <div class="voice"><p class="src">🔴 הממצא שמכאיב</p><p><b>Stella Palace, Lyttos Beach ו־Atlantica Aegean Blue — כולם תפוסים</b> ל־14 אנשים ב־3 חדרים בתאריכים האלה. הדף מציג רק מקומות שאפשר באמת להזמין.</p></div>
+      <div class="voice"><p class="src">קונצנזוס של המדריכים</p><p><b>קוס לקטנים · כרתים הכי מגוון אבל צריך רכב · קורפו — פארקי המים הטובים ביותר.</b></p></div>
+      <div class="voice"><p class="src">🔴 הממצא שמכאיב</p><p><b>Stella Palace ו־Lyttos Beach — שניהם תפוסים</b> ל־14 אנשים ב־3 חדרים בתאריכים האלה. הדף מציג רק מקומות שאפשר באמת להזמין.</p></div>
+      <div class="voice"><p class="src">על תאסוס</p><p>כמעט לא מופיעה בפורומים הישראליים, ודווקא כן בפורומים של מטיילים מבולגריה, רומניה וסרביה — שעבורם זה האי הקרוב ביותר ברכב. <b>זו הסיבה שהמחירים שם נמוכים כל כך.</b></p></div>
     </div>
   </section>
 
@@ -738,7 +779,7 @@ footer a{color:inherit}
           <tr><td>🍽️ אוכל ומחיה</td><td>₪2,383 (4 נפשות) · ₪2,916 (5)</td></tr>
           <tr><td>🎟️ אטרקציות</td><td>₪1,031 (4) · ₪1,290 (5)</td></tr>
         </table>
-        <p><b>בהכול כלול</b> שורת האוכל יורדת ל־₪739/₪825 בלבד (חטיפים, דלק ויציאה או שתיים), והאטרקציות יורדות ל־₪548/₪685 אם יש פארק מים בתוך המלון.</p>
+        <p><b>בהכול כלול</b> שורת האוכל יורדת ל־₪739/₪825 בלבד (חטיפים, דלק ויציאה או שתיים), והאטרקציות יורדות ל־₪548/₪685 כי פארק המים בתוך המלון.</p>
         <p><b>מקור מחירי המחיה:</b> Numbeo יוון, עודכן בדצמבר 2026, 319 תורמים. ארוחה זולה €15 · ארוחת ערב זוגית €50 · מק״ד €10 · דלק €1.96 לליטר.</p>
         <p><b>שער המרה:</b> €1 = ₪3.6045, בנק ישראל, 11.12.2026 בשעה 10:22.</p>
       </div>
@@ -747,11 +788,20 @@ footer a{color:inherit}
     <details>
       <summary>מה לא נכנס לרשימה ולמה</summary>
       <div class="dt">
+        <p><b>אין טיסה ישירה מתל אביב ב־7–15.8.2027 — נבדק אחד־אחד ב־Skyscanner:</b></p>
+        <table>
+          <tr><td>נאקסוס</td><td>4+ שעות · ₪2,149</td></tr>
+          <tr><td>פארוס</td><td>4+ שעות · ₪2,488</td></tr>
+          <tr><td>זקינתוס</td><td>4:55 · הזולה 11:35</td></tr>
+          <tr><td>סקיאתוס</td><td>4+ שעות · ₪1,778</td></tr>
+          <tr><td>קפלוניה</td><td>הלוך 9:25 דרך אתונה</td></tr>
+          <tr><td>קוואלה</td><td>5+ שעות</td></tr>
+        </table>
+        <p>קפלוניה היא המקרה המעצבן: יש טיסת צ׳רטר ישירה <b>בחזור בלבד</b>, 2:25. בהלוך — תשע שעות ורבע עם עצירה באתונה.</p>
+        <p><b>ומה עוד ירד:</b></p>
         <ul>
-          <li><b>לפקדה</b> — ירדה. הטיסה ₪1,581 לאדם, מיניוואן ₪2,718, ולינה ל־14 מתחילה ב־₪47,687. פשוט לא מתחרה.</li>
-          <li><b>זקינתוס, סקיאתוס, פארוס, נקסוס, סאמוס, קוואלה</b> — אין טיסה ישירה מתל אביב באוגוסט 2027.</li>
-          <li><b>קפלוניה</b> — יש טיסה אחת של אל על בספטמבר, לא קו סדיר.</li>
-          <li><b>רודוס, אגינה, גליפדה והפלופונס כיעד חדש</b> — כבר הייתם שם. רודוס נשארת בדף כי היא עדיין הכי זמינה, אבל היא לא ״חדש״.</li>
+          <li><b>מקומות שכבר הייתם בהם</b> — ירדו לגמרי, גם אם היו מצוינים. זה הקריטריון העליון.</li>
+          <li><b>סנטוריני ומיקונוס</b> — אין להן טיסה ישירה בתאריכים האלה, והן גם לא מתאימות ל־14 אנשים עם ילדים.</li>
           <li><b>קבוצות פייסבוק</b> — לא נכנסתי. הן דורשות התחברות בשם שלכם, וזה משהו שאני לא עושה בלי אישור מפורש.</li>
         </ul>
       </div>
@@ -763,7 +813,7 @@ footer a{color:inherit}
         <ul>
           <li><b>מחירי פארקי המים ל־2027</b> יתפרסמו באביב. כל המחירים כאן הם לעונת 2026.</li>
           <li><b>Lido Waterpark בקוס</b> מכריז ״נתראה ב־2027״ בלי מחירים — ייתכן שזה משנה את התמונה של קוס לגמרי.</li>
-          <li><b>פאליראקי ברודוס</b> — המחיר €27–32 הגיע ממדריך טיולים, לא מהאתר הרשמי. <b>לא אומת.</b></li>
+          <li><b>המעבורת לתאסוס</b> — לוחות הזמנים והמחיר לרכב + 14 נוסעים ל־2027 טרם פורסמו. ההערכה של 40 דקות היא זמן ההפלגה בלבד.</li>
           <li><b>Labranda Marine Aquapark בטיגאקי</b> — החיפוש איפס את התאריכים והחזיר 0 תוצאות. לא נבדק.</li>
           <li><b>טיסות אוגוסט 2027</b> יכולות עוד להשתנות משמעותית. המחירים כאן הם צילום מצב של 11.12.2026.</li>
         </ul>
@@ -777,8 +827,12 @@ footer a{color:inherit}
         <p><b>הטיסות והרכב:</b> Skyscanner, טיסות ישירות בלבד.</p>
         <p><b>זמני הנסיעה:</b> חושבו ב־OSRM על מפות OpenStreetMap — זמן נסיעה חופשי, בלי פקקים. באוגוסט זה ייקח יותר.</p>
         <p><b>הציונים:</b> Booking, TripAdvisor ו־Google, לכל מקום בנפרד.</p>
-        <p><b>ההמלצות:</b> פורומי Mumsnet ו־TripAdvisor.</p>
-        <p><b>🔴 ולמה זה חשוב:</b> אותו מלון מקבל 8.4 ב־Booking ו־3.0 בטריפאדוויזר. מלון שנראה מצוין בפלטפורמה אחת יכול להיות מקום 352 מתוך 1,514 בשנייה. בכל כרטיס כאן רשומים הציונים מכל הפלטפורמות שבדקתי.</p>
+        <p><b>🔴 שלוש מלכודות שנתקלתי בהן בפועל:</b></p>
+        <ul>
+          <li><b>Booking, חיפוש לפי שם</b> — החזיר ״לא זמין״ על שני מקומות שבחיפוש אזורי היו פנויים לגמרי.</li>
+          <li><b>Airbnb, חיפוש לפי אי</b> — בקוס הוא מחזיר ווילות בבודרום שבטורקיה, ובקורפו באלבניה. צריך לקרוא את שם היישוב בכל כרטיס.</li>
+          <li><b>ציון יחיד</b> — אותו מלון מקבל 8.4 ב־Booking ו־3.0 בטריפאדוויזר. לכן בכל שורה בטבלה יש יותר מציון אחד.</li>
+        </ul>
       </div>
     </details>
 
