@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="תרגול למבחן במדעים — השלד, השרירים והמפרקים. עמודים 22–27. שאלות עם בדיקה מיידית, רמזים וסיכום בסוף.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="מבחן תרגול — השלד והשרירים">
+<meta property="og:description" content="תרגול למבחן במדעים: השלד, השרירים והמפרקים. עמודים 22–27.">
+<meta property="og:url" content="https://yaelavgil.github.io/yaella/mada-sheled/">
+<link rel="icon" href="/yaella/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/yaella/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/yaella/apple-touch-icon.png">
+<title>מבחן תרגול — השלד והשרירים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FAF6F0; --surface:#FFFFFF; --ink:#242B38; --muted:#6B7280; --line:#E7E0D6; --shadow:#E2DAD0; --on:#FFFFFF;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --c1:#B2593A; --t1:#F4E4DB;  --c2:#3F6490; --t2:#E0E8F1;  --c3:#8E7034; --t3:#F2EADA;
+  --c4:#44775B; --t4:#DEEAE2;  --c5:#6A5B8C; --t5:#E7E3EF;  --c6:#9D5468; --t6:#F2E2E6;
+  --good:#3C7A57; --goodbg:#E0EFE6; --bad:#B14A43; --badbg:#F6E3E1;
+  --f-display:"Fredoka","Rubik",system-ui,sans-serif;
+  --f-body:"Rubik",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151927; --surface:#242B40; --ink:#F2EEE3; --muted:#A9AFC6; --line:#323A57; --shadow:#0B0E19; --on:#111522;
+  --c1:#FF8A50; --t1:#45291B;  --c2:#78AEFF; --t2:#1B2D4C;  --c3:#F2C14E; --t3:#3F3418;
+  --c4:#55D592; --t4:#173A29;  --c5:#B094FF; --t5:#2E2650;  --c6:#FF74A8; --t6:#461D30;
+  --good:#5BD999; --goodbg:#173A28; --bad:#FF8379; --badbg:#46201E; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#151927; --surface:#242B40; --ink:#F2EEE3; --muted:#A9AFC6; --line:#323A57; --shadow:#0B0E19; --on:#111522;
+  --c1:#FF8A50; --t1:#45291B;  --c2:#78AEFF; --t2:#1B2D4C;  --c3:#F2C14E; --t3:#3F3418;
+  --c4:#55D592; --t4:#173A29;  --c5:#B094FF; --t5:#2E2650;  --c6:#FF74A8; --t6:#461D30;
+  --good:#5BD999; --goodbg:#173A28; --bad:#FF8379; --badbg:#46201E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 40px}
+img{max-width:100%}[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-bottom:12px}
+.bar{display:flex;align-items:center;gap:10px;padding-block:14px 10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bar .ttl{font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--muted);flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surface);
+  border:1px solid var(--line);font-size:17px;flex:none}
+.icon:active{transform:scale(.94)}
+
+/* ---------- progress ---------- */
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:4px}
+.prog i{display:block;height:100%;background:var(--c4);border-radius:99px;transition:width .35s var(--ease)}
+.pmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:18px}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 20px;
+  box-shadow:0 4px 0 var(--shadow)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;margin-bottom:14px;
+  font-family:var(--f-display)}
+.q{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.4;margin-bottom:6px}
+.qsub{font-size:14px;color:var(--muted);margin-bottom:16px}
+
+/* ---------- options ---------- */
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:start;padding:14px 16px;border-radius:16px;
+  background:var(--bg);border:2px solid var(--line);transition:.15s var(--ease);line-height:1.45}
+.opt:active{transform:scale(.985)}
+.opt .mk{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:1px;
+  display:grid;place-items:center;font-size:13px;font-weight:700}
+.opt.sel{border-color:var(--c2);background:var(--t2)}
+.opt.sel .mk{border-color:var(--c2);background:var(--c2);color:var(--on)}
+.opt.ok{border-color:var(--good);background:var(--goodbg)}
+.opt.ok .mk{border-color:var(--good);background:var(--good);color:var(--on)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt.no .mk{border-color:var(--bad);background:var(--bad);color:var(--on)}
+.opt[disabled]{cursor:default}
+
+/* ---------- match rows ---------- */
+.mrow{padding:13px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mname{font-weight:700;font-family:var(--f-display);margin-bottom:9px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);font-size:14px;
+  transition:.15s var(--ease)}
+.chip.sel{border-color:var(--c5);background:var(--t5);font-weight:700}
+.chip.ok{border-color:var(--good);background:var(--goodbg);font-weight:700}
+.chip.no{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
+
+/* ---------- order ---------- */
+.slots{display:grid;gap:8px;margin-bottom:14px}
+.slot{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:14px;border:2px dashed var(--line);
+  color:var(--muted);font-size:15px;min-height:52px}
+.slot.filled{border-style:solid;border-color:var(--c3);background:var(--t3);color:var(--ink);font-weight:600}
+.slot.ok{border-color:var(--good);background:var(--goodbg);color:var(--ink)}
+.slot.no{border-color:var(--bad);background:var(--badbg);color:var(--ink)}
+.slot .n{width:26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;
+  font-weight:700;font-size:13px;flex:none;color:var(--ink)}
+
+/* ---------- feedback ---------- */
+.fb{margin-top:16px;padding:15px 17px;border-radius:16px;font-size:15px;line-height:1.6}
+.fb.good{background:var(--goodbg);border:1px solid var(--good)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb.hint{background:var(--t3);border:1px solid var(--c3)}
+.fb b{font-family:var(--f-display)}
+
+/* ---------- buttons ---------- */
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;padding:15px 18px;border-radius:16px;font-family:var(--f-display);font-weight:600;
+  font-size:17px;background:var(--surface);border:2px solid var(--line);transition:.15s var(--ease);text-align:center}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--c4);border-color:var(--c4);color:var(--on)}
+.btn.alt{background:var(--c2);border-color:var(--c2);color:var(--on)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.sm{flex:none;min-width:0;padding:10px 16px;font-size:15px}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding:26px 0 18px}
+.hero h1{font-size:30px;line-height:1.25;margin-bottom:10px}
+.hero p{color:var(--muted);margin:0 auto;max-width:34ch}
+.modes{display:grid;gap:12px;margin-top:22px}
+.mode{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:0 3px 0 var(--shadow);text-align:start;width:100%}
+.mode:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.mode .em{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;flex:none}
+.mode .tx{flex:1;min-width:0}
+.mode .tx b{display:block;font-family:var(--f-display);font-size:18px;margin-bottom:2px}
+.mode .tx span{font-size:13.5px;color:var(--muted);line-height:1.45}
+.mode[disabled]{opacity:.45}
+
+/* ---------- results ---------- */
+.score{text-align:center;padding:14px 0 6px}
+.score .big{font-family:var(--f-display);font-size:58px;font-weight:700;line-height:1}
+.score .lbl{color:var(--muted);font-size:15px;margin-top:4px}
+.tlist{display:grid;gap:9px;margin-top:20px}
+.titem{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:15px;background:var(--bg);
+  border:1px solid var(--line)}
+.titem .nm{flex:1;min-width:0;font-weight:600;font-size:15px}
+.titem .sc{font-family:var(--f-display);font-weight:700;font-size:15px;flex:none}
+.titem .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.note{font-size:13.5px;color:var(--muted);margin-top:22px;line-height:1.6;text-align:center}
+.openbox{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);
+  color:var(--ink);font:inherit;min-height:92px;resize:vertical;margin-top:14px}
+.openbox:focus{outline:none;border-color:var(--c2)}
+.ans{margin-top:14px;padding:15px 17px;border-radius:16px;background:var(--t4);border:1px solid var(--c4);font-size:15px;line-height:1.65}
+.ans b{font-family:var(--f-display);display:block;margin-bottom:5px}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:5px;
+  box-shadow:0 3px 0 var(--shadow)}
+.tabs button{flex:1;min-width:0;padding:11px 4px;border-radius:13px;font-family:var(--f-display);font-weight:600;
+  font-size:14.5px;color:var(--muted);transition:.15s var(--ease);display:flex;align-items:center;
+  justify-content:center;gap:6px;white-space:nowrap}
+.tabs button.on{background:var(--c2);color:var(--on)}
+.tabs button:active{transform:scale(.97)}
+
+/* ---------- study ---------- */
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:20px;margin-bottom:10px;
+  box-shadow:0 3px 0 var(--shadow);overflow:hidden}
+.sec>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:12px;
+  font-family:var(--f-display);font-weight:600;font-size:17px;line-height:1.35}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary .em{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.sec>summary .tx{flex:1;min-width:0}
+.sec>summary .tx small{display:block;font-family:var(--f-body);font-weight:400;font-size:13px;color:var(--muted);
+  margin-top:2px}
+.sec>summary::after{content:"+";color:var(--muted);font-size:21px;font-weight:600;flex:none;width:18px;text-align:center}
+.sec[open]>summary::after{content:"−"}
+.body{padding:2px 18px 20px;font-size:15.5px;line-height:1.75}
+.body p{margin:0 0 12px}
+.body h4{font-family:var(--f-display);font-size:15.5px;margin:18px 0 7px}
+.body ul{margin:0 0 12px;padding-inline-start:20px}
+.body li{margin-bottom:6px}
+.body .key{background:var(--t3);border:1px solid var(--c3);border-radius:14px;padding:13px 16px;margin:14px 0;
+  font-size:14.5px;line-height:1.7}
+.body .key b{font-family:var(--f-display)}
+.bone{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.bone:last-child{border-bottom:0}
+.bone .nm{font-family:var(--f-display);font-weight:600;font-size:15.5px;width:7.2em;flex:none}
+.bone .dt{flex:1;min-width:0;font-size:14.5px;line-height:1.6}
+.bone .dt i{font-style:normal;display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;
+  margin-inline-end:6px;font-family:var(--f-display)}
+.qlist{counter-reset:qq}
+.qlist li{margin-bottom:9px}
+
+/* ---------- game ---------- */
+.gtop{display:flex;gap:9px;margin-bottom:12px}
+.gtop div{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:9px 6px;
+  text-align:center}
+.gtop b{display:block;font-family:var(--f-display);font-size:21px;line-height:1.2}
+.gtop span{font-size:11.5px;color:var(--muted)}
+.tmr{height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.tmr i{display:block;height:100%;background:var(--c4);border-radius:99px;transition:width .1s linear}
+.tmr.low i{background:var(--bad)}
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 20px;text-align:center;
+  box-shadow:0 4px 0 var(--shadow);margin-bottom:14px}
+.gcard .ask{font-size:14px;color:var(--muted);margin-bottom:10px}
+.gcard .term{font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.25}
+.gcard.hit{border-color:var(--good);background:var(--goodbg)}
+.gcard.miss{border-color:var(--bad);background:var(--badbg)}
+.gcard .fix{font-size:14.5px;margin-top:10px;line-height:1.6}
+.buckets{display:grid;gap:9px;grid-template-columns:repeat(2,1fr)}
+.buckets.c3{grid-template-columns:repeat(3,1fr)}
+.buckets.c2{grid-template-columns:repeat(2,1fr)}
+.bucket{padding:17px 10px;border-radius:17px;border:2px solid var(--line);background:var(--surface);
+  font-family:var(--f-display);font-weight:600;font-size:15.5px;text-align:center;line-height:1.3;
+  transition:.12s var(--ease);box-shadow:0 3px 0 var(--shadow)}
+.bucket:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.bucket.ok{border-color:var(--good);background:var(--goodbg)}
+.bucket.no{border-color:var(--bad);background:var(--badbg)}
+.streak{font-family:var(--f-display);font-weight:700;color:var(--c1);font-size:14px;text-align:center;
+  margin-bottom:12px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="bar">
+      <button class="icon" id="back" hidden aria-label="חזרה למסך הבית">→</button>
+      <div class="ttl" id="bartitle">מבחן תרגול · מדעים</div>
+      <button class="icon" id="theme" aria-label="מצב כהה או בהיר">◐</button>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="practice" class="on">📋 תרגול</button>
+      <button data-tab="study">📖 סיכום</button>
+      <button data-tab="game">⚡ משחק</button>
+    </div>
+  </div>
+
+  <!-- ===== HOME ===== -->
+  <section id="home">
+    <div class="hero">
+      <h1>השלד, השרירים<br>והמפרקים</h1>
+      <p>תרגול למבחן במדעים · עמודים 22–27</p>
+    </div>
+    <div class="modes" id="modes"></div>
+    <p class="note" id="homenote"></p>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz" hidden>
+    <div class="prog"><i id="bar" style="width:0%"></i></div>
+    <div class="pmeta"><span id="pnum"></span><span id="pscore"></span></div>
+    <div class="card" id="qcard"></div>
+    <div class="row" id="qrow"></div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="result" hidden></section>
+
+  <!-- ===== STUDY ===== -->
+  <section id="study" hidden></section>
+
+  <!-- ===== GAME ===== -->
+  <section id="game" hidden></section>
+
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   מאגר השאלות — נבנה מהסיכום של המורה, עמודים 22–27.
+   topic: שם הנושא, משמש גם לסיכום בסוף ולמצב "לפי נושא".
+   type: mc | multi | tf | match | order | open
+   ============================================================ */
+const BANK = [
+
+/* ---- 1. השלד ותפקידיו ---- */
+{t:"השלד ותפקידיו", type:"multi", q:"מהם שלושת התפקידים העיקריים של השלד?",
+ sub:"אפשר לסמן יותר מתשובה אחת.",
+ opts:["הגנה על איברים פנימיים","תנועה","יציבות ותמיכה","עיכול המזון","הזרמת דם בגוף"],
+ a:[0,1,2],
+ why:"הגנה, תנועה ויציבות. עיכול והזרמת דם הם תפקידים של מערכות אחרות בגוף.",
+ hint:"תחשוב מה השלד עושה בשבילך כשאתה עומד, כשאתה רץ, וכשאתה מקבל מכה."},
+
+{t:"השלד ותפקידיו", type:"mc", q:"מהו השלד?",
+ opts:["מערכת העצמות בגוף האדם","מערכת השרירים בגוף","מערכת העצבים","אוסף המפרקים בלבד"],
+ a:0,
+ why:"השלד הוא מערכת העצמות. השרירים והמפרקים פועלים יחד איתו, אבל הם לא השלד עצמו.",
+ hint:"ממה השלד בנוי?"},
+
+/* ---- 2. עמוד השדרה ---- */
+{t:"עמוד השדרה", type:"mc", q:"עמוד השדרה בנוי מעצמות קטנות שנקראות:",
+ opts:["חוליות","גידים","סחוסים","מפרקים"],
+ a:0,
+ why:"חוליות. הסחוסים נמצאים בין החוליות, והגידים מחברים שריר לעצם — אלה דברים אחרים.",
+ hint:"המילה מתחילה באות ח׳."},
+
+{t:"עמוד השדרה", type:"mc", q:"מה נמצא בין החוליות, ומה התפקיד שלו?",
+ opts:["סחוסים (דיסקים) — בולמים זעזועים ומאפשרים גמישות","גידים — מחברים את החוליות לשרירים","שרירים קטנים — מזיזים כל חוליה בנפרד","מח עצם אדום — מייצר תאי דם"],
+ a:0,
+ why:"סחוסים, שנקראים גם דיסקים. הם בולמים זעזועים ומאפשרים לגב להתכופף.",
+ hint:"זה רך יותר מעצם, וזה מה שמאפשר לך להתכופף בלי שהחוליות יתנגשו."},
+
+{t:"עמוד השדרה", type:"mc", q:"על מה מגן עמוד השדרה?",
+ opts:["על חוט השדרה","על הלב והריאות","על המוח","על שלפוחית השתן"],
+ a:0,
+ why:"על חוט השדרה, שהוא חלק ממערכת העצבים. הלב והריאות מוגנים בצלעות, והמוח בגולגולת.",
+ hint:"מה עובר בתוך עמוד השדרה לכל אורכו?"},
+
+{t:"עמוד השדרה", type:"multi", q:"אילו תפקידים ממלא עמוד השדרה?",
+ sub:"אפשר לסמן יותר מתשובה אחת.",
+ opts:["הגנה","תנועה","יציבות","ייצור תאי דם לבנים בלבד"],
+ a:[0,1,2],
+ why:"שלושתם: מגן על חוט השדרה, מאפשר להתכופף ולהסתובב, ותומך בגוף כדי שנוכל לעמוד זקוף.",
+ hint:"עמוד השדרה הוא עצם מיוחדת — הוא עושה את כל שלושת התפקידים של השלד."},
+
+/* ---- 3. סוגי העצמות ---- */
+{t:"סוגי העצמות", type:"match", q:"התאם לכל עצם את הצורה שלה:",
+ sub:"בחר צורה אחת לכל עצם.",
+ chips:["שטוחה","גלילית","לא אחידה","קטנות"],
+ pairs:[["גולגולת","שטוחה"],["זרוע","גלילית"],["צלעות","שטוחה"],["אגן","לא אחידה"],["שורש כף הרגל","קטנות"]],
+ why:"גולגולת וצלעות — שטוחות ומגינות. זרוע — גלילית ומאפשרת תנועה. אגן — לא אחידה. שורש כף הרגל — עצמות קטנות."},
+
+{t:"סוגי העצמות", type:"mc", q:"מה התפקיד העיקרי של עצמות שטוחות?",
+ opts:["להגן על איברים","לאפשר תנועה","לייצר סידן","לחבר בין שרירים"],
+ a:0,
+ why:"עצמות שטוחות מגינות — הגולגולת על המוח, הצלעות על הלב והריאות.",
+ hint:"תחשוב על הגולגולת ועל הצלעות. מה משותף להן?"},
+
+{t:"סוגי העצמות", type:"mc", q:"מה מאפיין עצמות גליליות?",
+ opts:["הן מאפשרות תנועה","הן מגינות על איברים","הן מייצרות דם בלבד","הן לא זזות כלל"],
+ a:0,
+ why:"עצמות גליליות — זרוע, אמה, ירך, שוק, אצבעות — מאפשרות תנועה.",
+ hint:"תחשוב על עצם הירך ועל עצם הזרוע."},
+
+{t:"סוגי העצמות", type:"mc", q:"על מה מגינות הצלעות?",
+ opts:["על הלב והריאות","על המוח","על חוט השדרה","על הכליות בלבד"],
+ a:0,
+ why:"הצלעות יוצרות כלוב סביב בית החזה ומגינות על הלב והריאות. הן גם מאפשרות לבית החזה להתרחב בנשימה.",
+ hint:"מה נמצא בתוך בית החזה?"},
+
+{t:"סוגי העצמות", type:"mc", q:"איזו עצם מחברת בין עמוד השדרה לרגליים ותומכת במשקל הגוף?",
+ opts:["האגן","הגולגולת","הצלעות","עצם האמה"],
+ a:0,
+ why:"האגן. הוא גם מגן על איברים פנימיים באזור האגן, כמו שלפוחית השתן.",
+ hint:"זו העצם שאתה יושב עליה."},
+
+{t:"סוגי העצמות", type:"tf", q:"עצם הירך מאפשרת תנועה, אבל לא תומכת במשקל הגוף.",
+ a:false,
+ why:"לא נכון. עצם הירך עושה את שני הדברים: מאפשרת ללכת ולרוץ, וגם נושאת חלק גדול ממשקל הגוף.",
+ hint:"מה קורה לעצם הירך כשאתה עומד?"},
+
+/* ---- 4. מפרקים ---- */
+{t:"מפרקים", type:"mc", q:"מהו מפרק?",
+ opts:["מקום החיבור בין שתי עצמות או יותר","השריר שמזיז את העצם","החוט שמחבר שריר לעצם","העצם שבתוך הגולגולת"],
+ a:0,
+ why:"מפרק הוא מקום החיבור בין עצמות. החוט שמחבר שריר לעצם נקרא גיד — זה לא אותו דבר.",
+ hint:"המילה מתארת מקום, לא איבר."},
+
+{t:"מפרקים", type:"mc", q:"איזה מפרק נמצא בכתף ובירך?",
+ opts:["מפרק כדורי","מפרק ציר","מפרק תפר","מפרק שטוח"],
+ a:0,
+ why:"מפרק כדורי. הוא מאפשר תנועה לכיוונים רבים, כולל סיבוב ותנועה מעגלית — בדיוק מה שהיד עושה כשמסובבים אותה.",
+ hint:"סובב את היד במעגל. איזה מפרק מאפשר את זה?"},
+
+{t:"מפרקים", type:"mc", q:"איזה מפרק נמצא במרפק ובברך?",
+ opts:["מפרק ציר","מפרק כדורי","מפרק תפר","מפרק גלילי"],
+ a:0,
+ why:"מפרק ציר — הוא מאפשר בעיקר כיפוף ויישור, בדיוק כמו ציר של דלת.",
+ hint:"הברך זזה רק לכיוון אחד. איך קוראים לדבר בדלת שעושה בדיוק את זה?"},
+
+{t:"מפרקים", type:"mc", q:"איזה מפרק אינו מאפשר תנועה כלל?",
+ opts:["מפרק תפר","מפרק ציר","מפרק כדורי","כל המפרקים מאפשרים תנועה"],
+ a:0,
+ why:"מפרק תפר, שבין עצמות הגולגולת. הוא מחבר אותן בחוזקה ויוצר מבנה קשיח שמגן על המוח.",
+ hint:"אם המוח צריך הגנה — כדאי שהעצמות סביבו לא יזוזו."},
+
+{t:"מפרקים", type:"tf", q:"מפרק הברך הוא מפרק כדורי.",
+ a:false,
+ why:"לא נכון — הברך היא מפרק ציר. מפרק כדורי נמצא בכתף ובירך.",
+ hint:"האם אפשר לסובב את הברך במעגל?"},
+
+{t:"מפרקים", type:"match", q:"התאם לכל מפרק את המיקום שלו:",
+ chips:["כתף וירך","מרפק וברך","גולגולת"],
+ pairs:[["מפרק כדורי","כתף וירך"],["מפרק ציר","מרפק וברך"],["מפרק תפר","גולגולת"]],
+ why:"כדורי — כתף וירך, תנועה לכל הכיוונים. ציר — מרפק וברך, כיפוף ויישור. תפר — גולגולת, בלי תנועה."},
+
+/* ---- 5. שרירים ---- */
+{t:"שרירים", type:"mc", q:"במה מחוברים שרירי השלד לעצמות?",
+ opts:["בגידים","בסחוסים","בחוליות","במפרקים"],
+ a:0,
+ why:"בגידים. הסחוסים נמצאים בין החוליות, והמפרקים מחברים עצם לעצם — לא שריר לעצם.",
+ hint:"המילה מתחילה באות ג׳."},
+
+{t:"שרירים", type:"mc", q:"מה קורה לשריר כשהוא מתכווץ?",
+ opts:["הוא מתקצר ומתעבה, ומושך את העצם","הוא מתארך ונעשה דק","הוא מתנתק מהעצם לרגע","הוא הופך לעצם"],
+ a:0,
+ why:"השריר מתקצר ומתעבה, מושך את העצם שאליה הוא מחובר — וכך נוצרת תנועה.",
+ hint:"כופף את המרפק והרגש את השריר בזרוע. הוא נעשה ארוך ודק, או קצר ועבה?"},
+
+{t:"שרירים", type:"mc", q:"כשמכופפים את המרפק — מה קורה לשרירים?",
+ opts:["השריר הקדמי מתכווץ והאחורי מתרפה","שני השרירים מתכווצים יחד","שני השרירים מתרפים יחד","השריר הקדמי מתרפה והאחורי מתכווץ"],
+ a:0,
+ why:"השרירים פועלים בזוגות: כשאחד מתכווץ, הנגדי מתרפה. כשמיישרים את היד — הפעולה מתחלפת.",
+ hint:"שני שרירים לא יכולים למשוך את אותה עצם לשני כיוונים באותו רגע."},
+
+{t:"שרירים", type:"mc", q:"מהו שריר לא רצוני?",
+ opts:["שריר שפועל אוטומטית, גם כשאנחנו ישנים","שריר שאנחנו מפעילים כשאנחנו מחליטים","שריר שאפשר להפעיל רק בעמידה","שריר שנמצא רק בידיים"],
+ a:0,
+ why:"שריר לא רצוני פועל בלי שליטה מודעת וממשיך לעבוד גם בשינה — למשל שריר הלב ושרירי מערכת העיכול.",
+ hint:"הלב שלך פועם גם כשאתה ישן. מי מחליט על זה?"},
+
+{t:"שרירים", type:"multi", q:"אילו מאלה הם שרירים לא רצוניים?",
+ sub:"אפשר לסמן יותר מתשובה אחת.",
+ opts:["שריר הלב","שרירי מערכת העיכול","שרירי הידיים","שרירי הרגליים"],
+ a:[0,1],
+ why:"הלב ומערכת העיכול פועלים אוטומטית. הידיים והרגליים — אלה שרירים רצוניים, אתה מחליט מתי להזיז אותם.",
+ hint:"על מה אתה לא יכול לשלוט גם אם תרצה?"},
+
+{t:"שרירים", type:"tf", q:"השרירים פועלים בדרך כלל בזוגות.",
+ a:true,
+ why:"נכון. כשאחד מתכווץ, הנגדי מתרפה — וזה מה שמאפשר לנוע לשני הכיוונים.",
+ hint:"אם רק שריר אחד היה מושך — איך היד הייתה חוזרת?"},
+
+/* ---- 6. תפקידי העצמות ---- */
+{t:"תפקידי העצמות", type:"multi", q:"מהם חמשת התפקידים של העצמות?",
+ sub:"אפשר לסמן יותר מתשובה אחת.",
+ opts:["תנועה","תמיכה ויציבות","הגנה","ייצור תאי דם","מאגר מינרלים","עיכול מזון"],
+ a:[0,1,2,3,4],
+ why:"חמישה: תנועה, תמיכה ויציבות, הגנה, ייצור תאי דם, ומאגר מינרלים. עיכול אינו תפקיד של העצם.",
+ hint:"שלושה מהם כבר הכרת מהשלד. שניים נוספים קורים בתוך העצם עצמה."},
+
+{t:"תפקידי העצמות", type:"multi", q:"מה מייצר מח העצם האדום?",
+ sub:"אפשר לסמן יותר מתשובה אחת.",
+ opts:["תאי דם אדומים","תאי דם לבנים","טסיות דם","סחוסים"],
+ a:[0,1,2],
+ why:"שלושה: תאי דם אדומים, תאי דם לבנים וטסיות דם. סחוס אינו מיוצר במח העצם.",
+ hint:"הכול קשור לדם."},
+
+{t:"תפקידי העצמות", type:"match", q:"התאם לכל רכיב בדם את התפקיד שלו:",
+ chips:["מובילים חמצן","מגינים מפני מחלות","עוצרות דימום ומקרישות"],
+ pairs:[["תאי דם אדומים","מובילים חמצן"],["תאי דם לבנים","מגינים מפני מחלות"],["טסיות דם","עוצרות דימום ומקרישות"]],
+ why:"אדומים — חמצן. לבנים — הגנה מפני מחלות. טסיות — עצירת דימומים וקרישת דם."},
+
+{t:"תפקידי העצמות", type:"multi", q:"אילו מינרלים נאגרים בעצמות?",
+ sub:"אפשר לסמן יותר מתשובה אחת.",
+ opts:["סידן","זרחן","ברזל","חמצן"],
+ a:[0,1],
+ why:"סידן וזרחן. הסידן הוא זה שמעניק לעצמות קשיחות וחוזק.",
+ hint:"אחד מהם מוכר לך מפרסומות של חלב."},
+
+{t:"תפקידי העצמות", type:"mc", q:"מה קורה כשהגוף זקוק לסידן?",
+ opts:["הוא משחרר סידן ממאגרי העצמות אל הדם","הוא מייצר סידן חדש בכבד","הוא לוקח סידן מהשרירים","שום דבר — הסידן בעצם נשאר תמיד"],
+ a:0,
+ why:"העצמות משמשות מאגר. כשהגוף צריך סידן, הוא משחרר חלק ממנו מהעצמות אל הדם.",
+ hint:"למה בכלל קוראים לזה ״מאגר״?"},
+
+/* ---- 7. החלמת עצם שבורה ---- */
+{t:"החלמת עצם שבורה", type:"order", q:"סדר את ארבעת שלבי ההחלמה של עצם שבורה:",
+ sub:"לחץ על השלבים לפי הסדר הנכון. אפשר לבטל ולנסות שוב.",
+ items:["היווצרות קריש דם סביב השבר","יצירת רקמת חיבור ורקמת סחוס","יצירת רקמת עצם חדשה","התחזקות העצם וחזרה לצורתה"],
+ why:"קודם קריש דם, אחר כך רקמת חיבור וסחוס, אחר כך עצם חדשה, ולבסוף התחזקות וחזרה לצורה ולחוזק."},
+
+{t:"החלמת עצם שבורה", type:"mc", q:"מדוע שמים גבס על יד שבורה?",
+ opts:["הגבס מקבע את היד ומונע תזוזה של חלקי העצם","הגבס מייצר עצם חדשה במקום הגוף","הגבס מחמם את העצם ומזרז את הריפוי","הגבס מחליף את הסידן שאבד"],
+ a:0,
+ why:"הגבס מקבע ומונע תזוזה — כך הגוף יכול לתקן את העצם ולאפשר לה להחלים בצורה תקינה. הגוף עושה את העבודה, לא הגבס.",
+ hint:"הגבס לא מרפא. הוא רק מאפשר למשהו אחר לעשות את העבודה."},
+
+{t:"החלמת עצם שבורה", type:"mc", q:"מה נוצר בשלב הראשון, מיד אחרי שהעצם נשברת?",
+ opts:["קריש דם","רקמת עצם חדשה","סחוס קשיח","מח עצם אדום"],
+ a:0,
+ why:"כלי הדם באזור נפגעים, ונוצר קריש דם סביב מקום השבר. רק אחר כך מגיעה רקמת החיבור.",
+ hint:"מה קורה תמיד כשכלי דם נפגע?"},
+
+/* ---- שאלות פתוחות — בדיקה עצמית ---- */
+{t:"שאלות פתוחות", type:"open", q:"הסבר במילים שלך: מה ההבדל בין התכווצות שריר להרפיית שריר?",
+ model:"בהתכווצות השריר מתקצר ומתעבה, מושך את העצם שאליה הוא מחובר — וכך נוצרת תנועה.\nבהרפיה השריר מפסיק להתכווץ, חוזר למצב רפוי ומתארך, ומפסיק למשוך את העצם.\nהשרירים פועלים בזוגות: כשאחד מתכווץ הנגדי מתרפה."},
+
+{t:"שאלות פתוחות", type:"open", q:"הסבר במילים שלך: למה עמוד השדרה הוא עצם מיוחדת?",
+ model:"כי הוא ממלא את שלושת התפקידים יחד.\nהגנה — מקיף את חוט השדרה ומגן עליו.\nתנועה — החוליות מחוברות זו לזו ומאפשרות להתכופף ולהסתובב.\nיציבות — תומך בגוף ומאפשר לעמוד זקוף.\nובנוסף: בין החוליות יש סחוסים שבולמים זעזועים."},
+
+{t:"שאלות פתוחות", type:"open", q:"הסבר במילים שלך: איך צורת העצם קשורה לתפקיד שלה? תן שתי דוגמאות.",
+ model:"הצורה מתאימה לתפקיד.\nעצמות שטוחות — כמו הגולגולת והצלעות — יוצרות מעין מגן סביב איבר, ולכן תפקידן הגנה.\nעצמות גליליות — כמו הזרוע והירך — ארוכות וחזקות, ולכן הן מאפשרות תנועה ונושאות משקל.\nעצמות קטנות, כמו בשורש כף הרגל, מסייעות ביציבות ובהתאמה למשטחים."}
+
+];
+
+/* ============================================================ */
+const $ = id => document.getElementById(id);
+const KEY = "mada-sheled-v1";
+let state = {mode:null, list:[], i:0, answers:[], sel:null, checked:false, tries:0};
+
+/* --- theme --- */
+const savedTheme = safeGet("theme");
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+$("theme").onclick = () => {
+  const dark = matchMedia("(prefers-color-scheme:dark)").matches;
+  const cur = document.documentElement.dataset.theme || (dark ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  safeSet("theme", next);
+};
+
+function safeGet(k){ try { return JSON.parse(localStorage.getItem(KEY)||"{}")[k]; } catch(e){ return undefined; } }
+function safeSet(k,v){ try { const o = JSON.parse(localStorage.getItem(KEY)||"{}"); o[k]=v; localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+
+const TOPICS = [...new Set(BANK.map(q=>q.t))];
+const TCOLOR = {}; TOPICS.forEach((t,i)=>TCOLOR[t] = (i%6)+1);
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ===================== HOME ===================== */
+function renderHome(){
+  $("home").hidden=false; $("quiz").hidden=true; $("result").hidden=true; $("back").hidden=true;
+  $("bartitle").textContent="מבחן תרגול · מדעים";
+
+  const wrong = safeGet("wrong")||[];
+  const last = safeGet("last");
+
+  const modes = [
+    {k:"full", em:"📋", c:4, b:"מבחן מלא", s:`כל ${BANK.length} השאלות, בסדר מעורבב. זה התרגול שהכי דומה למבחן האמיתי.`},
+    {k:"topic", em:"🧩", c:2, b:"לפי נושא", s:"בוחרים נושא אחד ומתרגלים רק אותו. טוב כשמשהו ספציפי לא ברור."},
+    {k:"wrong", em:"🎯", c:1, b:"רק מה שטעיתי", s: wrong.length ? `${wrong.length} שאלות שטעית בהן בפעם הקודמת.` : "עוד לא עשית סבב, אז אין כאן שאלות.", off: !wrong.length},
+    {k:"quick", em:"⚡", c:3, b:"סבב מהיר — 10 שאלות", s:"עשר שאלות אקראיות. כשיש חמש דקות לפני השינה."}
+  ];
+
+  $("modes").innerHTML = modes.map(m=>`
+    <button class="mode" data-m="${m.k}" ${m.off?"disabled":""}>
+      <span class="em" style="background:var(--t${m.c})">${m.em}</span>
+      <span class="tx"><b>${m.b}</b><span>${m.s}</span></span>
+    </button>`).join("");
+
+  $("modes").querySelectorAll("[data-m]").forEach(b=>{
+    b.onclick = ()=> b.dataset.m==="topic" ? pickTopic() : start(b.dataset.m);
+  });
+
+  $("homenote").innerHTML = last
+    ? `בפעם הקודמת: <b>${last.score} מתוך ${last.total}</b> נכונות.`
+    : "החומר נלקח מהסיכום של המורה. אין כאן ציון שנשמר לאף אחד — זה רק בשבילך.";
+}
+
+function pickTopic(){
+  $("home").hidden=true; $("quiz").hidden=true; $("result").hidden=false; $("back").hidden=false;
+  $("bartitle").textContent="בחירת נושא";
+  $("result").innerHTML = `<div class="card"><h2 style="font-size:21px;margin-bottom:6px">על איזה נושא לתרגל?</h2>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 4px">מספר השאלות מופיע ליד כל נושא.</p>
+    <div class="tlist">${TOPICS.map(t=>{
+      const n = BANK.filter(q=>q.t===t).length;
+      return `<button class="titem" data-t="${t}" style="text-align:start">
+        <span class="dot" style="background:var(--c${TCOLOR[t]})"></span>
+        <span class="nm">${t}</span><span class="sc">${n}</span></button>`;}).join("")}</div></div>`;
+  $("result").querySelectorAll("[data-t]").forEach(b=> b.onclick = ()=> start("topic", b.dataset.t));
+}
+
+/* ===================== START ===================== */
+function start(mode, topic){
+  let list;
+  if (mode==="full")  list = shuffle(BANK.map((_,i)=>i));
+  else if (mode==="quick") list = shuffle(BANK.map((_,i)=>i)).slice(0,10);
+  else if (mode==="wrong") list = (safeGet("wrong")||[]).filter(i=>i<BANK.length);
+  else list = BANK.map((_,i)=>i).filter(i=>BANK[i].t===topic);
+
+  if(!list.length){ renderHome(); return; }
+  state = {mode, topic, list, i:0, answers:[], sel:null, checked:false, tries:0};
+  $("home").hidden=true; $("result").hidden=true; $("quiz").hidden=false; $("back").hidden=false;
+  renderQ();
+}
+
+$("back").onclick = ()=>{
+  if(!$("quiz").hidden && state.answers.length){
+    if(!confirmLeave()) return;
+  }
+  renderHome();
+};
+function confirmLeave(){ return true; }
+
+/* ===================== QUESTION ===================== */
+function renderQ(){
+  const q = BANK[state.list[state.i]];
+  state.sel = (q.type==="multi") ? [] : (q.type==="match" ? {} : (q.type==="order" ? [] : null));
+  state.checked=false; state.tries=0;
+  $("bartitle").textContent = q.t;
+  $("bar").style.width = (state.i/state.list.length*100)+"%";
+  $("pnum").textContent = `שאלה ${state.i+1} מתוך ${state.list.length}`;
+  const right = state.answers.filter(a=>a).length;
+  $("pscore").textContent = state.answers.length ? `${right} נכונות` : "";
+  paint(q);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function paint(q){
+  const c = TCOLOR[q.t];
+  let body = `<span class="tag" style="background:var(--t${c});color:var(--c${c})">${q.t}</span>
+              <div class="q">${q.q}</div>${q.sub?`<div class="qsub">${q.sub}</div>`:""}`;
+
+  if (q.type==="mc" || q.type==="multi"){
+    body += `<div class="opts">${q.opts.map((o,i)=>
+      `<button class="opt" data-i="${i}"><span class="mk"></span><span>${o}</span></button>`).join("")}</div>`;
+  }
+  else if (q.type==="tf"){
+    body += `<div class="opts">
+      <button class="opt" data-i="1"><span class="mk"></span><span>נכון</span></button>
+      <button class="opt" data-i="0"><span class="mk"></span><span>לא נכון</span></button></div>`;
+  }
+  else if (q.type==="match"){
+    body += `<div style="margin-top:14px">${q.pairs.map(([name],r)=>
+      `<div class="mrow"><div class="mname">${name}</div><div class="chips">${
+        q.chips.map(ch=>`<button class="chip" data-r="${r}" data-v="${ch}">${ch}</button>`).join("")
+      }</div></div>`).join("")}</div>`;
+  }
+  else if (q.type==="order"){
+    body += `<div class="slots" id="slots">${q.items.map((_,i)=>
+      `<div class="slot" data-s="${i}"><span class="n">${i+1}</span><span class="tx">—</span></div>`).join("")}</div>
+      <div class="chips" id="pool">${shuffle(q.items).map(it=>
+        `<button class="chip" data-it="${it}">${it}</button>`).join("")}</div>`;
+  }
+  else if (q.type==="open"){
+    body += `<textarea class="openbox" id="ob" placeholder="כתוב כאן את התשובה שלך…"></textarea>`;
+  }
+
+  $("qcard").innerHTML = body;
+  wire(q);
+  buttons(q);
+}
+
+function wire(q){
+  if (q.type==="mc" || q.type==="tf"){
+    $("qcard").querySelectorAll(".opt").forEach(b=> b.onclick = ()=>{
+      if(state.checked) return;
+      $("qcard").querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel"); state.sel = +b.dataset.i; buttons(q);
+    });
+  }
+  if (q.type==="multi"){
+    $("qcard").querySelectorAll(".opt").forEach(b=> b.onclick = ()=>{
+      if(state.checked) return;
+      const i = +b.dataset.i;
+      const k = state.sel.indexOf(i);
+      if(k<0) state.sel.push(i); else state.sel.splice(k,1);
+      b.classList.toggle("sel", k<0); buttons(q);
+    });
+  }
+  if (q.type==="match"){
+    $("qcard").querySelectorAll(".chip").forEach(b=> b.onclick = ()=>{
+      if(state.checked) return;
+      const r=b.dataset.r;
+      $("qcard").querySelectorAll(`.chip[data-r="${r}"]`).forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel"); state.sel[r]=b.dataset.v; buttons(q);
+    });
+  }
+  if (q.type==="order"){
+    $("qcard").querySelectorAll("#pool .chip").forEach(b=> b.onclick = ()=>{
+      if(state.checked || state.sel.length>=q.items.length) return;
+      state.sel.push(b.dataset.it); b.style.display="none"; drawSlots(q); buttons(q);
+    });
+    $("qcard").querySelectorAll(".slot").forEach(s=> s.onclick = ()=>{
+      if(state.checked) return;
+      const idx=+s.dataset.s;
+      if(idx>=state.sel.length) return;
+      const [v]=state.sel.splice(idx,1);
+      const chip=[...$("qcard").querySelectorAll("#pool .chip")].find(c=>c.dataset.it===v);
+      if(chip) chip.style.display="";
+      drawSlots(q); buttons(q);
+    });
+  }
+  if (q.type==="open"){ $("ob").oninput = ()=>buttons(q); }
+}
+
+function drawSlots(q){
+  $("qcard").querySelectorAll(".slot").forEach((s,i)=>{
+    const v = state.sel[i];
+    s.classList.toggle("filled", !!v);
+    s.querySelector(".tx").textContent = v || "—";
+  });
+}
+
+function ready(q){
+  if (q.type==="mc"||q.type==="tf") return state.sel!==null;
+  if (q.type==="multi") return state.sel.length>0;
+  if (q.type==="match") return Object.keys(state.sel).length===q.pairs.length;
+  if (q.type==="order") return state.sel.length===q.items.length;
+  if (q.type==="open") return ($("ob")?.value||"").trim().length>0;
+  return false;
+}
+
+function buttons(q){
+  if (state.checked) return;
+  $("qrow").innerHTML = q.type==="open"
+    ? `<button class="btn pri" id="go" ${ready(q)?"":"disabled"}>להשוות לתשובה</button>`
+    : `<button class="btn pri" id="go" ${ready(q)?"":"disabled"}>לבדוק</button>`;
+  const go=$("go"); if(go) go.onclick = ()=>check(q);
+}
+
+/* ===================== CHECK ===================== */
+function check(q){
+  let correct=false;
+
+  if (q.type==="mc"||q.type==="tf"){
+    const right = q.type==="tf" ? (q.a?1:0) : q.a;
+    correct = state.sel===right;
+    $("qcard").querySelectorAll(".opt").forEach(b=>{
+      const i=+b.dataset.i;
+      b.classList.remove("sel");
+      if(i===right){ b.classList.add("ok"); b.querySelector(".mk").textContent="✓"; }
+      else if(i===state.sel){ b.classList.add("no"); b.querySelector(".mk").textContent="✕"; }
+    });
+  }
+  else if (q.type==="multi"){
+    const want=q.a.slice().sort().join(","), got=state.sel.slice().sort().join(",");
+    correct = want===got;
+    $("qcard").querySelectorAll(".opt").forEach(b=>{
+      const i=+b.dataset.i; b.classList.remove("sel");
+      const isRight=q.a.includes(i), picked=state.sel.includes(i);
+      if(isRight){ b.classList.add("ok"); b.querySelector(".mk").textContent="✓"; }
+      else if(picked){ b.classList.add("no"); b.querySelector(".mk").textContent="✕"; }
+    });
+  }
+  else if (q.type==="match"){
+    correct = q.pairs.every((p,r)=> state.sel[r]===p[1]);
+    q.pairs.forEach((p,r)=>{
+      $("qcard").querySelectorAll(`.chip[data-r="${r}"]`).forEach(c=>{
+        c.classList.remove("sel");
+        if(c.dataset.v===p[1]) c.classList.add("ok");
+        else if(c.dataset.v===state.sel[r]) c.classList.add("no");
+      });
+    });
+  }
+  else if (q.type==="order"){
+    correct = q.items.every((it,i)=> state.sel[i]===it);
+    $("qcard").querySelectorAll(".slot").forEach((s,i)=>{
+      s.classList.remove("filled");
+      s.classList.add(state.sel[i]===q.items[i] ? "ok" : "no");
+      if(state.sel[i]!==q.items[i]) s.querySelector(".tx").textContent = q.items[i];
+    });
+  }
+  else if (q.type==="open"){
+    openAnswer(q); return;
+  }
+
+  /* רמז במקום עונש: בטעות ראשונה מחזירים לשאלה עם רמז */
+  if(!correct && state.tries===0 && q.hint && q.type!=="order"){
+    state.tries=1;
+    $("qcard").insertAdjacentHTML("beforeend",
+      `<div class="fb hint"><b>כמעט.</b> ${q.hint}</div>`);
+    $("qrow").innerHTML = `<button class="btn alt" id="again">לנסות שוב</button>`;
+    $("again").onclick = ()=>{ paint(q); };
+    return;
+  }
+
+  state.checked=true;
+  state.answers.push(correct && state.tries===0);
+  if(!correct){ const w=safeGet("wrong")||[]; const id=state.list[state.i]; if(!w.includes(id)) w.push(id); safeSet("wrong",w); }
+  else { const w=(safeGet("wrong")||[]).filter(x=>x!==state.list[state.i]); safeSet("wrong",w); }
+
+  $("qcard").insertAdjacentHTML("beforeend",
+    `<div class="fb ${correct?"good":"bad"}"><b>${correct?(state.tries?"נכון, אחרי הרמז.":"נכון!"):"לא נכון."}</b> ${q.why}</div>`);
+  next();
+}
+
+function openAnswer(q){
+  state.checked=true;
+  $("qcard").insertAdjacentHTML("beforeend",
+    `<div class="ans"><b>תשובה מלאה:</b>${q.model.split("\n").map(l=>`<div>• ${l}</div>`).join("")}</div>
+     <div class="qsub" style="margin-top:14px;margin-bottom:0">השווה למה שכתבת — ואז תסמן אם ידעת.</div>`);
+  $("qrow").innerHTML = `<button class="btn pri" id="knew">ידעתי</button><button class="btn" id="didnt">לא ידעתי</button>`;
+  $("knew").onclick  = ()=>{ state.answers.push(true);  const w=(safeGet("wrong")||[]).filter(x=>x!==state.list[state.i]); safeSet("wrong",w); advance(); };
+  $("didnt").onclick = ()=>{ state.answers.push(false); const w=safeGet("wrong")||[]; const id=state.list[state.i]; if(!w.includes(id)) w.push(id); safeSet("wrong",w); advance(); };
+}
+
+function next(){
+  const last = state.i===state.list.length-1;
+  $("qrow").innerHTML = `<button class="btn pri" id="nx">${last?"לסיום ולסיכום":"לשאלה הבאה"}</button>`;
+  $("nx").onclick = advance;
+}
+function advance(){
+  if(state.i===state.list.length-1){ renderResult(); return; }
+  state.i++; renderQ();
+}
+
+/* ===================== RESULT ===================== */
+function renderResult(){
+  $("quiz").hidden=true; $("result").hidden=false; $("back").hidden=false;
+  $("bartitle").textContent="סיכום";
+  const total=state.answers.length, score=state.answers.filter(a=>a).length;
+  const pct = Math.round(score/total*100);
+  safeSet("last",{score,total,at:new Date().toISOString()});
+
+  /* פילוח לפי נושא */
+  const per={};
+  state.list.forEach((qi,k)=>{ const t=BANK[qi].t; per[t]=per[t]||{n:0,ok:0}; per[t].n++; if(state.answers[k]) per[t].ok++; });
+  const weak = Object.entries(per).filter(([,v])=> v.ok < v.n).map(([t])=>t);
+
+  const head = pct===100 ? "הכול נכון." : pct>=80 ? "כמעט הכול." : pct>=60 ? "חצי הדרך." : "יש על מה לעבוד.";
+
+  $("result").innerHTML = `
+    <div class="card">
+      <div class="score"><div class="big" style="color:var(--${pct>=80?"good":pct>=60?"c3":"bad"})">${score}/${total}</div>
+        <div class="lbl">${head}</div></div>
+
+      <div class="tlist">${Object.entries(per).map(([t,v])=>`
+        <div class="titem">
+          <span class="dot" style="background:var(--${v.ok===v.n?"good":"bad"})"></span>
+          <span class="nm">${t}</span>
+          <span class="sc" style="color:var(--${v.ok===v.n?"good":"bad"})">${v.ok}/${v.n}</span>
+        </div>`).join("")}</div>
+
+      ${weak.length ? `<div class="fb hint" style="margin-top:20px"><b>מה לחזור עליו:</b> ${weak.join(" · ")}.</div>` : ""}
+
+      <div class="row">
+        ${weak.length ? `<button class="btn pri" id="again">לתרגל שוב מה שטעיתי</button>` : ""}
+        <button class="btn" id="home2">למסך הבית</button>
+      </div>
+    </div>
+    <p class="note">התרגול הזה בנוי מהסיכום של המורה, עמודים 22–27.<br>הוא לא מחליף את החוברת והמחברת — הוא בודק מה כבר יושב.</p>`;
+
+  const ag=$("again"); if(ag) ag.onclick=()=>start("wrong");
+  $("home2").onclick=renderHome;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ===================== STUDY — הסיכום של המורה ===================== */
+function bone(nm, shape, sc, txt){
+  return `<div class="bone"><span class="nm">${nm}</span><span class="dt">
+    <i style="background:var(--t${sc});color:var(--c${sc})">${shape}</i>${txt}</span></div>`;
+}
+function sec(em, c, ttl, teaser, inner, open){
+  return `<details class="sec"${open?" open":""}>
+    <summary><span class="em" style="background:var(--t${c})">${em}</span>
+      <span class="tx">${ttl}<small>${teaser}</small></span></summary>
+    <div class="body">${inner}</div></details>`;
+}
+
+function renderStudy(){
+  if ($("study").dataset.done) return;
+  $("study").dataset.done = "1";
+  $("study").innerHTML = `
+  <div class="hero" style="padding:4px 0 16px">
+    <h1 style="font-size:25px">הסיכום של המורה</h1>
+    <p>השלד, השרירים והמפרקים · עמודים 22–27</p>
+  </div>
+
+  ${sec("🦴",1,"מבנה השלד ותפקידיו","שלושה תפקידים: הגנה, תנועה, יציבות", `
+    <p>השלד הוא מערכת העצמות בגוף האדם. הוא מעניק לגוף צורה ותמיכה ומאפשר לנו לנוע.</p>
+    <ul>
+      <li><b>הגנה</b> — העצמות מגינות על איברים פנימיים.</li>
+      <li><b>תנועה</b> — העצמות פועלות יחד עם השרירים והמפרקים.</li>
+      <li><b>יציבות</b> — השלד תומך בגוף, שומר על צורתו ומאפשר לעמוד ולשבת.</li>
+    </ul>`, true)}
+
+  ${sec("🧍",2,"עמוד השדרה","בנוי מחוליות, ובין החוליות — סחוסים", `
+    <p>עמוד השדרה נמצא לאורך הגב, מהצוואר ועד האגן. הוא בנוי מעצמות קטנות הנקראות <b>חוליות</b>.</p>
+    <p>בין החוליות נמצאים <b>סחוסים (דיסקים)</b>, שבולמים זעזועים ומאפשרים גמישות.</p>
+    <ul>
+      <li><b>הגנה</b> — על חוט השדרה, שהוא חלק ממערכת העצבים.</li>
+      <li><b>תנועה</b> — להתכופף, להסתובב ולהניע את הגב.</li>
+      <li><b>יציבות</b> — תומך בגוף ומאפשר לעמוד זקוף.</li>
+    </ul>
+    <div class="key"><b>למה הוא מיוחד:</b> הוא העצם היחידה שעושה את שלושת התפקידים יחד.</div>`)}
+
+  ${sec("🔷",5,"סוגי העצמות — צורה ותפקוד","עשר עצמות, והצורה מסגירה את התפקיד", `
+    ${bone("גולגולת","שטוחה",1,"<b>הגנה.</b> מקיפה את המוח ומגינה עליו מפני פגיעות וחבלות.")}
+    ${bone("זרוע","גלילית",2,"<b>תנועה.</b> מאפשרת להזיז את היד לכיוונים שונים.")}
+    ${bone("אמה","גלילית",2,"<b>תנועה.</b> כיפוף ויישור היד במרפק, וסיבוב כף היד.")}
+    ${bone("צלעות","שטוחה",1,"<b>הגנה.</b> כלוב סביב בית החזה שמגן על הלב והריאות, ומאפשר לבית החזה להתרחב בנשימה.")}
+    ${bone("עמוד השדרה","גלילית ולא אחידה",3,"<b>יציבות, תנועה והגנה.</b> בנוי מחוליות בעלות צורות מורכבות.")}
+    ${bone("אגן","לא אחידה",5,"<b>הגנה ויציבות.</b> מגן על שלפוחית השתן ואיברי הרבייה, ומחבר בין עמוד השדרה לרגליים.")}
+    ${bone("ירך","גלילית",2,"<b>תנועה ויציבות.</b> הליכה, ריצה וקפיצה — ונושאת חלק גדול ממשקל הגוף.")}
+    ${bone("שוק","גלילית",2,"<b>תנועה ויציבות.</b> תומכת במשקל ושומרת על שיווי המשקל.")}
+    ${bone("אצבעות כף היד","גלילית",2,"<b>תנועה.</b> אחיזה, כתיבה ופעולות עדינות.")}
+    ${bone("שורש כף הרגל","קטנות",4,"<b>יציבות ותנועה.</b> מתאימות את כף הרגל למשטחים שונים.")}
+    <div class="key"><b>חשוב לזכור:</b><br>
+      שטוחות ← הגנה על איברים.<br>
+      גליליות ← תנועה.<br>
+      קטנות ← יציבות ותנועה.<br>
+      לא אחידות ← תמיכה והגנה.</div>`)}
+
+  ${sec("🔗",4,"מפרקים","שלושה סוגים — וכל אחד זז אחרת", `
+    <p>מפרק הוא מקום החיבור בין שתי עצמות או יותר. יש מפרקים שמאפשרים תנועה רבה, יש מוגבלים, ויש כאלה שאינם זזים כלל.</p>
+    <h4>מפרק כדורי</h4>
+    <ul><li>מחבר: זרוע–שכמה בכתף, ירך–אגן.</li>
+        <li>מיקום: <b>כתף וירך</b>.</li>
+        <li>תנועה: לכיוונים רבים, כולל סיבוב ותנועה מעגלית.</li></ul>
+    <h4>מפרק ציר</h4>
+    <ul><li>מחבר: במרפק זרוע–אמה, בברך ירך–שוק.</li>
+        <li>מיקום: <b>מרפק וברך</b>.</li>
+        <li>תנועה: כיפוף ויישור, כמו ציר של דלת.</li></ul>
+    <h4>מפרק תפר</h4>
+    <ul><li>מחבר: בין עצמות הגולגולת.</li>
+        <li>מיקום: <b>בגולגולת</b>.</li>
+        <li>תנועה: <b>אין</b> — מבנה קשיח שמגן על המוח.</li></ul>
+    <div class="key"><b>טיפ לזכירה:</b> כדורי — לכל הכיוונים · ציר — כיפוף ויישור · תפר — בלי תנועה.</div>`)}
+
+  ${sec("💪",6,"שרירים","מתכווצים בזוגות, ויש רצוניים ולא רצוניים", `
+    <p>השרירים מחוברים לעצמות באמצעות <b>גידים</b>, ופועלים יחד עם העצמות והמפרקים.</p>
+    <h4>איך הם פועלים</h4>
+    <ul>
+      <li><b>התכווצות</b> — השריר מתקצר ומתעבה, מושך את העצם, ונוצרת תנועה.</li>
+      <li><b>הרפיה</b> — השריר חוזר למצב רפוי, מתארך, ומפסיק למשוך.</li>
+    </ul>
+    <p>השרירים פועלים בדרך כלל <b>בזוגות</b>: כשאחד מתכווץ — הנגדי מתרפה.<br>
+    בכיפוף המרפק: הקדמי מתכווץ והאחורי מתרפה. ביישור — הפעולה מתחלפת.</p>
+    <h4>שריר רצוני</h4>
+    <ul><li>אפשר לשלוט בו באופן מודע.</li>
+        <li>דוגמאות: שרירי הידיים והרגליים.</li></ul>
+    <h4>שריר לא רצוני</h4>
+    <ul><li>פועל אוטומטית, גם בשינה.</li>
+        <li>דוגמאות: שריר הלב ושרירי מערכת העיכול.</li></ul>`)}
+
+  ${sec("⭐",3,"חמשת תפקידי העצמות","שלושה שכבר הכרנו, ושניים שקורים בתוך העצם", `
+    <ul>
+      <li><b>תנועה</b> — יחד עם השרירים והמפרקים.</li>
+      <li><b>תמיכה ויציבות</b> — עמוד השדרה מאפשר לעמוד זקוף.</li>
+      <li><b>הגנה</b> — גולגולת/מוח · צלעות/לב וריאות · עמוד השדרה/חוט השדרה · אגן/איברי האגן.</li>
+      <li><b>ייצור תאי דם</b> — במח העצם האדום.</li>
+      <li><b>מאגר מינרלים</b> — בעיקר סידן וזרחן.</li>
+    </ul>
+    <h4>מה מייצר מח העצם האדום</h4>
+    <ul>
+      <li><b>תאי דם אדומים</b> — מובילים חמצן בגוף.</li>
+      <li><b>תאי דם לבנים</b> — מסייעים בהגנה מפני מחלות.</li>
+      <li><b>טסיות דם</b> — עוצרות דימומים ומקרישות את הדם.</li>
+    </ul>
+    <div class="key"><b>הסידן:</b> מעניק לעצם קשיחות וחוזק. כשהגוף זקוק לסידן — הוא משחרר חלק ממנו מהעצמות אל הדם.</div>`)}
+
+  ${sec("🩹",1,"איך מחלימה עצם שבורה","ארבעה שלבים, בסדר הזה בדיוק", `
+    <ul>
+      <li><b>1. קריש דם</b> — כלי הדם באזור נפגעים, ונוצר קריש סביב השבר.</li>
+      <li><b>2. רקמת חיבור וסחוס</b> — מחברות בהדרגה בין חלקי העצם.</li>
+      <li><b>3. רקמת עצם חדשה</b> — נוצרת באזור השבר ומחברת בין שני החלקים.</li>
+      <li><b>4. התחזקות</b> — העצם ממשיכה להיבנות וחוזרת לצורתה ולחוזקה.</li>
+    </ul>
+    <div class="key"><b>ולמה גבס?</b> הגבס מקבע ומונע תזוזה של חלקי העצם. הוא לא מרפא — הגוף מרפא, והגבס רק מאפשר לו.</div>`)}
+
+  ${sec("❓",2,"שלוש־עשרה שאלות לחזרה","השאלות שהמורה נתנה בסוף הסיכום", `
+    <ol class="qlist">
+      <li>מהם שלושת התפקידים העיקריים של השלד?</li>
+      <li>ממה בנוי עמוד השדרה?</li>
+      <li>על מה מגן עמוד השדרה?</li>
+      <li>מהם סוגי העצמות ומה מאפיין כל צורה?</li>
+      <li>מהו מפרק ומהם שלושת סוגי המפרקים?</li>
+      <li>אילו עצמות מחבר כל סוג מפרק?</li>
+      <li>מה ההבדל בין התכווצות להרפיית שריר?</li>
+      <li>מה ההבדל בין שריר רצוני ללא רצוני? דוגמה לכל אחד.</li>
+      <li>מהם חמשת התפקידים של העצמות?</li>
+      <li>מהו מח העצם האדום ומה הוא מייצר?</li>
+      <li>מדוע העצמות משמשות מאגר של סידן?</li>
+      <li>מהם ארבעת השלבים בהחלמת עצם שבורה?</li>
+      <li>מדוע מקבעים יד שבורה בגבס?</li>
+    </ol>
+    <div class="key">לכל אחת מהשאלות האלה יש תרגול בטאב ״תרגול״.</div>`)}
+
+  <p class="note">המורה ביקשה לחזור גם מהחוברת, מהמחברת ומהסביבה הדיגיטלית,<br>ולצפות בסרטונים. הדף הזה הוא הסיכום בלבד.</p>`;
+}
+
+/* ===================== GAME — מיון מהיר ===================== */
+const GROUPS = {
+  shape: {ask:"איזו צורה יש לעצם?", opts:["שטוחה","גלילית","לא אחידה","קטנות"], cols:2},
+  joint: {ask:"איזה מפרק נמצא כאן?", opts:["כדורי","ציר","תפר"], cols:3},
+  muscle:{ask:"רצוני או לא רצוני?", opts:["רצוני","לא רצוני"], cols:2},
+  guard: {ask:"על מה זה מגן?", opts:["המוח","הלב והריאות","חוט השדרה","איברי האגן"], cols:2},
+  blood: {ask:"מה התפקיד בדם?", opts:["מובילים חמצן","מגינים ממחלות","עוצרות דימום"], cols:2}
+};
+
+const GPOOL = [
+  {g:"shape",  t:"גולגולת",            a:"שטוחה",      w:"שטוחה — ולכן היא מגינה על המוח."},
+  {g:"shape",  t:"צלעות",              a:"שטוחה",      w:"שטוחות — כלוב שמגן על הלב והריאות."},
+  {g:"shape",  t:"עצם הזרוע",          a:"גלילית",     w:"גלילית — עצמות גליליות מאפשרות תנועה."},
+  {g:"shape",  t:"עצמות האמה",         a:"גלילית",     w:"גליליות — מכופפות ומיישרות את היד במרפק."},
+  {g:"shape",  t:"עצם הירך",           a:"גלילית",     w:"גלילית — תנועה, וגם נושאת משקל."},
+  {g:"shape",  t:"עצם השוק",           a:"גלילית",     w:"גלילית — הליכה, ריצה וקפיצה."},
+  {g:"shape",  t:"אצבעות כף היד",      a:"גלילית",     w:"גליליות — אחיזה, כתיבה ופעולות עדינות."},
+  {g:"shape",  t:"האגן",               a:"לא אחידה",   w:"לא אחידה — הגנה ויציבות."},
+  {g:"shape",  t:"שורש כף הרגל",       a:"קטנות",      w:"עצמות קטנות — יציבות ושיווי משקל."},
+
+  {g:"joint",  t:"הכתף",               a:"כדורי",      w:"כדורי — תנועה לכל הכיוונים, כולל סיבוב."},
+  {g:"joint",  t:"מפרק הירך",          a:"כדורי",      w:"כדורי — ירך מול אגן, תנועה מעגלית."},
+  {g:"joint",  t:"המרפק",              a:"ציר",        w:"ציר — כיפוף ויישור בלבד."},
+  {g:"joint",  t:"הברך",               a:"ציר",        w:"ציר — כמו ציר של דלת. לא כדורי!"},
+  {g:"joint",  t:"בין עצמות הגולגולת", a:"תפר",        w:"תפר — אינו מאפשר תנועה כלל."},
+
+  {g:"muscle", t:"שריר הלב",           a:"לא רצוני",   w:"לא רצוני — פועם גם כשישנים."},
+  {g:"muscle", t:"שרירי מערכת העיכול", a:"לא רצוני",   w:"לא רצוניים — פועלים אוטומטית."},
+  {g:"muscle", t:"שרירי הידיים",       a:"רצוני",      w:"רצוניים — אתה מחליט מתי להרים יד."},
+  {g:"muscle", t:"שרירי הרגליים",      a:"רצוני",      w:"רצוניים — בשליטה מודעת."},
+
+  {g:"guard",  t:"הגולגולת",           a:"המוח",        w:"מקיפה את המוח ומגינה עליו."},
+  {g:"guard",  t:"הצלעות",             a:"הלב והריאות", w:"כלוב בית החזה — לב וריאות."},
+  {g:"guard",  t:"עמוד השדרה",         a:"חוט השדרה",   w:"חוט השדרה — חלק ממערכת העצבים."},
+  {g:"guard",  t:"האגן",               a:"איברי האגן",  w:"שלפוחית השתן וחלק מאיברי הרבייה."},
+
+  {g:"blood",  t:"תאי דם אדומים",      a:"מובילים חמצן",  w:"אדומים — חמצן."},
+  {g:"blood",  t:"תאי דם לבנים",       a:"מגינים ממחלות", w:"לבנים — הגנה מפני מחלות."},
+  {g:"blood",  t:"טסיות דם",           a:"עוצרות דימום",  w:"טסיות — עצירת דימום וקרישה."}
+];
+
+const ROUND = 60;              /* שניות בסיבוב */
+let G = null, gtimer = null;
+
+function stopGame(){ if(gtimer){ clearInterval(gtimer); gtimer = null; } G = null; }
+
+function renderGameHome(){
+  stopGame();
+  $("bartitle").textContent = "מיון מהיר";
+  const best = safeGet("best") || 0;
+  $("game").innerHTML = `
+    <div class="hero" style="padding:10px 0 14px">
+      <h1 style="font-size:27px">⚡ מיון מהיר</h1>
+      <p>דקה על השעון. כל כרטיס הוא עצם, מפרק, שריר או רכיב בדם — ואתה שולח אותו לקבוצה הנכונה.</p>
+    </div>
+    <div class="card">
+      <h2 style="font-size:18px;margin-bottom:12px">איך משחקים</h2>
+      <ul style="margin:0;padding-inline-start:20px;line-height:1.85;font-size:15px">
+        <li>תשובה נכונה — <b>10 נקודות</b>.</li>
+        <li><b>רצף</b> של נכונות מוסיף בונוס שגדל בכל פעם.</li>
+        <li>טעות — <b>3 שניות יורדות</b> מהשעון, ומופיעה התשובה הנכונה.</li>
+        <li>אין מה להפסיד: הניקוד לא נשמר לאף אחד.</li>
+      </ul>
+      ${best ? `<div class="fb hint" style="margin-top:18px"><b>השיא שלך:</b> ${best} נקודות.</div>` : ""}
+      <div class="row"><button class="btn pri" id="gstart">מתחילים — ${ROUND} שניות</button></div>
+    </div>
+    <p class="note">המשחק בנוי מאותו חומר של המבחן.<br>הוא מהיר, אז הוא בודק מה כבר יושב בעל־פה.</p>`;
+  $("gstart").onclick = startGame;
+}
+
+function startGame(){
+  G = {left: ROUND*1000, score:0, streak:0, bestStreak:0, ok:0, n:0, cur:null, lock:false, miss:[]};
+  $("bartitle").textContent = "מיון מהיר";
+  $("game").innerHTML = `
+    <div class="gtop">
+      <div><b id="gsc">0</b><span>נקודות</span></div>
+      <div><b id="gok">0/0</b><span>נכונות</span></div>
+      <div><b id="gtm">${ROUND}</b><span>שניות</span></div>
+    </div>
+    <div class="tmr" id="tmr"><i id="tmri" style="width:100%"></i></div>
+    <div class="streak" id="gstreak"></div>
+    <div class="gcard" id="gcard"></div>
+    <div class="buckets" id="gbk"></div>`;
+  nextCard();
+  gtimer = setInterval(tick, 100);
+}
+
+function tick(){
+  if(!G) return;
+  G.left -= 100;
+  if(G.left <= 0){ G.left = 0; paintTimer(); endGame(); return; }
+  paintTimer();
+}
+function paintTimer(){
+  if(!G) return;
+  const i = $("tmri"); if(i) i.style.width = (G.left/(ROUND*1000)*100) + "%";
+  const t = $("gtm");  if(t) t.textContent = Math.ceil(G.left/1000);
+  const b = $("tmr");  if(b) b.classList.toggle("low", G.left <= 10000);
+}
+
+function nextCard(){
+  if(!G) return;
+  let c;
+  do { c = GPOOL[Math.floor(Math.random()*GPOOL.length)]; } while (G.cur && c.t === G.cur.t);
+  G.cur = c; G.lock = false;
+  const gr = GROUPS[c.g];
+  $("gcard").className = "gcard";
+  $("gcard").innerHTML = `<div class="ask">${gr.ask}</div><div class="term">${c.t}</div>`;
+  const bk = $("gbk");
+  bk.className = "buckets c" + gr.cols;
+  bk.innerHTML = shuffle(gr.opts).map(o=>`<button class="bucket" data-o="${o}">${o}</button>`).join("");
+  bk.querySelectorAll(".bucket").forEach(b=> b.onclick = ()=> pick(b, b.dataset.o));
+}
+
+function pick(btn, val){
+  if(!G || G.lock) return;
+  G.lock = true; G.n++;
+  const c = G.cur, good = val === c.a;
+
+  if(good){
+    G.ok++; G.streak++;
+    G.bestStreak = Math.max(G.bestStreak, G.streak);
+    const bonus = Math.min(G.streak - 1, 5) * 2;
+    G.score += 10 + bonus;
+    btn.classList.add("ok");
+    $("gcard").classList.add("hit");
+    $("gstreak").textContent = G.streak >= 3 ? `🔥 רצף ${G.streak} — בונוס +${bonus}` : "";
+  } else {
+    G.streak = 0;
+    G.left = Math.max(0, G.left - 3000);
+    G.miss.push(c);
+    btn.classList.add("no");
+    $("gbk").querySelectorAll(".bucket").forEach(b=>{ if(b.dataset.o === c.a) b.classList.add("ok"); });
+    $("gcard").classList.add("miss");
+    $("gcard").insertAdjacentHTML("beforeend", `<div class="fix">${c.w}</div>`);
+    $("gstreak").textContent = "";
+    paintTimer();
+  }
+
+  $("gsc").textContent = G.score;
+  $("gok").textContent = `${G.ok}/${G.n}`;
+  setTimeout(()=>{ if(G && G.left > 0) nextCard(); }, good ? 380 : 1500);
+}
+
+function endGame(){
+  if(gtimer){ clearInterval(gtimer); gtimer = null; }
+  const g = G; G = null;
+  if(!g) return;
+  const best = safeGet("best") || 0;
+  const record = g.score > best;
+  if(record) safeSet("best", g.score);
+  const pct = g.n ? Math.round(g.ok/g.n*100) : 0;
+  const head = record ? "שיא חדש!" : pct >= 90 ? "כמעט בלי טעויות." : pct >= 70 ? "יפה מאוד." : "יש על מה לעבוד.";
+
+  /* ייחוד הטעויות, כדי שאותה עצם לא תופיע פעמיים */
+  const seen = {}, miss = g.miss.filter(m => seen[m.t] ? false : (seen[m.t] = 1));
+
+  $("bartitle").textContent = "סיכום המשחק";
+  $("game").innerHTML = `
+    <div class="card">
+      <div class="score">
+        <div class="big" style="color:var(--${record?"c1":pct>=70?"good":"c3"})">${g.score}</div>
+        <div class="lbl">${head}</div>
+      </div>
+      <div class="tlist">
+        <div class="titem"><span class="dot" style="background:var(--c2)"></span>
+          <span class="nm">תשובות נכונות</span><span class="sc">${g.ok} מתוך ${g.n}</span></div>
+        <div class="titem"><span class="dot" style="background:var(--c1)"></span>
+          <span class="nm">הרצף הארוך ביותר</span><span class="sc">${g.bestStreak}</span></div>
+        <div class="titem"><span class="dot" style="background:var(--c4)"></span>
+          <span class="nm">השיא שלך</span><span class="sc">${Math.max(best, g.score)}</span></div>
+      </div>
+      ${miss.length ? `<h3 style="font-size:17px;margin:22px 0 10px">מה כדאי לחזור עליו</h3>
+        <div>${miss.map(m =>
+          `<div class="bone"><span class="nm">${m.t}</span><span class="dt"><b>${m.a}</b> — ${m.w}</span></div>`
+        ).join("")}</div>` : `<div class="fb good" style="margin-top:20px"><b>בלי טעות אחת.</b> החומר הזה כבר יושב.</div>`}
+      <div class="row">
+        <button class="btn pri" id="gagain">עוד סיבוב</button>
+        <button class="btn" id="gback">למסך הפתיחה</button>
+      </div>
+    </div>`;
+  $("gagain").onclick = startGame;
+  $("gback").onclick = renderGameHome;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ===================== TABS ===================== */
+function showTab(t){
+  stopGame();
+  $("tabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  $("study").hidden = t !== "study";
+  $("game").hidden  = t !== "game";
+  if(t === "practice"){ renderHome(); }
+  else {
+    $("home").hidden = true; $("quiz").hidden = true; $("result").hidden = true; $("back").hidden = true;
+    if(t === "study"){ renderStudy(); $("bartitle").textContent = "סיכום החומר · עמ׳ 22–27"; }
+    else { renderGameHome(); }
+  }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("tabs").querySelectorAll("button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+renderHome();
+</script>
+</body>
+</html>
