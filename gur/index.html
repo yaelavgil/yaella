@@ -169,6 +169,19 @@ a{color:inherit;text-decoration:none}
    הכול יושב על אותו origin (yaelavgil.github.io), ולכן העמוד הזה
    רשאי לקרוא את ההתקדמות של כל אפליקציה. הוא קורא בלבד — הוא לא
    כותב לאף אפליקציה ולא משנה בה כלום.
+
+   המערך הזה הוא **נתונים טהורים** — אין בו פונקציות, ולכן אפשר
+   להעתיק אותו כמו שהוא ל-subjects.json חיצוני ביום שכל הנושאים
+   יהיו "עולמות" באפליקציה אחת. `reader` הוא שם של קורא מתוך
+   READERS למטה, ו-`key` הוא המפתח ב-localStorage שממנו הוא קורא.
+
+     id         מזהה פנימי
+     em, tone   אימוג׳י, ומספר הגוון (1–6) מערכת הצבע
+     title,sub  מה שגור רואה
+     url        לאן הכרטיס מוביל
+     key        המפתח ב-localStorage שבו יושבת ההתקדמות
+     reader     איזה קורא יודע לפענח את המפתח הזה
+     exam       "YYYY-MM-DD" או null כשאין מבחן קרוב
    ============================================================ */
 const SUBJECTS = [
   {
@@ -177,9 +190,10 @@ const SUBJECTS = [
     title:"מדעים",
     sub:"השלד, השרירים והמפרקים",
     url:"../mada-sheled/",
+    key:"mada-sheled-v1",
+    reader:"mada",
     exam:"2026-12-22",
-    examLabel:"מבדק",
-    read:readMada
+    examLabel:"מבדק"
   },
   {
     id:"english",
@@ -187,9 +201,10 @@ const SUBJECTS = [
     title:"אנגלית",
     sub:"מסע האותיות A→Z",
     url:"../english-ready/",
+    key:"english-ready-v1",
+    reader:"english",
     exam:null,                 /* המבחן של 23.11 עבר. כשיהיה חדש — לכתוב כאן תאריך. */
-    examLabel:"מבחן",
-    read:readEnglish
+    examLabel:"מבחן"
   }
 ];
 
@@ -251,8 +266,8 @@ function whenOf(n, label){
    הגולמיים. שם הסרטון הוא כן/לא בלבד, כי אחוז הצפייה מחושב
    בתוך האפליקציה ואין טעם לנחש אותו כאן.
    ============================================================ */
-function readMada(){
-  const raw = store("mada-sheled-v1");
+function readMada(KEY){
+  const raw = store(KEY);
   if (!raw || !Object.keys(raw).length) return null;
 
   const s = raw.sum;
@@ -311,20 +326,20 @@ function packMada(stages, wins, spins){
    ============================================================ */
 const ALPHA = "abcdefghijklmnopqrstuvwxyz";
 
-function readEnglish(){
+function readEnglish(KEY){
   let p = null;
 
   /* הילד האחרון שהתרגל כאן */
-  const last = store("english-ready-v1:last");
-  if (last && last.id) p = store("english-ready-v1:" + last.id);
+  const last = store(KEY + ":last");
+  if (last && last.id) p = store(KEY + ":" + last.id);
 
   /* בלי קישור הורה — ההתקדמות יושבת במפתח הראשי */
-  if (!p) p = store("english-ready-v1");
+  if (!p) p = store(KEY);
 
   /* ואם יש בדיוק ילד אחד שמור, זה הוא */
   if (!p){
     try {
-      const pre = "english-ready-v1:";
+      const pre = KEY + ":";
       const ids = Object.keys(localStorage)
         .filter(k => k.startsWith(pre) && !/:(last|orphan|sfx|pdash)$/.test(k));
       if (ids.length === 1) p = store(ids[0]);
@@ -366,6 +381,9 @@ function readEnglish(){
 
   return {pct, line, next, extra, started:true, stages:null};
 }
+
+/* הקוראים, לפי שם. מקצוע חדש מוסיף כאן קורא אחד ושורה ב-SUBJECTS. */
+const READERS = { mada: readMada, english: readEnglish };
 
 /* ============================================================
    ציור הכרטיסים
@@ -411,7 +429,7 @@ function render(){
      קודם מי שיש לו מבחן קרוב, ואחר כך כל השאר. */
   const rows = SUBJECTS.map(s => {
     let pr = null;
-    try { pr = s.read(); } catch(e){ pr = null; }
+    try { const fn = READERS[s.reader]; if (fn) pr = fn(s.key); } catch(e){ pr = null; }
     const n = daysTo(s.exam);
     return {s, pr, n, w:whenOf(n, s.examLabel)};
   });
@@ -449,14 +467,12 @@ function render(){
    מכשיר. כאן שומרים הכול לקובץ אחד, ומשם אפשר להחזיר.
    הקריאה היא קריאה בלבד; השחזור כותב רק אחרי אישור מפורש.
    ============================================================ */
-const BK_KEYS = [
-  /^mada-sheled-v1$/,
-  /^english-ready-v1$/,
-  /^english-ready-v1:/,
-  /^english-ready-(sfx|pdash)$/,
-  /^gur-home-theme$/
-];
-const backupable = k => BK_KEYS.some(re => re.test(k));
+/* נגזר מ-SUBJECTS: המפתח של כל מקצוע, וכל מה שתלוי בו (למשל
+   english-ready-v1:<מזהה ילד>). מקצוע חדש נכנס לגיבוי מעצמו. */
+const BK_EXTRA = [/^english-ready-(sfx|pdash)$/, /^gur-home-theme$/];
+const backupable = k =>
+  SUBJECTS.some(s => k === s.key || k.startsWith(s.key + ":")) ||
+  BK_EXTRA.some(re => re.test(k));
 
 function collect(){
   const out = {};
@@ -468,18 +484,22 @@ function collect(){
 function describe(data){
   const bits = [];
   try{
-    const eKey = Object.keys(data).find(k => /^english-ready-v1(:|$)/.test(k) && !/:(last|orphan)$/.test(k));
-    if (eKey){
-      const p = JSON.parse(data[eKey]) || {};
-      const n = +((p.jour||{}).n) || 0, d = (p.days||[]).length, w = (p.wins||[]).length;
-      bits.push(`אנגלית: ${n===1?"כוכב אחד":`${n} כוכבים`} · ${d===1?"יום תרגול אחד":`${d} ימי תרגול`}${
-        w ? ` · ${w===1?"פרס אחד":`${w} פרסים`}` : ""}`);
-    }
-    if (data["mada-sheled-v1"]){
-      const m = JSON.parse(data["mada-sheled-v1"]) || {};
-      const q = (m.qseen||[]).length, s = (m.secs||[]).length;
-      if (q || s || m.vdone) bits.push(`מדעים: ${q} שאלות · ${s} מקטעים`);
-    }
+    SUBJECTS.forEach(sub => {
+      if (sub.reader === "english"){
+        const eKey = Object.keys(data).find(k =>
+          (k === sub.key || k.startsWith(sub.key + ":")) && !/:(last|orphan)$/.test(k));
+        if (!eKey) return;
+        const p = JSON.parse(data[eKey]) || {};
+        const n = +((p.jour||{}).n) || 0, d = (p.days||[]).length, w = (p.wins||[]).length;
+        bits.push(`${sub.title}: ${n===1?"כוכב אחד":`${n} כוכבים`} · ${
+          d===1?"יום תרגול אחד":`${d} ימי תרגול`}${w ? ` · ${w===1?"פרס אחד":`${w} פרסים`}` : ""}`);
+      }
+      if (sub.reader === "mada" && data[sub.key]){
+        const m = JSON.parse(data[sub.key]) || {};
+        const q = (m.qseen||[]).length, s = (m.secs||[]).length;
+        if (q || s || m.vdone) bits.push(`${sub.title}: ${q} שאלות · ${s} מקטעים`);
+      }
+    });
   }catch(e){}
   return bits;
 }
