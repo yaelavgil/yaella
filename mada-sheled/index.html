@@ -300,57 +300,95 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ---------- the world map: a path you walk, not a list ----------
    הגיאומטריה כולה רצה ב-LTR בתוך המפה. אחרת כל left/rotate היה
    מתהפך מול שאר הדף, והשביל היה מצייר את עצמו הפוך. */
-.world{position:relative;direction:ltr;margin:0 -4px;border-radius:26px;overflow:hidden;
-  border:1px solid var(--line);background:var(--surface)}
-.world>*{direction:rtl}
-.wsky{position:absolute;inset:0;z-index:0;pointer-events:none}
-.world[data-bg="learn"] .wsky{background:
-  radial-gradient(130% 70% at 50% 0%, var(--t2) 0%, transparent 62%),
-  radial-gradient(90% 55% at 12% 100%, var(--t4) 0%, transparent 60%)}
-.world[data-bg="drill"] .wsky{background:
-  radial-gradient(130% 70% at 50% 0%, var(--t1) 0%, transparent 62%),
-  radial-gradient(90% 55% at 88% 100%, var(--t3) 0%, transparent 60%)}
-.world[data-bg="exam"] .wsky{background:
-  radial-gradient(130% 70% at 50% 0%, var(--t3) 0%, transparent 62%),
-  radial-gradient(90% 55% at 12% 100%, var(--t2) 0%, transparent 60%)}
-.wart{position:absolute;font-size:26px;opacity:.26;z-index:0;pointer-events:none;
-  animation:wfloat 7s ease-in-out infinite}
-.wart:nth-of-type(2){animation-delay:-2.3s}
-.wart:nth-of-type(3){animation-delay:-4.6s;font-size:20px}
-.wart:nth-of-type(4){animation-delay:-1.1s;font-size:22px}
-@keyframes wfloat{50%{transform:translateY(-11px) rotate(5deg)}}
-.wtrail{position:relative;z-index:1}
-.wpath{position:absolute;inset:0;width:100%;z-index:0;pointer-events:none}
-.wphase{position:absolute;inset-inline:14px;display:flex;align-items:center;gap:10px;z-index:2;
+.world{position:relative;max-width:460px;margin:0 auto;border-radius:26px;overflow:hidden;
+  border:1px solid var(--line);background:var(--bodybg);padding-bottom:6px}
+
+/* --- בתוך הגוף: רקע חמים, וכדוריות דם שנעות בזרם --- */
+:root{--bodybg:#F6DED6; --bone:#FFFFFF; --boneline:#9A7B62; --plasma:#EFC3B8}
+:root[data-theme="dark"]{--bodybg:#211320; --bone:#F3EADA; --boneline:#8A6F58; --plasma:#3E1F2C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bodybg:#211320; --bone:#F3EADA; --boneline:#8A6F58; --plasma:#3E1F2C}}
+.wsky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(120% 60% at 50% -10%, var(--plasma) 0%, transparent 70%),
+             radial-gradient(90% 50% at 100% 100%, var(--plasma) 0%, transparent 65%)}
+.cell{position:absolute;border-radius:50%;will-change:transform;
+  animation:drift linear infinite}
+.cell.red{background:radial-gradient(circle at 50% 50%, #C4453C 0 26%, #E06A5C 34%, #D4544A 72%, #B23A33 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.cell.white{background:radial-gradient(circle at 42% 38%, #FFFFFF 0 48%, #E8EAF2 100%);
+  box-shadow:inset 0 0 0 1px rgba(90,100,140,.18)}
+.cell.plt{background:#E8B4A8;border-radius:40%}
+@keyframes drift{
+  0%  {transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+  8%  {opacity:.75}
+  88% {opacity:.75}
+  50% {transform:translate3d(16px,-430px,0) rotate(180deg)}
+  100%{transform:translate3d(0,-860px,0) rotate(360deg);opacity:0}
+}
+.wpan{position:relative;z-index:1;padding:12px 10px 4px}
+.wphase{display:flex;align-items:center;gap:10px;
   background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:9px 13px;
-  box-shadow:0 2px 0 var(--shadow)}
+  box-shadow:0 2px 0 var(--shadow);margin-bottom:10px}
 .wphase.done{border-color:var(--good);background:var(--goodbg)}
 .wp-em{font-size:20px;line-height:1;flex:none}
 .wp-tx{flex:1;min-width:0}
 .wp-tx b{display:block;font-family:var(--f-display);font-size:16px}
 .wp-tx>span{display:block;font-size:12px;color:var(--muted)}
 .wp-n{font-size:17px;color:var(--good);font-weight:700;flex:none}
-.wnode{position:absolute;transform:translateX(-50%);display:grid;justify-items:center;gap:4px;
-  width:104px;background:none;z-index:2}
-.wdot{width:56px;height:56px;border-radius:19px;display:grid;place-items:center;font-size:27px;
-  background:var(--bg);border:3px solid var(--line);box-shadow:0 4px 0 var(--shadow);
+
+/* --- השלד: האיור הוא המפה, ועוברים עליו מלמעלה למטה --- */
+.wbody{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:200/430}
+.wskel{position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  filter:drop-shadow(0 3px 5px rgba(80,40,30,.18))}
+.wskel .bn{fill:var(--bone);stroke:var(--boneline);stroke-width:2.2;
+  stroke-linejoin:round;stroke-linecap:round}
+.wskel .ln{fill:none;stroke:var(--boneline);stroke-width:2.6;stroke-linecap:round}
+.wskel .sock{fill:var(--boneline);opacity:.55}
+.wnode{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px;
+  width:86px;background:none;z-index:2}
+.wdot{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;font-size:24px;
+  background:var(--surface);border:3px solid var(--line);box-shadow:0 4px 0 var(--shadow);
   transition:.18s var(--ease)}
 .wnode.done .wdot{background:var(--goodbg);border-color:var(--good)}
-.wnode.open .wdot{background:var(--surface);border-color:var(--c2);
-  box-shadow:0 4px 0 var(--shadow),0 0 0 4px var(--t2)}
-.wnode.lock{opacity:.45}
-.wnode.lock .wdot{box-shadow:none}
-.wnode:active:not([disabled]) .wdot{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.wnode.open .wdot{border-color:var(--c2);box-shadow:0 4px 0 var(--shadow),0 0 0 4px var(--t2)}
+.wnode.open .wdot{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.wnode.lock{opacity:.5}
+.wnode.lock .wdot{box-shadow:none;animation:none}
+.wnode:active:not([disabled]) .wdot{transform:translateY(3px) scale(1);box-shadow:0 1px 0 var(--shadow)}
 .wnode.wheel.open .wdot{border-color:var(--c3);background:var(--t3);
-  box-shadow:0 4px 0 var(--shadow),0 0 0 4px var(--t3);animation:jbob 1.4s ease-in-out infinite}
-.wnm{font-family:var(--f-display);font-weight:600;font-size:12.5px;color:var(--ink);
-  line-height:1.25;text-align:center;direction:rtl}
+  box-shadow:0 4px 0 var(--shadow),0 0 0 4px var(--t3)}
+.wnm{font-family:var(--f-display);font-weight:600;font-size:11.5px;color:var(--ink);
+  line-height:1.2;text-align:center;direction:rtl;
+  background:var(--surface);border-radius:9px;padding:2px 7px;
+  box-shadow:0 1px 0 var(--shadow)}
 .wnode.lock .wnm{color:var(--muted)}
-.wat{font-size:11px;color:var(--c2);font-weight:700;direction:ltr}
-.wtick{position:absolute;top:-5px;inset-inline-end:16px;width:21px;height:21px;border-radius:50%;
-  background:var(--good);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:700;
+.wat{font-size:10.5px;color:var(--c2);font-weight:700;direction:ltr}
+.wtick{position:absolute;top:-6px;inset-inline-end:11px;width:20px;height:20px;border-radius:50%;
+  background:var(--good);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:700;
   border:2.5px solid var(--surface);z-index:3}
-@media (prefers-reduced-motion:reduce){.wart,.wnode.wheel.open .wdot{animation:none}}
+/* שורת צמתים לשלבים שאינם השלד */
+.wrow{display:flex;justify-content:center;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:4px 0 10px}
+.wrow .wnode{position:static;transform:none}
+.wrow .wnode:active:not([disabled]) .wdot{transform:translateY(3px)}
+/* המעבר בין שלבים — נוסעים פנימה */
+.wpan{animation:slidein .42s var(--ease) both}
+@keyframes slidein{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){
+  .cell,.wnode.open .wdot{animation:none}
+  .wpan{animation:none}
+}
+
+/* ---------- the event that opens a region ---------- */
+.evcard{display:flex;align-items:flex-start;gap:11px;margin:-4px -4px 18px;padding:13px 14px;
+  border-radius:17px;background:var(--plasma);border:1.5px solid var(--boneline);
+  animation:evin .45s var(--ease) both}
+.evem{font-size:27px;line-height:1.1;flex:none;animation:evbob 3s ease-in-out infinite}
+.evtx{flex:1;min-width:0}
+.evtx b{display:block;font-family:var(--f-display);font-size:16px;line-height:1.3;margin-bottom:3px}
+.evtx>span{display:block;font-size:13.5px;line-height:1.5;color:var(--ink);opacity:.92}
+@keyframes evin{from{opacity:0;transform:translateY(-10px)}}
+@keyframes evbob{50%{transform:translateY(-4px) rotate(-7deg)}}
+@media (prefers-reduced-motion:reduce){.evcard,.evem{animation:none}}
 
 /* ---------- video ---------- */
 .vstage{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 4px 0 var(--shadow);
@@ -475,7 +513,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <p>שלושה שלבים · גלגל פרסים בסוף כל אחד</p>
     </div>
     <div id="mapmeter"></div>
-    <div class="world" id="world" data-bg="learn"></div>
+    <div class="world" id="world"></div>
     <p class="note" id="mapnote"></p>
     <div id="mapnext"></div>
   </section>
@@ -763,15 +801,18 @@ function safeSet(k,v){ try { const o = JSON.parse(localStorage.getItem(KEY)||"{}
 /* ---- איפוס בקישור: ?reset=1 ----
    ההתקדמות יושבת ב-localStorage של המכשיר שעליו פתחו, ולכן אי אפשר לאפס
    אותה מרחוק. זה הקיצור: פותחים את הכתובת הזו על המכשיר עצמו, וזהו.
-   הפרסים וערכת הצבע נשמרים, והפרמטר נמחק מהכתובת כדי שרענון לא יאפס שוב. */
+   הפרסים וערכת הצבע נשמרים, והפרמטר נמחק מהכתובת כדי שרענון לא יאפס שוב.
+   ונשמר גם "kid" — הקישור לילד שבענן. בלעדיו האיפוס היה מנתק את הדיווח
+   להורה, ודף ההורה היה ממשיך להציג לנצח את המצב שלפני האיפוס. */
 let WAS_RESET = false;
 (function(){
   try{
     if (!/[?&]reset=1\b/.test(location.search)) return;
-    const keep = safeGet("prizes"), th = safeGet("theme");
+    const keep = safeGet("prizes"), th = safeGet("theme"), kid = safeGet("kid");
     localStorage.removeItem(KEY);
     if (keep) safeSet("prizes", keep);
     if (th) safeSet("theme", th);
+    if (kid) safeSet("kid", kid);
     history.replaceState(null, "", location.pathname);
     WAS_RESET = true;
   }catch(e){}
@@ -817,13 +858,27 @@ const QUEST = {
    האזורים הם לא קישוט: כל אזור הוא בדיוק נושא מהמבדק, ולכן
    "לנקות אזור" פירושו לשלוט בחלק אמיתי של החומר.
    ============================================================ */
+/* ev = מה קורה לך כשאתה מגיע לאזור. השאלה נולדת מהאירוע ולא מרשימה.
+   כל אירוע נשען רק על מה שכתוב בסיכום של המורה — שום עובדה חדשה. */
 const REGIONS = [
-  {em:"💀", nm:"הגולגולת",       sub:"הקסדה של המוח · עצם שטוחה ומפרק תפר"},
-  {em:"🧍", nm:"עמוד השדרה",     sub:"חוליות, סחוסים וחוט השדרה"},
-  {em:"🫁", nm:"בית החזה",       sub:"הצלעות, ושרירים שלא שולטים בהם"},
-  {em:"💪", nm:"הזרועות",        sub:"מפרק כדורי, גידים והתכווצות"},
-  {em:"🦿", nm:"האגן והרגליים",  sub:"מפרק ציר ונשיאת משקל"},
-  {em:"🩸", nm:"בתוך העצם",      sub:"מח עצם, סידן והחלמת שבר"}
+  {em:"💀", nm:"הגולגולת",       sub:"הקסדה של המוח · עצם שטוחה ומפרק תפר",
+   evEm:"⚽", ev:"כדור עף ופגע לך בראש.",
+   evWhy:"כאב — אבל המוח בפנים לא זז. נבדוק איזו עצם עשתה את העבודה, ולמה דווקא היא."},
+  {em:"🧍", nm:"עמוד השדרה",     sub:"חוליות, סחוסים וחוט השדרה",
+   evEm:"🎒", ev:"התיק כבד היום, והגב מרגיש כל מדרגה.",
+   evWhy:"הגב שלך הוא לא עצם אחת אלא שרשרת — ובין כל שתי חוליות יש בולם זעזועים."},
+  {em:"🫁", nm:"בית החזה",       sub:"הצלעות, ושרירים שלא שולטים בהם",
+   evEm:"🏃", ev:"רצת מהר, והלב דופק חזק.",
+   evWhy:"לא ביקשת ממנו לדפוק. יש שרירים שעובדים בלעדיך — ויש עצמות ששומרות עליהם."},
+  {em:"💪", nm:"הזרועות",        sub:"מפרק כדורי, גידים והתכווצות",
+   evEm:"🪣", ev:"הרמת דלי מים כבד.",
+   evWhy:"היד התכופפה, שריר אחד התקצר והשני נמתח. נראה איך הם עושים את זה בזוג."},
+  {em:"🦿", nm:"האגן והרגליים",  sub:"מפרק ציר ונשיאת משקל",
+   evEm:"🧗", ev:"קפצת מהסלע ונחתת על שתי הרגליים.",
+   evWhy:"כל המשקל שלך עבר דרך האגן והירכיים — והברך נכפפה לכיוון אחד בלבד."},
+  {em:"🩸", nm:"בתוך העצם",      sub:"מח עצם, סידן והחלמת שבר",
+   evEm:"🦠", ev:"וירוס נכנס לדם — ומח העצם שולח את הצבא הלבן.",
+   evWhy:"בתוך העצם יש מפעל. הוא מייצר את תאי הדם, שומר את הסידן, ובונה מחדש עצם שנשברה."}
 ];
 /* האזור של כל שאלה, לפי מקומה ב-BANK */
 const QREGION = [0,0,1,1,1,1,0,0,3,2,4,4,3,3,4,0,4,3,3,3,3,2,2,2,5,5,5,5,5,5,5,5,3,1,0];
@@ -961,11 +1016,6 @@ function drawJourney(){
    הצמתים אינם תפריט: כל צומת הוא חתיכת חומר אמיתית, והוא נפתח
    רק כשמה שלפניו נוקה. זה מה שהופך רשימה למסע.
    ============================================================ */
-const WART = {
-  learn: ["📖","✨","🔬","💡"],
-  drill: ["🦴","🫀","💪","✨"],
-  exam : ["🏆","⭐","🎯","✨"]
-};
 function worldNodes(){
   const out = [];
   PHASES.forEach((p,pi) => {
@@ -978,7 +1028,7 @@ function worldNodes(){
     phStages(p).forEach(s => {
       if (s.id === "practice"){
         const can = ok;
-        REGIONS.forEach((R,r) => out.push({kind:"node",
+        REGIONS.forEach((R,r) => out.push({kind:"node", region:r,
           em:R.em, nm:R.nm, done:regionDone(r), open:can && regionOpen(r),
           at:regionAt(r), of:regionQs(r).length,
           go:() => { CURTAB = "practice"; start("region", r); }}));
@@ -996,57 +1046,108 @@ function worldNodes(){
   return out;
 }
 
+/* ---- האיור: שלד ידידותי, מצויר כאן ולא נטען מאף מקום ----
+   העצמות הן קווים עבים עם קצוות מעוגלים, מצוירים פעמיים:
+   מתאר כהה ומעליו מילוי בהיר. ככה מקבלים עצם עם קו מתאר
+   בלי לצייר שני צדדים לכל עצם. */
+const SKULL = "M100 13 C 73 13 64 33 64 46 C 64 57 70 62 75 64 L75 70 C 75 75 81 78 88 78 L112 78 "
+            + "C 119 78 125 75 125 70 L125 64 C 130 62 136 57 136 46 C 136 33 127 13 100 13 Z";
+const PELVIS = "M73 192 C 68 228 85 246 100 246 C 115 246 132 228 127 192 "
+             + "C 119 204 81 204 73 192 Z";
+const BONES = [
+  "M100 70 V94",                            /* צוואר */
+  "M100 94 C 78 92 68 95 61 101",           /* בריח שמאל */
+  "M100 94 C 122 92 132 95 139 101",        /* בריח ימין */
+  "M100 98 V198",                           /* עמוד השדרה */
+  "M61 101 L51 167", "M51 172 L45 236",     /* זרוע שמאל */
+  "M139 101 L149 167", "M149 172 L155 236", /* זרוע ימין */
+  "M83 242 L77 316", "M77 322 L73 394",     /* רגל שמאל */
+  "M117 242 L123 316", "M123 322 L127 394"  /* רגל ימין */
+];
+const RIBS = (() => {
+  const out = [];
+  for (let i = 0; i < 5; i++){
+    const y = 106 + i*13, w = 30 + i*5 - (i > 2 ? (i-2)*8 : 0), h = 15;
+    out.push(`M100 ${y} C ${100-w} ${y-1} ${100-w-3} ${y+h-4} ${100-w*0.5} ${y+h}`);
+    out.push(`M100 ${y} C ${100+w} ${y-1} ${100+w+3} ${y+h-4} ${100+w*0.5} ${y+h}`);
+  }
+  return out;
+})();
+function bodyArt(){
+  const pass = (color, bw, rw) =>
+    `<g fill="none" stroke="${color}" stroke-linecap="round">
+      ${BONES.map(d => `<path d="${d}" stroke-width="${bw}"/>`).join("")}
+      ${RIBS.map(d  => `<path d="${d}" stroke-width="${rw}"/>`).join("")}</g>`;
+  return `<svg class="wskel" viewBox="0 0 200 430" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    ${pass("var(--boneline)", 13, 8)}
+    ${pass("var(--bone)", 9, 4.6)}
+    <path class="bn" d="${PELVIS}"/>
+    <ellipse class="bn" cx="45" cy="243" rx="8" ry="10"/>
+    <ellipse class="bn" cx="155" cy="243" rx="8" ry="10"/>
+    <path class="bn" d="M73 392 C 58 392 54 402 54 408 L86 408 C 89 400 84 392 77 392 Z"/>
+    <path class="bn" d="M127 392 C 142 392 146 402 146 408 L114 408 C 111 400 116 392 123 392 Z"/>
+    <path class="bn" d="${SKULL}"/>
+    <ellipse class="sock" cx="88" cy="45" rx="7" ry="8.5"/>
+    <ellipse class="sock" cx="112" cy="45" rx="7" ry="8.5"/>
+    <path class="sock" d="M100 52 L95 62 L105 62 Z"/>
+    <path class="ln" d="M80 70 H120" stroke-width="1.8" stroke="var(--boneline)"/>
+  </svg>`;
+}
+
+/* ---- כדוריות דם בזרם. transform ו-opacity בלבד, בלי layout ---- */
+const CELLS = [[6,20,"red",15,23],[23,62,"white",19,31],[80,14,"red",13,27],[90,48,"red",17,20],
+  [14,40,"plt",9,35],[68,82,"white",20,25],[33,28,"red",12,29],[94,88,"red",14,22],
+  [46,108,"white",18,33],[4,70,"red",16,26],[73,36,"plt",8,30],[57,124,"red",15,24],
+  [12,96,"red",13,28],[86,116,"red",16,21],[38,140,"white",17,34],[64,58,"red",11,32],
+  [28,150,"red",14,27],[95,132,"plt",9,36],[52,18,"red",12,25],[8,134,"white",16,30]];
+const bloodArt = () => CELLS.map(([x,y,k,sz,dur],i) =>
+  `<i class="cell ${k}" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;
+     animation-duration:${dur}s;animation-delay:-${(i*2.9).toFixed(1)}s"></i>`).join("");
+
+/* ---- מיקומי הצמתים על השלד, באחוזים: מהראש למטה ---- */
+const SPOT = [[74,7],[25,23],[76,33],[19,46],[76,57],[22,77]];
+
+function nodeHTML(it, idx, style){
+  const st = it.done ? "done" : it.open ? "open" : "lock";
+  const show = it.open || it.done;
+  const prog = (!it.done && it.open && it.of > 1)
+    ? `<span class="wat">${it.pc ? it.at + "%" : it.at + "/" + it.of}</span>` : "";
+  return `<button class="wnode ${st}${it.wheel?" wheel":""}" data-i="${idx}" style="${style||""}"
+      ${show?"":"disabled"} aria-label="${it.nm}${it.done?" — הושלם":it.open?"":" — נעול"}">
+      <span class="wdot">${show?it.em:"🔒"}</span>
+      ${it.done?'<span class="wtick">✓</span>':""}
+      <span class="wnm">${it.nm}</span>${prog}</button>`;
+}
+
 function renderWorld(){
   const items = worldNodes();
-  const COL = [20, 50, 80, 50];            /* השביל מתפתל: שמאל · מרכז · ימין · מרכז */
-  const DOT = 56, STEP = 98, HEAD = 64;
-  const pts = [];                           /* נקודות השביל, בסדר */
-  let y = 12, k = 0, html = "", run = true, donePts = [];
-
-  items.forEach((it,idx) => {
+  let html = "", pan = null, idx = -1;
+  const panels = [];
+  items.forEach(it => {
+    idx++;
     if (it.kind === "head"){
-      if (idx) y += 18;
-      html += `<div class="wphase${it.done?" done":""}" style="top:${y}px">
-        <span class="wp-em">${it.open?it.em:"🔒"}</span>
-        <span class="wp-tx"><b>${it.nm}</b><span>${it.sub}</span></span>
-        <span class="wp-n">${it.done?"✓":""}</span></div>`;
-      y += HEAD; k = 0;
+      pan = {head:it, body:[], row:[]};
+      panels.push(pan);
       return;
     }
-    const x = COL[k++ % 4], cy = y + DOT/2;
-    pts.push([x, cy]);
-    if (run && it.done) donePts.push([x, cy]); else run = false;
-
-    const st = it.done ? "done" : it.open ? "open" : "lock";
-    const show = it.open || it.done;
-    const prog = (!it.done && it.open && it.of > 1)
-      ? `<span class="wat">${it.pc ? it.at + "%" : it.at + "/" + it.of}</span>` : "";
-    html += `<button class="wnode ${st}${it.wheel?" wheel":""}" data-i="${idx}"
-        style="left:${x}%;top:${y}px" ${show?"":"disabled"}
-        aria-label="${it.nm}${it.done?" — הושלם":it.open?"":" — נעול"}">
-        <span class="wdot">${show?it.em:"🔒"}</span>
-        ${it.done?'<span class="wtick">✓</span>':""}
-        <span class="wnm">${it.nm}</span>${prog}</button>`;
-    y += STEP;
+    (it.region != null ? pan.body : pan.row).push([it, idx]);
   });
 
-  const H = y + 10;
-  const poly = a => a.map(p => p.join(",")).join(" ");
-  const ph = curPhase();
-  const art = (WART[ph.id]||[]).map((e,i) =>
-    `<span class="wart" style="left:${[6,82,74,12][i]}%;top:${[9,21,68,80][i]}%">${e}</span>`).join("");
+  panels.forEach(p => {
+    const h = p.head;
+    html += `<section class="wpan">
+      <div class="wphase${h.done?" done":""}">
+        <span class="wp-em">${h.open?h.em:"🔒"}</span>
+        <span class="wp-tx"><b>${h.nm}</b><span>${h.sub}</span></span>
+        <span class="wp-n">${h.done?"✓":""}</span></div>
+      ${p.body.length ? `<div class="wbody">${bodyArt()}
+         ${p.body.map(([it,i]) => nodeHTML(it, i,
+            `left:${SPOT[it.region][0]}%;top:${SPOT[it.region][1]}%`)).join("")}</div>` : ""}
+      <div class="wrow">${p.row.map(([it,i]) => nodeHTML(it, i)).join("")}</div>
+    </section>`;
+  });
 
-  $("world").innerHTML = `
-    <div class="wsky"></div>${art}
-    <div class="wtrail" style="height:${H}px;position:relative">
-      <svg class="wpath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" height="${H}" aria-hidden="true">
-        <polyline points="${poly(pts)}" fill="none" stroke="var(--line)" stroke-width="4"
-          stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 9" vector-effect="non-scaling-stroke"/>
-        ${donePts.length > 1 ? `<polyline points="${poly(donePts)}" fill="none" stroke="var(--good)"
-          stroke-width="4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>` : ""}
-      </svg>${html}
-    </div>`;
-  $("world").dataset.bg = ph.id;
+  $("world").innerHTML = `<div class="wsky">${bloodArt()}</div>${html}`;
   $("world").querySelectorAll("[data-i]").forEach(b =>
     b.onclick = () => { const n = items[+b.dataset.i]; if (n && n.go) n.go(); });
 }
@@ -1387,6 +1488,13 @@ function renderQ(){
   const right = state.answers.filter(a=>a).length;
   $("pscore").textContent = state.answers.length ? `${right} נכונות` : "";
   paint(q);
+  /* נכנסים לאזור חדש בגוף — קודם קורה משהו, ורק אז נשאלת השאלה */
+  if (state.mode === "region" && state.i === 0 && !state.exam){
+    const R = REGIONS[state.region];
+    if (R && R.ev) $("qcard").insertAdjacentHTML("afterbegin",
+      `<div class="evcard"><span class="evem">${R.evEm}</span>
+        <div class="evtx"><b>${R.ev}</b><span>${R.evWhy}</span></div></div>`);
+  }
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -2569,6 +2677,118 @@ function showTab(t){
   drawJourney(); drawSkip(t);
   window.scrollTo({top:0, behavior:"smooth"});
 }
+
+/* ============================================================
+   הענן — כדי שההתקדמות תיראה גם אצל ההורה
+   ============================================================
+   כל מה שלמעלה ממשיך לעבוד בדיוק כמו קודם, גם בלי רשת ובלי חשבון.
+   הבלוק הזה הוא תוספת בלבד: הוא לוקח את אותה תמונת מצב שכבר נכתבת
+   ל-localStorage ("sum") ושולח עותק שלה למסמך של הילד ב-Firestore,
+   לשדה subjects["mada-sheled"].
+
+   שלושה דברים ששווה לדעת לפני שנוגעים כאן:
+
+   ① לא נוגעים ב-progress. זה השדה של אנגלית, והיא כותבת אותו שלם
+     בכל שמירה. לכן כל מקצוע יושב בנתיב משלו תחת subjects, והכלל
+     ב-firestore.rules אוכף את ההפרדה — לא ההבטחה שלי.
+
+   ② אין כאן מסך קישור הורה. שתי האפליקציות על אותו origin, ולכן
+     אפשר פשוט לקרוא איזה ילד פתח כאן לאחרונה את האנגלית.
+
+   ③ אם אין ילד מקושר, אין רשת, או שהכללים עוד לא פורסמו — הכול
+     נכשל בשקט. התרגול עצמו לא תלוי בשום דבר מכאן.
+   ============================================================ */
+(function(){
+  const SUBJ = "mada-sheled";                 /* המפתח תחת subjects */
+  const ENG  = "english-ready-v1";            /* איך אנגלית שומרת אצלה */
+  const FIREBASE = {                          /* אותו פרויקט של english-ready */
+    apiKey: 'AIzaSyAcTQbubrzwcSn8H8GZ9n7p3VyqaEisuNk',
+    authDomain: 'english-ready-dca3c.firebaseapp.com',
+    projectId: 'english-ready-dca3c',
+    storageBucket: 'english-ready-dca3c.firebasestorage.app',
+    messagingSenderId: '688090057705',
+    appId: '1:688090057705:web:e5fd50983913f355f49978',
+  };
+  const OK_HOST = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+
+  /* --- של מי המכשיר הזה ---
+     לפי הסדר: מה שכבר נשמר כאן · ?k= בכתובת · הילד האחרון של האנגלית. */
+  function kidId(){
+    const mine = safeGet("kid");
+    if (mine) return mine;
+    const q = new URLSearchParams(location.search).get("k");
+    if (q && q.length >= 16){ safeSet("kid", q); return q; }
+    try{
+      const last = JSON.parse(localStorage.getItem(ENG + ":last") || "null");
+      if (last && last.id){ safeSet("kid", last.id); return last.id; }
+    }catch(e){}
+    try{ /* אין ":last", אבל אולי יש בדיוק ילד אחד ששמור על המכשיר */
+      const pre = ENG + ":", ids = Object.keys(localStorage)
+        .filter(k => k.startsWith(pre) && k !== ENG + ":last" && k !== ENG + ":orphan")
+        .map(k => k.slice(pre.length));
+      if (ids.length === 1){ safeSet("kid", ids[0]); return ids[0]; }
+    }catch(e){}
+    return null;
+  }
+
+  const KID = OK_HOST ? kidId() : null;
+  if (!KID) return;                            /* אין למי לשלוח — וזה בסדר גמור */
+
+  /* --- העטיפה: מה שדף ההורה צריך כדי לצייר שורה, לצד sum עצמו ---
+     נגזר מ-QUEST ולא כתוב פעמיים, כדי שתאריך מבדק שמשתנה יגיע גם לשם. */
+  const wrap = sum => ({
+    v: 1, at: (sum && sum.at) || Date.now(),
+    em: "🔬", title: QUEST.subject, sub: QUEST.video.sub,
+    url: "../mada-sheled/", exam: QUEST.exam || null, examLabel: "מבדק",
+    sum: sum
+  });
+
+  let db = null, loading = null, timer = 0, dirty = false, busy = false, fails = 0;
+  function load(){                              /* ה-SDK נטען פעם אחת, ורק כשצריך */
+    if (loading) return loading;
+    const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+    const one = src => new Promise((res, rej) => {
+      const t = document.createElement("script"); t.src = src; t.onload = res; t.onerror = rej;
+      document.head.appendChild(t);
+    });
+    loading = one(V + "firebase-app-compat.js")
+      .then(() => one(V + "firebase-firestore-compat.js"))
+      .then(() => { firebase.initializeApp(FIREBASE); db = firebase.firestore(); });
+    return loading;
+  }
+
+  function soon(){ dirty = true; clearTimeout(timer); timer = setTimeout(flush, 1500); }
+  async function flush(){
+    clearTimeout(timer); timer = 0;
+    if (!dirty || busy) { if (dirty) timer = setTimeout(flush, 800); return; }
+    const sum = safeGet("sum"); if (!sum) { dirty = false; return; }
+    busy = true;
+    const stamp = sum.at;
+    try{
+      await load();
+      /* נתיב שדה, ולכן הכתיבה נוגעת רק במפתח של המקצוע הזה */
+      await db.collection("kids").doc(KID).update({
+        ["subjects." + SUBJ]: wrap(sum),
+        updatedAt: Date.now()
+      });
+      fails = 0;
+      const now = safeGet("sum");
+      if (!now || now.at === stamp) dirty = false;   /* משהו התקדם בינתיים? לשלוח שוב */
+    }catch(e){ fails++; }
+    busy = false;
+    if (dirty) timer = setTimeout(flush, fails ? Math.min(60000, 2000 * 2 ** Math.min(fails, 5)) : 800);
+  }
+
+  /* כל התקדמות כבר כותבת sum דרך writeSummary. עוטפים אותה במקום לשנות
+     אותה, כדי שהלוגיקה של האפליקציה תישאר בדיוק כפי שהיא. */
+  const inner = writeSummary;
+  writeSummary = function(){ inner.apply(this, arguments); soon(); };
+
+  document.addEventListener("visibilitychange", () => { if (dirty) flush(); });
+  window.addEventListener("pagehide", () => { if (dirty) flush(); });
+  window.addEventListener("online",   () => { if (dirty){ fails = 0; flush(); } });
+  soon();                                       /* ושליחה ראשונה של מה שכבר קיים */
+})();
 
 /* ===================== START ===================== */
 bump();
