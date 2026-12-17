@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פייתון — תרגול לבוחן</title>
+<meta name="description" content="דף התרגול של המורה, כאפליקציה: מריצים את הקוד בראש ובודקים מיד.">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c232c; --line:#2a3340;
+  --tx:#e6edf3; --dim:#8b949e; --acc:#58a6ff; --acc2:#1f6feb;
+  --ok:#3fb950; --okbg:#0f2e18; --bad:#f85149; --badbg:#3a1416;
+  --warn:#d29922; --code:#79c0ff; --str:#a5d6ff;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--tx);
+  font-family:system-ui,-apple-system,"Segoe UI",Rubik,Arial,sans-serif;
+  font-size:16px;line-height:1.6;
+  padding:0 0 env(safe-area-inset-bottom);
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+
+/* ---------- סרגל עליון ---------- */
+.top{
+  position:sticky;top:0;z-index:20;background:rgba(13,17,23,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));
+}
+.topin{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.topttl{font-weight:700;font-size:15px;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topttl small{display:block;font-weight:400;font-size:12px;color:var(--dim)}
+.btn{
+  background:var(--panel2);color:var(--tx);border:1px solid var(--line);
+  border-radius:9px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;
+}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:600}
+.btn.pri:hover{background:#2b7cf0}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* ---------- מד מוכנות ---------- */
+.ready{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin:14px 0}
+.readytop{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+.readynum{font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.readylab{color:var(--dim);font-size:13px;flex:1}
+.bar{height:9px;background:#0a0e13;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--ok));
+  border-radius:99px;transition:width .45s ease}
+.readynote{font-size:13px;color:var(--dim);margin-top:9px}
+
+/* ---------- כרטיסי עולמות ---------- */
+h2.sec{font-size:14px;color:var(--dim);font-weight:600;margin:22px 0 10px;
+  letter-spacing:.02em}
+.worlds{display:grid;gap:10px}
+.world{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:right;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;cursor:pointer;font:inherit;color:inherit;
+  transition:border-color .15s,transform .08s;
+}
+.world:hover{border-color:var(--acc)}
+.world:active{transform:scale(.995)}
+.world.done{border-color:#1d4a2a;background:linear-gradient(90deg,#10261a,var(--panel) 55%)}
+.world.lock{opacity:.5;cursor:default}
+.world.lock:hover{border-color:var(--line)}
+.wem{font-size:27px;width:34px;text-align:center;flex:none;line-height:1}
+.wtx{flex:1;min-width:0}
+.wnm{font-weight:650;font-size:16px}
+.wsub{font-size:12.5px;color:var(--dim);margin-top:1px}
+.wend{flex:none;text-align:left;font-size:12.5px;color:var(--dim);
+  font-variant-numeric:tabular-nums}
+.wend b{display:block;font-size:15px;color:var(--tx)}
+.wend .v{color:var(--ok);font-size:19px}
+
+/* ---------- שאלה ---------- */
+.qmeta{display:flex;align-items:center;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);
+  color:var(--dim);background:var(--panel)}
+.chip.t{border-color:#2d4a63;color:#9cd2ff;background:#0f2436}
+.chip.a{border-color:#4a3a1a;color:#e3bf6a;background:#2a2110}
+.qtext{font-size:18.5px;font-weight:600;line-height:1.5;margin:0 0 13px}
+pre.code{
+  direction:ltr;text-align:left;font-family:var(--mono);font-size:14.5px;
+  background:#010409;border:1px solid var(--line);border-radius:11px;
+  padding:13px 15px;margin:0 0 15px;overflow-x:auto;line-height:1.65;
+  color:var(--str);white-space:pre;tab-size:8;-moz-tab-size:8;
+}
+.opts{display:grid;gap:9px}
+.opt{
+  display:flex;align-items:flex-start;gap:11px;width:100%;text-align:right;
+  background:var(--panel);border:1px solid var(--line);border-radius:11px;
+  padding:12px 14px;cursor:pointer;font:inherit;color:inherit;font-size:15.5px;
+  transition:border-color .15s,background .15s;
+}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt .k{flex:none;width:23px;height:23px;border-radius:7px;background:var(--panel2);
+  border:1px solid var(--line);display:grid;place-items:center;font-size:12.5px;
+  color:var(--dim);margin-top:1px}
+.opt .l{flex:1;min-width:0}
+.opt.pick{border-color:var(--acc);background:#10243a}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:#06220e}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#2a0b0c}
+/* קוד בתוך אפשרות — הרבה אפשרויות הן קוד */
+.opt .l code,.optcode{direction:ltr;unicode-bidi:isolate;font-family:var(--mono);
+  font-size:14px;color:var(--str);display:inline-block}
+
+/* תיבת פלט */
+.outwrap{margin-bottom:11px}
+.outlab{font-size:13px;color:var(--dim);margin-bottom:7px}
+textarea.out{
+  direction:ltr;text-align:left;font-family:var(--mono);font-size:15px;
+  width:100%;min-height:88px;background:#010409;color:var(--str);
+  border:1px solid var(--line);border-radius:11px;padding:12px 14px;
+  resize:vertical;line-height:1.6;tab-size:8;-moz-tab-size:8;
+}
+textarea.out:focus{outline:none;border-color:var(--acc)}
+.outhint{font-size:12.5px;color:var(--dim);margin-top:6px}
+
+/* משוב */
+.fb{border-radius:12px;padding:13px 15px;margin:13px 0;border:1px solid}
+.fb.ok{background:var(--okbg);border-color:#1d4a2a}
+.fb.no{background:var(--badbg);border-color:#5c2326}
+.fbh{font-weight:700;font-size:16px;margin-bottom:7px;display:flex;
+  align-items:center;gap:8px}
+.fb .why{font-size:14.5px;line-height:1.65;white-space:pre-line;color:#cdd9e5}
+.fbout{direction:ltr;text-align:left;font-family:var(--mono);font-size:14px;
+  background:#010409;border:1px solid var(--line);border-radius:9px;
+  padding:9px 12px;margin:9px 0 0;white-space:pre;overflow-x:auto;color:var(--str)}
+.hintbox{background:var(--panel);border:1px dashed var(--line);border-radius:11px;
+  padding:11px 14px;margin:11px 0;font-size:14.5px;color:#c9d4e0}
+.hintbox b{color:var(--warn)}
+
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:13px}
+.sp{flex:1}
+.prog{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+
+/* ---------- מסך סקירה להורה ---------- */
+.rev{background:var(--panel);border:1px solid var(--line);border-radius:13px;
+  padding:14px 16px;margin-bottom:11px}
+.revq{font-weight:600;margin-bottom:8px;font-size:16px}
+.revwhy{font-size:14px;color:var(--dim);white-space:pre-line;margin-top:9px;
+  padding-top:9px;border-top:1px solid var(--line)}
+.revans{font-size:14.5px;margin-top:8px}
+.revans b{color:var(--ok)}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;
+  border:1px solid var(--line);color:var(--dim);margin-inline-start:7px}
+.pill.y{border-color:#1d4a2a;background:var(--okbg);color:#7ee093}
+.pill.n{border-color:#5c2326;background:var(--badbg);color:#ff9c96}
+
+.note{font-size:13.5px;color:var(--dim);background:var(--panel);
+  border:1px solid var(--line);border-left:3px solid var(--acc2);
+  border-radius:10px;padding:11px 14px;margin:13px 0;line-height:1.6}
+.note b{color:var(--tx)}
+.foot{margin-top:28px;padding-top:15px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--dim);line-height:1.7}
+.foot a{color:var(--acc)}
+.err{background:var(--badbg);border:1px solid #5c2326;border-radius:11px;
+  padding:12px 15px;margin:13px 0;font-size:14px;white-space:pre-line}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="topin">
+  <button class="btn sm" id="back" hidden>‹ חזרה</button>
+  <div class="topttl" id="ttl">פייתון — תרגול לבוחן<small id="sub"></small></div>
+  <button class="btn sm" id="home" hidden>🏠</button>
+</div></div>
+
+<div class="wrap" id="app"></div>
+
+<script src="bank.js"></script>
+<script>
+"use strict";
+
+/* ============================================================
+   מצב — נשמר במכשיר של דני.
+   seen: אילו שאלות נענו נכון · tries: כמה ניסיונות
+   appr: אילו שאלות שהסוכן כתב אושרו בידי יעל
+   ============================================================ */
+const KEY = "python-z-v1";
+let S = load();
+
+function load(){
+  let o = {};
+  try { o = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ o = {}; }
+  o.right  = o.right  || {};   // idx -> true  (נענתה נכון)
+  o.wrong  = o.wrong  || {};   // idx -> מספר טעויות
+  o.appr   = o.appr   || {};   // idx -> true/false (אישור יעל)
+  return o;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- אילו שאלות דני רואה בפועל ----------
+   שאלה של המורה — חיה מיד.
+   שאלה שהסוכן כתב — רק אחרי ש-יעל אישרה אותה. */
+const live = i => BANK[i].src === "teacher" || S.appr[i] === true;
+const idxs = () => BANK.map((_,i)=>i).filter(live);
+const inW  = w => idxs().filter(i => BANK[i].w === w);
+const doneW = w => { const a = inW(w); return a.length && a.every(i => S.right[i]); };
+const gotW  = w => inW(w).filter(i => S.right[i]).length;
+/* עולם נפתח כשהקודם נוקה — וגם אחרי סבב מלא הכול נשאר פתוח */
+const openW = w => w === 0 || doneW(w-1) || idxs().every(i => S.right[i]);
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+
+/* ---------- השוואת פלט ----------
+   מה שנחשב נכון: אותן שורות, אחרי שמתעלמים מרווחים בסוף שורה
+   ומשורות ריקות בקצוות. טאב מול רווחים נחשב שווה, כי על המסך
+   זה נראה אותו דבר והילד לא אמור ליפול על זה. */
+function norm(s){
+  return String(s)
+    .replace(/\r/g,"")
+    .split("\n")
+    .map(l => l.replace(/[\t ]+$/,"").replace(/[\t ]+/g," ").trim())
+    .join("\n")
+    .replace(/^\n+|\n+$/g,"");
+}
+/* 🔴 בלי \b כאן. גבול־מילה ברג׳קס מוגדר על אותיות אנגליות בלבד,
+   ולכן "שגיאה\b" לא מתאים לעולם — וילד שכתב את התשובה הנכונה
+   בעברית היה מסומן כטועה. נתפס בבדיקה, 18.12.
+   ומי שכותב את שם השגיאה האמיתי (TypeError, NameError) יודע יותר
+   ולא פחות — ולכן גם זה מתקבל. */
+const isErrWord = s =>
+  /^\s*(שגיאה|שגיאת|טעות)/.test(String(s)) ||
+  /error|exception|traceback/i.test(String(s));
+
+function checkOut(q, given){
+  if (q.err) return isErrWord(given);
+  if (isErrWord(given)) return false;
+  return norm(given) === norm(q.a);
+}
+
+/* ============================================================
+   ניווט
+   ============================================================ */
+let view = {s:"home", w:0, q:0, picked:null, shown:false, hint:false};
+
+function go(v){ Object.assign(view, v); render(); window.scrollTo(0,0); }
+
+$("back").onclick = () => {
+  if (view.s === "quiz") go({s:"home"});
+  else go({s:"home"});
+};
+$("home").onclick = () => go({s:"home"});
+
+/* ============================================================
+   מסכים
+   ============================================================ */
+function render(){
+  const A = $("app");
+  $("back").hidden = view.s === "home";
+  $("home").hidden = view.s === "home";
+
+  if (BANK._audit && BANK._audit.length){
+    A.innerHTML = `<div class="err"><b>🔴 יש תקלה במאגר השאלות, ולכן לא הצגתי אותו.</b>\n\n`
+      + esc(BANK._audit.join("\n")) + `</div>`;
+    return;
+  }
+
+  if (view.s === "review") return renderReview(A);
+  if (view.s === "quiz")   return renderQuiz(A);
+  return renderHome(A);
+}
+
+/* ---------- בית ---------- */
+function renderHome(A){
+  $("ttl").innerHTML = `פייתון — תרגול לבוחן<small>${esc(QUEST.kid)} · ${esc(QUEST.grade)}</small>`;
+
+  const all = idxs(), got = all.filter(i => S.right[i]).length;
+  const pct = all.length ? Math.round(got/all.length*100) : 0;
+  const nextW = REGIONS.findIndex((_,w) => openW(w) && !doneW(w));
+
+  const msg = pct === 0   ? "עוד לא התחלת. העולם הראשון פתוח."
+            : pct === 100 ? "עברת על כל השאלות. אפשר לחזור על כל עולם שוב, כמה שרוצים."
+            : pct >= 80   ? "כמעט שם. מה שנשאר זה הליטוש."
+            : pct >= 40   ? "באמצע הדרך, והחלק הקשה כבר מאחוריך."
+                          : "התחלת. כל עולם הוא נושא אחד מהבוחן.";
+
+  A.innerHTML = `
+    <div class="ready">
+      <div class="readytop">
+        <span class="readynum">${pct}%</span>
+        <span class="readylab">מוכנות לבוחן · ${got} מתוך ${all.length} שאלות</span>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="readynote">${esc(msg)}</div>
+    </div>
+
+    <h2 class="sec">ששת הנושאים של הבוחן</h2>
+    <div class="worlds">
+      ${REGIONS.map((r,w) => {
+        const n = inW(w).length, g = gotW(w);
+        const op = openW(w), dn = doneW(w);
+        if (!n) return "";
+        return `<button class="world ${dn?"done":""} ${op?"":"lock"}"
+                  data-w="${w}" ${op?"":"disabled"}>
+          <span class="wem">${op? r.em : "🔒"}</span>
+          <span class="wtx">
+            <span class="wnm">${esc(r.nm)}</span>
+            <span class="wsub">${op ? esc(r.sub) : "נפתח כשמסיימים את " + esc(REGIONS[w-1].nm)}</span>
+          </span>
+          <span class="wend">${dn ? '<b class="v">✓</b>' : `<b>${g}/${n}</b>`}
+            ${dn ? "הושלם" : "שאלות"}</span>
+        </button>`;
+      }).join("")}
+    </div>
+
+    ${nextW >= 0 ? `<div class="row"><button class="btn pri" id="cont" style="flex:1">
+       ${got ? "להמשיך" : "להתחיל"} · ${esc(REGIONS[nextW].nm)}</button></div>` : ""}
+
+    <div class="note">
+      <b>מאיפה השאלות.</b><br>
+      ${esc(QUEST.source)}.<br>
+      כל שאלה מסומנת אם היא <b>מדף המורה</b> או <b>הרחבה</b>, ואומרת מאיזה תרגיל בדף היא באה.
+      התשובות של המורה אומתו בהרצה אמיתית של הקוד.
+    </div>
+
+    <div class="foot">
+      להורה: <a href="?review=1">מסך אישור השאלות</a> ·
+      <a href="?reset=1">איפוס ההתקדמות במכשיר הזה</a><br>
+      ההתקדמות נשמרת בדפדפן של המכשיר הזה בלבד.
+    </div>`;
+
+  A.querySelectorAll(".world[data-w]").forEach(b => {
+    b.onclick = () => startW(+b.dataset.w);
+  });
+  if ($("cont")) $("cont").onclick = () => startW(nextW);
+}
+
+/* נכנסים לעולם ומתחילים מהשאלה הראשונה שעוד לא נענתה נכון */
+function startW(w){
+  const a = inW(w);
+  let q = a.findIndex(i => !S.right[i]);
+  if (q < 0) q = 0;
+  go({s:"quiz", w, q, picked:null, shown:false, hint:false});
+}
+
+/* ---------- שאלה ---------- */
+function renderQuiz(A){
+  const a = inW(view.w);
+  if (!a.length) return go({s:"home"});
+  if (view.q >= a.length) return go({s:"home"});
+
+  const i = a[view.q], Q = BANK[i], R = REGIONS[view.w];
+  $("ttl").innerHTML = `${R.em} ${esc(R.nm)}<small>${esc(R.sub)}</small>`;
+
+  const teacher = Q.src === "teacher";
+
+  A.innerHTML = `
+    <div class="qmeta">
+      <span class="chip">${view.q+1} / ${a.length}</span>
+      <span class="chip ${teacher?"t":"a"}">${teacher ? "מדף המורה" : "הרחבה"}</span>
+      <span class="chip">${esc(Q.ref||"")}</span>
+    </div>
+
+    <p class="qtext">${esc(Q.q)}</p>
+    ${Q.code ? `<pre class="code">${esc(Q.code)}</pre>` : ""}
+
+    <div id="answer"></div>
+    <div id="after"></div>
+
+    <div class="row">
+      ${!view.shown && Q.hint ? `<button class="btn sm" id="hint">💡 רמז</button>` : ""}
+      <span class="sp"></span>
+      <span class="prog">${gotW(view.w)} / ${a.length} נכונות בעולם הזה</span>
+    </div>`;
+
+  const AN = $("answer");
+
+  /* --- בחירה מרובת אפשרויות --- */
+  if (Q.type === "mc"){
+    AN.innerHTML = `<div class="opts">${Q.opts.map((o,k)=>`
+      <button class="opt" data-k="${k}">
+        <span class="k">${"אבגדהו"[k]||k+1}</span>
+        <span class="l">${looksCode(o) ? `<code>${esc(o)}</code>` : esc(o)}</span>
+      </button>`).join("")}</div>`;
+
+    AN.querySelectorAll(".opt").forEach(b => {
+      b.onclick = () => {
+        if (view.shown) return;
+        answer(i, +b.dataset.k === Q.a, +b.dataset.k);
+      };
+    });
+
+    if (view.shown){
+      AN.querySelectorAll(".opt").forEach((b,k) => {
+        b.disabled = true;
+        if (k === Q.a) b.classList.add("right");
+        else if (k === view.picked) b.classList.add("wrong");
+      });
+    }
+  }
+
+  /* --- להקליד את הפלט --- */
+  if (Q.type === "out"){
+    AN.innerHTML = `
+      <div class="outwrap">
+        <div class="outlab">הקלידי כאן בדיוק מה שיופיע על המסך:</div>
+        <textarea class="out" id="outbox" spellcheck="false"
+          autocapitalize="off" autocomplete="off" autocorrect="off"
+          ${view.shown?"disabled":""}>${view.shown ? esc(view.picked||"") : ""}</textarea>
+        <div class="outhint">אם הקוד נופל בשגיאה — כתבי <b>שגיאה</b>. שורה חדשה = Enter.</div>
+      </div>
+      ${view.shown ? "" : `<button class="btn pri" id="send">לבדוק</button>`}`;
+
+    if (!view.shown){
+      const box = $("outbox");
+      $("send").onclick = () => {
+        const v = box.value;
+        if (!v.trim()){ box.focus(); return; }
+        answer(i, checkOut(Q, v), v);
+      };
+      box.addEventListener("keydown", e => {
+        if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) $("send").click();
+      });
+    }
+  }
+
+  if ($("hint")) $("hint").onclick = () => { view.hint = true; paintHint(Q); };
+  if (view.hint && !view.shown) paintHint(Q);
+  if (view.shown) paintAfter(i, Q, a);
+}
+
+/* אפשרות שנראית כמו קוד — מציגים אותה LTR במונוספייס */
+function looksCode(s){
+  return /^[\u0000-\u007F\s]*$/.test(s) && /[()="']/.test(s);
+}
+
+function paintHint(Q){
+  if (!Q.hint || $("hintbox")) return;
+  const d = document.createElement("div");
+  d.className = "hintbox"; d.id = "hintbox";
+  d.innerHTML = `<b>רמז:</b> ${esc(Q.hint)}`;
+  $("answer").insertAdjacentElement("beforebegin", d);
+  if ($("hint")) $("hint").remove();
+}
+
+function answer(i, ok, picked){
+  view.picked = picked; view.shown = true;
+  if (ok) S.right[i] = true;
+  else S.wrong[i] = (S.wrong[i]||0) + 1;
+  save();
+  render();
+}
+
+function paintAfter(i, Q, a){
+  const ok = !!S.right[i] && view.shown && isRightNow(Q);
+  const last = view.q >= a.length - 1;
+  const expected = Q.type === "out" ? Q.a : Q.opts[Q.a];
+
+  $("after").innerHTML = `
+    <div class="fb ${ok?"ok":"no"}">
+      <div class="fbh">${ok ? "✓ נכון" : "✗ לא מדויק"}</div>
+      ${!ok ? `<div style="font-size:14.5px">התשובה הנכונה:
+        ${Q.type==="out" ? `<pre class="fbout">${esc(expected)}</pre>`
+                         : `<b>${looksCode(expected)?`<code class="optcode">${esc(expected)}</code>`:esc(expected)}</b>`}
+      </div>` : ""}
+      <div class="why" style="margin-top:9px">${esc(Q.why)}</div>
+    </div>
+    <div class="row">
+      <button class="btn pri" id="next" style="flex:1">
+        ${last ? "לסיים את העולם" : "לשאלה הבאה ←"}</button>
+      ${!ok ? `<button class="btn" id="again">לנסות שוב</button>` : ""}
+    </div>`;
+
+  $("next").onclick = () => {
+    if (last) finishW();
+    else go({q:view.q+1, picked:null, shown:false, hint:false});
+  };
+  if ($("again")) $("again").onclick = () =>
+    go({picked:null, shown:false, hint:true});
+}
+
+/* האם התשובה שנבחרה *עכשיו* נכונה (ולא "נענתה נכון פעם") */
+function isRightNow(Q){
+  if (Q.type === "mc")  return view.picked === Q.a;
+  if (Q.type === "out") return checkOut(Q, view.picked||"");
+  return false;
+}
+
+function finishW(){
+  const a = inW(view.w), g = gotW(view.w), R = REGIONS[view.w];
+  const all = a.every(i => S.right[i]);
+  const nx = REGIONS.findIndex((_,w)=> openW(w) && !doneW(w));
+
+  $("ttl").innerHTML = `${R.em} ${esc(R.nm)}<small>סיכום העולם</small>`;
+  $("app").innerHTML = `
+    <div class="ready">
+      <div class="readytop">
+        <span class="readynum">${g}/${a.length}</span>
+        <span class="readylab">${all ? "כל השאלות בעולם הזה נכונות" : "מה שנשאר יחכה לך כאן"}</span>
+      </div>
+      <div class="bar"><i style="width:${Math.round(g/a.length*100)}%"></i></div>
+      <div class="readynote">${all
+        ? "העולם הבא נפתח."
+        : "שאלה שלא ענית עליה נכון נשארת פתוחה — אפשר לחזור אליה מתי שבא לך."}</div>
+    </div>
+    <div class="row">
+      ${!all ? `<button class="btn pri" id="redo" style="flex:1">לחזור על מה שנשאר</button>`:""}
+      ${all && nx>=0 ? `<button class="btn pri" id="nxt" style="flex:1">
+        ${REGIONS[nx].em} להמשיך ל${esc(REGIONS[nx].nm)}</button>`:""}
+      <button class="btn" id="bk">🏠 לכל הנושאים</button>
+    </div>`;
+  if ($("redo")) $("redo").onclick = () => startW(view.w);
+  if ($("nxt"))  $("nxt").onclick  = () => startW(nx);
+  $("bk").onclick = () => go({s:"home"});
+  window.scrollTo(0,0);
+}
+
+/* ============================================================
+   מסך האישור של יעל
+   שאלה שהסוכן כתב לא מגיעה לדני עד שהיא מאושרת כאן.
+   ============================================================ */
+function renderReview(A){
+  $("ttl").innerHTML = `אישור שאלות<small>מה שהסוכן כתב — לפני שדני רואה</small>`;
+
+  const added   = BANK.map((_,i)=>i).filter(i => BANK[i].src === "added");
+  const teacher = BANK.map((_,i)=>i).filter(i => BANK[i].src === "teacher");
+  const yes = added.filter(i => S.appr[i] === true).length;
+  const no  = added.filter(i => S.appr[i] === false).length;
+  const open = added.length - yes - no;
+
+  A.innerHTML = `
+    <div class="note">
+      <b>${teacher.length} שאלות מדף המורה — חיות כבר עכשיו.</b><br>
+      הן לקוחות מהדף ששלחה המורה ומדף התשובות שלה, ואומתו בהרצה אמיתית של הקוד.
+      אין מה לאשר בהן.<br><br>
+      <b>${added.length} שאלות שאני כתבתי — דני לא רואה אותן עד שתאשרי.</b><br>
+      אושרו ${yes} · הורדו ${no} · ממתינות ${open}.
+    </div>
+
+    <div class="row" style="margin-bottom:16px">
+      <button class="btn pri" id="allyes">✓ לאשר את כל ${added.length}</button>
+      <button class="btn" id="allno">✗ להוריד את כולן</button>
+    </div>
+
+    ${added.map(i => {
+      const Q = BANK[i], st = S.appr[i];
+      const expected = Q.type === "out" ? Q.a : Q.opts[Q.a];
+      return `<div class="rev">
+        <div class="revq">${esc(Q.q)}
+          ${st===true?'<span class="pill y">מאושרת</span>':
+            st===false?'<span class="pill n">הורדה</span>':
+            '<span class="pill">ממתינה</span>'}</div>
+        ${Q.code?`<pre class="code">${esc(Q.code)}</pre>`:""}
+        ${Q.type==="mc"?`<div class="opts">${Q.opts.map((o,k)=>
+          `<div class="opt ${k===Q.a?"right":""}" style="cursor:default">
+             <span class="k">${"אבגדהו"[k]||k+1}</span>
+             <span class="l">${looksCode(o)?`<code>${esc(o)}</code>`:esc(o)}</span>
+           </div>`).join("")}</div>`
+          :`<div class="revans">התשובה:<pre class="fbout">${esc(expected)}</pre></div>`}
+        <div class="revwhy">${esc(Q.why)}</div>
+        <div class="row">
+          <button class="btn sm ${st===true?"pri":""}" data-y="${i}">✓ מאשרת</button>
+          <button class="btn sm" data-n="${i}">✗ להוריד</button>
+          <span class="sp"></span>
+          <span class="chip">${esc(Q.ref||"")}</span>
+        </div>
+      </div>`;
+    }).join("")}
+
+    <div class="foot">
+      <a href="?">חזרה לתרגול</a><br>
+      האישור נשמר בדפדפן של המכשיר הזה. אם דני מתרגל במכשיר אחר —
+      צריך לאשר גם שם, או לפתוח שם את אותו קישור.
+    </div>`;
+
+  A.querySelectorAll("[data-y]").forEach(b => b.onclick = () => {
+    S.appr[+b.dataset.y] = true; save(); render();
+  });
+  A.querySelectorAll("[data-n]").forEach(b => b.onclick = () => {
+    S.appr[+b.dataset.n] = false; save(); render();
+  });
+  $("allyes").onclick = () => { added.forEach(i => S.appr[i] = true);  save(); render(); };
+  $("allno").onclick  = () => { added.forEach(i => S.appr[i] = false); save(); render(); };
+}
+
+/* ============================================================
+   הפעלה
+   ============================================================ */
+(function init(){
+  const p = new URLSearchParams(location.search);
+
+  if (p.has("reset")){
+    if (confirm("לאפס את ההתקדמות במכשיר הזה?\nהאישורים שלך על השאלות יישמרו.")){
+      S.right = {}; S.wrong = {}; save();
+    }
+    history.replaceState(null,"",location.pathname);
+  }
+
+  if (p.has("review")){
+    view.s = "review";
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
