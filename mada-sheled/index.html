@@ -219,6 +219,122 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bucket.no{border-color:var(--bad);background:var(--badbg)}
 .streak{font-family:var(--f-display);font-weight:700;color:var(--c1);font-size:14px;text-align:center;
   margin-bottom:12px;min-height:20px}
+
+/* ---------- journey strip (navigation + progress in one) ---------- */
+.jrny{display:flex;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:11px 4px 9px;box-shadow:0 3px 0 var(--shadow)}
+.jstep{flex:1;min-width:0;display:grid;justify-items:center;gap:5px;position:relative;padding:0 1px;background:none}
+.jstep::before{content:"";position:absolute;top:17px;height:3px;background:var(--line);z-index:0;
+  inset-inline-start:-50%;width:100%;border-radius:99px}
+.jstep:first-child::before{display:none}
+.jstep.pass::before{background:var(--good)}
+.jdot{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;font-size:16px;position:relative;
+  z-index:1;background:var(--bg);border:2.5px solid var(--line);transition:.2s var(--ease)}
+.jstep.done .jdot{background:var(--goodbg);border-color:var(--good)}
+.jstep.now .jdot{background:var(--t2);border-color:var(--c2)}
+.jstep.lock .jdot{opacity:.4}
+.jstep:active .jdot{transform:scale(.92)}
+.jlab{font-family:var(--f-display);font-weight:600;font-size:11.5px;color:var(--muted);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.jstep.now .jlab{color:var(--c2)}
+.jstep.done .jlab{color:var(--good)}
+.jtick{position:absolute;top:-2px;inset-inline-end:calc(50% - 23px);width:17px;height:17px;border-radius:50%;
+  background:var(--good);color:#fff;font-size:10px;display:grid;place-items:center;z-index:2;font-weight:700;
+  border:2px solid var(--surface)}
+.jstep.prize.open .jdot{border-color:var(--c3);background:var(--t3);animation:jbob 1.4s ease-in-out infinite}
+@keyframes jbob{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.jstep.prize.open .jdot{animation:none}}
+
+/* ---------- video ---------- */
+.vstage{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 4px 0 var(--shadow);
+  background:var(--surface);margin-bottom:14px}
+.vstage video{display:block;width:100%;height:auto;background:#000}
+.vmeta{padding:14px 16px 16px}
+.vbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:9px}
+.vbar i{display:block;height:100%;background:var(--c6);border-radius:99px;transition:width .4s var(--ease)}
+.vbar.full i{background:var(--good)}
+.vtx{font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.vtx b{font-family:var(--f-display);color:var(--ink)}
+.vtx.full b{color:var(--good)}
+
+/* ---------- lock screens ---------- */
+.lockcard{text-align:center;padding:32px 22px}
+.lockem{font-size:44px;line-height:1;margin-bottom:12px;filter:grayscale(.55);opacity:.8}
+.lockcard h2{font-size:22px;margin-bottom:8px}
+.lockcard>p{color:var(--muted);margin:0 auto;max-width:30ch;font-size:15px}
+.lockneed{display:grid;gap:8px;margin:20px 0 4px;text-align:start}
+.lneed{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:var(--bg);
+  border:1px solid var(--line);font-size:14.5px}
+.lneed .lb{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;
+  background:var(--line);font-weight:700;color:var(--ink)}
+.lneed.ok{background:var(--goodbg);border-color:var(--good)}
+.lneed.ok .lb{background:var(--good);color:#fff}
+.lneed .lt{flex:1;min-width:0}
+.lneed .lc{font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--muted);flex:none}
+.lneed.ok .lc{color:var(--good)}
+
+/* ---------- prize wheel ---------- */
+.wstage{position:relative;overflow:hidden;display:grid;justify-items:center;gap:11px;text-align:center;
+  padding:18px 14px 20px;border-radius:26px;border:2px solid var(--line);box-shadow:0 5px 0 var(--shadow);color:#fff;
+  background:radial-gradient(120% 80% at 50% 0%,#7B4DFF 0%,#4B21C9 45%,#2A0F86 100%)}
+.wstage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 82% 12%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 90% 60%,#FFE08A 50%,transparent 51%),radial-gradient(1.5px 1.5px at 8% 70%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 30% 92%,#FFE08A 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 88%,#fff 50%,transparent 51%)}
+.whead{font-family:var(--f-display);font-weight:700;font-size:clamp(23px,6.4vw,29px);line-height:1.15;margin:0;
+  text-shadow:0 3px 0 rgba(0,0,0,.25);position:relative}
+.wheelwrap{position:relative;max-width:100%}
+.wheelwrap canvas{display:block;max-width:100%;height:auto!important;aspect-ratio:1}
+#confetti{position:absolute;inset:0;pointer-events:none}
+.wlabel{position:relative;min-height:1.6em;font-family:var(--f-display);font-weight:600;
+  font-size:clamp(16px,4.4vw,19px);line-height:1.35;background:rgba(255,255,255,.14);
+  border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 18px;max-width:100%}
+.spinbig{position:relative;font-family:var(--f-display);font-weight:700;font-size:clamp(24px,6.6vw,30px);
+  line-height:1;letter-spacing:.05em;color:#3A1A00;min-width:210px;min-height:62px;padding:10px 28px;
+  border-radius:999px;border:3px solid #fff;background:linear-gradient(180deg,#FFE27A 0%,#FFB020 100%);
+  box-shadow:0 6px 0 #C77700,0 10px 22px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s}
+.spinbig:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #C77700,0 4px 10px rgba(0,0,0,.3)}
+.spinbig:disabled{filter:grayscale(.6);opacity:.6;cursor:default;animation:none}
+.spinbig:not(:disabled){animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.spinbig:not(:disabled){animation:none}}
+
+/* ---------- the win ---------- */
+.winov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;
+  background:radial-gradient(120% 90% at 50% 40%,rgba(62,48,98,.94),rgba(24,16,48,.97));
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.winov.out{opacity:0;transition:opacity .25s}
+.winconf{position:absolute;inset:0;pointer-events:none}
+.wincard{position:relative;width:min(300px,86vw);display:grid;justify-items:center;gap:5px;padding:24px 20px 18px;
+  border-radius:26px;color:#fff;text-align:center;
+  background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:0 24px 60px rgba(8,4,30,.5),inset 0 1px 0 rgba(255,255,255,.35);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.wtitle{font-family:var(--f-display);font-weight:700;font-size:clamp(21px,6.2vw,26px);margin:0;
+  background:linear-gradient(180deg,#FFF1C2,#E8C98A);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent}
+.wemoji{font-size:60px;line-height:1.15;margin:2px 0 2px}
+.wtext{font-family:var(--f-display);font-weight:600;font-size:clamp(18px,5.2vw,22px);line-height:1.35;margin:0}
+.wclose{margin-top:14px;min-height:40px;padding:6px 26px;font-size:15px;font-weight:600;background:transparent;
+  border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;font-family:var(--f-display)}
+.wclose:active{background:rgba(255,255,255,.12)}
+
+/* ---------- what he won, kept on the page ---------- */
+.wonitem{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:15px;background:var(--t3);
+  border:1px solid var(--c3);margin-bottom:8px}
+.wonitem .we{font-size:26px;flex:none;line-height:1}
+.wonitem .wn{flex:1;min-width:0;font-weight:600;font-size:15px}
+.wonitem .wd{font-size:12.5px;color:var(--muted);flex:none}
+
+/* ---------- parents: editing the prizes ---------- */
+.pzrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pzrow input{flex:1;min-width:0;padding:11px 13px;border-radius:13px;border:2px solid var(--line);
+  background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.pzrow input:focus{outline:none;border-color:var(--c2)}
+.pzdel{width:40px;height:40px;border-radius:12px;flex:none;background:var(--badbg);color:var(--bad);
+  border:1px solid var(--bad);font-size:17px;display:grid;place-items:center}
+.pzdel:active{transform:scale(.92)}
+.parentlink{display:block;width:100%;text-align:center;margin-top:20px;font-size:13px;color:var(--muted);
+  text-decoration:underline;padding:8px}
 </style>
 </head>
 <body>
@@ -231,12 +347,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <button class="icon" id="theme" aria-label="מצב כהה או בהיר">◐</button>
     </div>
 
-    <div class="tabs" id="tabs">
-      <button data-tab="practice" class="on">📋 תרגול</button>
-      <button data-tab="study">📖 סיכום</button>
-      <button data-tab="game">⚡ משחק</button>
-    </div>
+    <div class="jrny" id="jrny"></div>
   </div>
+
+  <!-- ===== VIDEO (the gate) ===== -->
+  <section id="video" hidden></section>
 
   <!-- ===== HOME ===== -->
   <section id="home">
@@ -246,6 +361,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <div class="modes" id="modes"></div>
     <p class="note" id="homenote"></p>
+    <div id="hnext"></div>
   </section>
 
   <!-- ===== QUIZ ===== -->
@@ -264,6 +380,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <!-- ===== GAME ===== -->
   <section id="game" hidden></section>
+
+  <!-- ===== PRIZE WHEEL ===== -->
+  <section id="prize" hidden></section>
 
 </div>
 
@@ -512,6 +631,231 @@ const TCOLOR = {}; TOPICS.forEach((t,i)=>TCOLOR[t] = (i%6)+1);
 
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 
+/* ============================================================
+   QUEST — ההגדרה של המבדק הזה.
+   כל מה שמשתנה בין מקצוע למקצוע יושב כאן, ולא בקוד:
+   הסרטון, מספר הסיבובים בגלגל, ורשימת הפרסים.
+   מבדק הבא (חשבון, עברית) = להחליף את הבלוק הזה ואת BANK.
+   ============================================================ */
+const QUEST = {
+  subject : "מדעים",
+  exam    : "2026-12-22",
+  examTxt : "יום שלישי, 22.12",
+  video   : { src:"sheled.mp4", len:"5:35", need:0.92,
+              ttl:"הסרטון של המורה",
+              sub:"עמוד השדרה, החוליות, הדיסקים והמפרקים." },
+  spins   : 1,
+  prizes  : [
+    "🍿 חטיף לבחירתך",
+    "📱 עוד 30 דקות מסך",
+    "🃏 משחק קלפים עם אמא או אבא",
+    "🍦 גלידה",
+    "🔬 ניסוי מדעי בבית עם אמא או אבא",
+    "🎬 עוד פרק בערב",
+    "🏓 פינג פונג עם אמא או אבא",
+    "🌙 חצי שעה יותר מאוחר לישון, בסופ׳ש"
+  ]
+};
+
+const STUDY_SECS = 8;                       /* כמה מקטעים יש בסיכום */
+const EMRE = /^(\p{Extended_Pictographic}[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]*)\s*/u;
+const emOf = s => (String(s).match(EMRE) || [,"🎁"])[1];
+const txOf = s => String(s).replace(EMRE, "").trim() || String(s);
+const prizeList = () => { const p = safeGet("prizes"); return (Array.isArray(p) && p.length >= 2) ? p : QUEST.prizes; };
+
+/* ============================================================
+   השלבים — נתונים, לא קוד.
+   כל שלב יודע לדווח על עצמו: כמה נעשה, כמה צריך, והאם נגמר.
+   ============================================================ */
+const STAGES = [
+  {id:"video", em:"🎬", lab:"סרטון", c:6, name:"הסרטון של המורה",
+   unit:"מהסרטון",
+   at: () => Math.round(vidPct()*100), of: () => 100, pc: true,
+   note:"לצפות בסרטון עד הסוף"},
+
+  {id:"study", em:"📖", lab:"סיכום", c:2, name:"הסיכום של המורה",
+   unit:"מקטעים",
+   at: () => (safeGet("secs")||[]).length, of: () => STUDY_SECS,
+   note:`לפתוח את כל ${STUDY_SECS} המקטעים בסיכום`},
+
+  {id:"practice", em:"✍️", lab:"תרגול", c:4, name:`${BANK.length} השאלות`,
+   unit:"שאלות",
+   at: () => (safeGet("qseen")||[]).length, of: () => BANK.length,
+   note:`לענות על כל ${BANK.length} השאלות — לא חייב בישיבה אחת`},
+
+  {id:"game", em:"⚡", lab:"משחק", c:3, name:"מיון מהיר",
+   unit:"סיבובים",
+   at: () => safeGet("games")||0, of: () => 1,
+   note:"לשחק סיבוב אחד שלם"}
+];
+const stDone  = s => s.at() >= s.of();
+const allDone = () => STAGES.every(stDone);
+const spinsLeft = () => Math.max(0, QUEST.spins - (safeGet("spins")||0));
+
+/* --- צפייה בסרטון: מקטעים שבאמת התנגנו, לא כפתור --- */
+function vidPct(){
+  if (safeGet("vdone")) return 1;
+  const b = safeGet("vseen")||[], tot = safeGet("vtot")||0;
+  if (!tot) return 0;
+  return Math.min(1, b.length / Math.ceil(tot * QUEST.video.need));
+}
+
+/* ===================== JOURNEY STRIP ===================== */
+function drawJourney(){
+  const open = allDone() && spinsLeft() > 0;
+  const gate = stDone(STAGES[0]);
+  const steps = STAGES.map((s,i) => {
+    const done = stDone(s);
+    /* הנעילה: בלי הסרטון שום דבר לא נפתח */
+    const lock = i > 0 && !gate;
+    const now  = !done && !lock && STAGES.slice(0,i).every(x => stDone(x));
+    return `<button class="jstep${done?" done":""}${now?" now":""}${lock?" lock":""}${done&&i?" pass":""}"
+      data-go="${s.id}" aria-label="${s.name}">
+      <span class="jdot">${lock?"🔒":s.em}</span>
+      ${done?'<span class="jtick">✓</span>':""}
+      <span class="jlab">${s.lab}</span></button>`;
+  }).join("");
+
+  const pdone = spinsLeft() === 0 && (safeGet("wins")||[]).length > 0;
+  const prize = `<button class="jstep prize${pdone?" done pass":""}${open?" open pass":""}${!open&&!pdone?" lock":""}"
+      data-go="prize" aria-label="גלגל הפרסים">
+      <span class="jdot">${open||pdone?"🎡":"🔒"}</span>
+      ${pdone?'<span class="jtick">✓</span>':""}
+      <span class="jlab">פרס</span></button>`;
+
+  $("jrny").innerHTML = steps + prize;
+  $("jrny").querySelectorAll("[data-go]").forEach(b => b.onclick = () => showTab(b.dataset.go));
+}
+
+/* נקרא בכל פעם שמשהו התקדם */
+function bump(){ drawJourney(); }
+
+/* ===================== VIDEO — השער ===================== */
+let vEl = null, vTick = null;
+
+function renderVideo(){
+  $("bartitle").textContent = QUEST.video.ttl;
+  const done = stDone(STAGES[0]);
+  $("video").innerHTML = `
+    <div class="hero" style="padding:14px 0 14px">
+      <h1 style="font-size:25px">🎬 ${QUEST.video.ttl}</h1>
+      <p>${QUEST.video.sub}<br>${QUEST.video.len} דקות. ${done?"כבר צפית — אפשר לראות שוב.":"אחרי הצפייה נפתחים שאר השלבים."}</p>
+    </div>
+    <div class="vstage">
+      <video id="vp" playsinline preload="metadata" controls
+             controlslist="nodownload" src="${QUEST.video.src}"></video>
+      <div class="vmeta">
+        <div class="vbar${done?" full":""}"><i id="vbi" style="width:${Math.round(vidPct()*100)}%"></i></div>
+        <div class="vtx${done?" full":""}" id="vtx"></div>
+      </div>
+    </div>
+    <div id="vnext"></div>
+    <p class="note">הסרטון הוא של המורה, מהוואטסאפ של הכיתה.<br>הוא מלמד בדיוק את מה שיופיע במבדק.</p>`;
+
+  vEl = $("vp");
+  paintVid();
+
+  vEl.addEventListener("loadedmetadata", () => {
+    if (vEl.duration && isFinite(vEl.duration)) safeSet("vtot", Math.ceil(vEl.duration/5));
+    paintVid();
+  });
+
+  /* מסמנים רק מקטעים שבאמת התנגנו. גרירה לסוף מסמנת מקטע אחד — ולכן אי אפשר לדלג. */
+  vEl.addEventListener("timeupdate", () => {
+    if (vEl.paused || vEl.seeking || safeGet("vdone")) return;
+    const k = Math.floor(vEl.currentTime/5);
+    const b = safeGet("vseen")||[];
+    if (!b.includes(k)){ b.push(k); safeSet("vseen", b); paintVid(); }
+  });
+
+  vEl.addEventListener("ended", () => {
+    /* הגיע לסוף: גם אם מקטע או שניים נפלו בדרך, זו צפייה */
+    const b = safeGet("vseen")||[], tot = safeGet("vtot")||1;
+    if (b.length >= tot*0.8) finishVid();
+    else paintVid();
+  });
+
+  /* דלת חירום: אם הקובץ לא נטען, אסור שגור ייתקע בלי להתכונן.
+     רק על שגיאה אמיתית, או אחרי 15 שניות בלי שהנגן הצליח לקרוא את האורך —
+     בדיקת networkState מיד אחרי הטעינה מחזירה "אין מקור" עוד לפני שהדפדפן ניגש לקובץ. */
+  vEl.addEventListener("error", vidFail);
+  setTimeout(() => {
+    if (vEl && document.body.contains(vEl) && !(vEl.duration > 0)) vidFail();
+  }, 15000);
+}
+
+function paintVid(){
+  const pct = Math.round(vidPct()*100), done = stDone(STAGES[0]);
+  const bi = $("vbi"); if (bi) bi.style.width = pct + "%";
+  const bar = document.querySelector(".vbar"); if (bar) bar.classList.toggle("full", done);
+  const tx = $("vtx");
+  if (tx){
+    tx.classList.toggle("full", done);
+    tx.innerHTML = done
+      ? `<span><b>✓ צפית בסרטון.</b> שאר השלבים פתוחים.</span>`
+      : `<span>התקדמות בצפייה</span><b>${pct}%</b>`;
+  }
+  if (!done && pct >= 100) finishVid();
+  const nx = $("vnext");
+  if (nx) nx.innerHTML = done
+    ? `<div class="row"><button class="btn pri" id="vgo">לשלב הבא — הסיכום 📖</button></div>`
+    : "";
+  const g = $("vgo"); if (g) g.onclick = () => showTab("study");
+}
+
+function finishVid(){
+  if (safeGet("vdone")) return;
+  safeSet("vdone", true);
+  bump(); paintVid();
+  toast("🎬 הסרטון הושלם — שאר השלבים נפתחו!");
+}
+
+function vidFail(){
+  if (safeGet("vdone") || $("vfail")) return;
+  $("video").insertAdjacentHTML("beforeend", `
+    <div class="card" id="vfail" style="margin-top:14px">
+      <div class="fb bad" style="margin-top:0"><b>הסרטון לא נטען.</b>
+        אולי החיבור חלש, או שהקובץ לא הגיע. אין סיבה להיתקע — אפשר לפתוח את שאר השלבים ולחזור לסרטון אחר כך.</div>
+      <div class="row"><button class="btn pri" id="vskip">לפתוח בכל זאת את שאר השלבים</button></div>
+    </div>`);
+  $("vskip").onclick = () => { safeSet("vdone", true); bump(); showTab("study"); };
+}
+
+/* ===================== TOAST ===================== */
+let tTimer = null;
+function toast(msg){
+  let t = $("toast");
+  if (!t){
+    t = document.createElement("div"); t.id = "toast";
+    t.style.cssText = "position:fixed;inset-inline:16px;bottom:22px;z-index:70;margin:0 auto;max-width:420px;"+
+      "background:var(--c4);color:#fff;font-family:var(--f-display);font-weight:600;font-size:15.5px;"+
+      "text-align:center;padding:14px 18px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.28);"+
+      "transition:opacity .3s,transform .3s";
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = "1"; t.style.transform = "translateY(0)";
+  clearTimeout(tTimer);
+  tTimer = setTimeout(() => { t.style.opacity = "0"; t.style.transform = "translateY(10px)"; }, 3200);
+}
+
+/* ===================== LOCK SCREEN ===================== */
+function renderLock(host, ttl, em, why, needs, cta){
+  host.innerHTML = `
+    <div class="card lockcard">
+      <div class="lockem">${em}</div>
+      <h2>${ttl}</h2>
+      <p>${why}</p>
+      <div class="lockneed">${needs.map(n => `
+        <div class="lneed${n.ok?" ok":""}">
+          <span class="lb">${n.ok?"✓":n.em||"•"}</span>
+          <span class="lt">${n.t}</span>
+          <span class="lc">${n.c||""}</span>
+        </div>`).join("")}</div>
+      <div class="row">${cta}</div>
+    </div>`;
+}
+
 /* ===================== HOME ===================== */
 function renderHome(){
   $("home").hidden=false; $("quiz").hidden=true; $("result").hidden=true; $("back").hidden=true;
@@ -537,9 +881,15 @@ function renderHome(){
     b.onclick = ()=> b.dataset.m==="topic" ? pickTopic() : start(b.dataset.m);
   });
 
-  $("homenote").innerHTML = last
-    ? `בפעם הקודמת: <b>${last.score} מתוך ${last.total}</b> נכונות.`
-    : "החומר נלקח מהסיכום של המורה. אין כאן ציון שנשמר לאף אחד — זה רק בשבילך.";
+  const seen = (safeGet("qseen")||[]).length;
+  $("homenote").innerHTML = `${
+    seen >= BANK.length
+      ? `<b>✓ ענית על כל ${BANK.length} השאלות.</b>`
+      : `ענית עד כה על <b>${seen} מתוך ${BANK.length}</b> השאלות. לא חייב בישיבה אחת.`
+  }${last ? `<br>בפעם הקודמת: <b>${last.score} מתוך ${last.total}</b> נכונות.` : ""}`;
+
+  $("hnext").innerHTML = nextCTA("practice");
+  wireNext();
 }
 
 function pickTopic(){
@@ -752,6 +1102,7 @@ function check(q){
 
   state.checked=true;
   state.answers.push(correct && state.tries===0);
+  sawQ(state.list[state.i]);
   if(!correct){ const w=safeGet("wrong")||[]; const id=state.list[state.i]; if(!w.includes(id)) w.push(id); safeSet("wrong",w); }
   else { const w=(safeGet("wrong")||[]).filter(x=>x!==state.list[state.i]); safeSet("wrong",w); }
 
@@ -762,6 +1113,7 @@ function check(q){
 
 function openAnswer(q){
   state.checked=true;
+  sawQ(state.list[state.i]);
   $("qcard").insertAdjacentHTML("beforeend",
     `<div class="ans"><b>תשובה מלאה:</b>${q.model.split("\n").map(l=>`<div>• ${l}</div>`).join("")}</div>
      <div class="qsub" style="margin-top:14px;margin-bottom:0">השווה למה שכתבת — ואז תסמן אם ידעת.</div>`);
@@ -809,8 +1161,10 @@ function renderResult(){
 
       ${weak.length ? `<div class="fb hint" style="margin-top:20px"><b>מה לחזור עליו:</b> ${weak.join(" · ")}.</div>` : ""}
 
+      ${nextCTA("practice")}
+
       <div class="row">
-        ${weak.length ? `<button class="btn pri" id="again">לתרגל שוב מה שטעיתי</button>` : ""}
+        ${weak.length ? `<button class="btn" id="again">לתרגל שוב מה שטעיתי</button>` : ""}
         <button class="btn" id="home2">למסך הבית</button>
       </div>
     </div>
@@ -818,6 +1172,7 @@ function renderResult(){
 
   const ag=$("again"); if(ag) ag.onclick=()=>start("wrong");
   $("home2").onclick=renderHome;
+  wireNext();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -952,7 +1307,66 @@ function renderStudy(){
     </ol>
     <div class="key">לכל אחת מהשאלות האלה יש תרגול בטאב ״תרגול״.</div>`)}
 
-  <p class="note">המורה ביקשה לחזור גם מהחוברת, מהמחברת ומהסביבה הדיגיטלית,<br>ולצפות בסרטונים. הדף הזה הוא הסיכום בלבד.</p>`;
+  <p class="note">המורה ביקשה לחזור גם מהחוברת, מהמחברת ומהסביבה הדיגיטלית,<br>ולצפות בסרטונים. הדף הזה הוא הסיכום בלבד.</p>
+  <div id="snext"></div>`;
+
+  /* השלב נחשב גמור כשנפתחו כל המקטעים — נמדד, לא מוצהר */
+  const secs = [...$("study").querySelectorAll("details.sec")];
+  secs.forEach((d,i) => {
+    const seen = () => {
+      const o = safeGet("secs")||[];
+      if (!o.includes(i)){ o.push(i); safeSet("secs", o); studyProg(secs.length); }
+    };
+    if (d.open) seen();
+    d.addEventListener("toggle", () => { if (d.open) seen(); });
+  });
+  studyProg(secs.length);
+}
+
+function studyProg(total){
+  const st = STAGES[1], n = st.at(), done = n >= total;
+  const box = $("snext"); if (!box) return;
+  box.innerHTML = done
+    ? `<div class="fb good" style="margin-top:4px"><b>✓ עברת על כל הסיכום.</b> עכשיו נבדוק מה נשאר בראש.</div>
+       <div class="row"><button class="btn pri" id="sgo">לשלב הבא — ${BANK.length} השאלות ✍️</button></div>`
+    : `<div class="fb hint" style="margin-top:4px"><b>פתחת ${n} מתוך ${total} מקטעים.</b>
+         פותחים את כולם, וממשיכים לשאלות.</div>`;
+  const g = $("sgo"); if (g) g.onclick = () => showTab("practice");
+  if (done && !safeGet("sdone")){ safeSet("sdone", true); bump(); toast("📖 סיימת את הסיכום!"); }
+  bump();
+}
+
+/* ===================== מה הלאה ===================== */
+/* אותו רכיב בסוף כל שלב: או הגלגל נפתח, או השלב הבא שחסר */
+function nextCTA(from){
+  if (allDone() && spinsLeft() > 0)
+    return `<div class="fb good" style="margin-top:20px"><b>🎡 הגלגל נפתח!</b>
+      סיימת את כל ארבעת השלבים — מגיע לך ${QUEST.spins === 1 ? "סיבוב" : QUEST.spins + " סיבובים"}.</div>
+      <div class="row"><button class="btn pri" id="ncta">🎡 לסובב את הגלגל</button></div>`;
+  const nx = STAGES.find(s => !stDone(s) && s.id !== from);
+  if (!nx) return "";
+  return `<div class="fb hint" style="margin-top:20px"><b>מה נשאר:</b>
+      ${nx.em} ${nx.name} — ${nx.at()}${nx.pc?"%":""} מתוך ${nx.of()}${nx.pc?"%":""}.</div>
+    <div class="row"><button class="btn pri" id="ncta">${nx.em} ${nx.note}</button></div>`;
+}
+function wireNext(){
+  const b = $("ncta"); if (!b) return;
+  b.onclick = () => {
+    if (allDone() && spinsLeft() > 0) return showTab("prize");
+    const nx = STAGES.find(s => !stDone(s));
+    showTab(nx ? nx.id : "prize");
+  };
+}
+
+/* כל שאלה שנענתה נספרת פעם אחת, בכל מצב תרגול */
+function sawQ(id){
+  const q = safeGet("qseen")||[];
+  if (q.includes(id)) return;
+  q.push(id); safeSet("qseen", q);
+  bump();
+  if (q.length >= BANK.length && !safeGet("pdone")){
+    safeSet("pdone", true); toast(`✍️ ענית על כל ${BANK.length} השאלות!`);
+  }
 }
 
 /* ===================== GAME — מיון מהיר ===================== */
@@ -1103,6 +1517,8 @@ function endGame(){
   if(gtimer){ clearInterval(gtimer); gtimer = null; }
   const g = G; G = null;
   if(!g) return;
+  /* סיבוב שלם שנגמר על השעון — זה השלב */
+  if (!safeGet("games")){ safeSet("games", 1); bump(); toast("⚡ סיימת סיבוב במשחק!"); }
   const best = safeGet("best") || 0;
   const record = g.score > best;
   if(record) safeSet("best", g.score);
@@ -1131,33 +1547,369 @@ function endGame(){
         <div>${miss.map(m =>
           `<div class="bone"><span class="nm">${m.t}</span><span class="dt"><b>${m.a}</b> — ${m.w}</span></div>`
         ).join("")}</div>` : `<div class="fb good" style="margin-top:20px"><b>בלי טעות אחת.</b> החומר הזה כבר יושב.</div>`}
+      ${nextCTA("game")}
       <div class="row">
-        <button class="btn pri" id="gagain">עוד סיבוב</button>
+        <button class="btn${allDone()&&spinsLeft()?"":" pri"}" id="gagain">עוד סיבוב</button>
         <button class="btn" id="gback">למסך הפתיחה</button>
       </div>
     </div>`;
   $("gagain").onclick = startGame;
   $("gback").onclick = renderGameHome;
+  wireNext();
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-/* ===================== TABS ===================== */
+/* ===================== PRIZE WHEEL ===================== */
+const WHEEL_SLICES = ['#D98198','#DFA862','#6FAE9C','#7196C2','#9A8ABE','#D4876B','#74A8BA','#C78BAB','#8FB183','#DCBC6C','#8089C0','#CC7C86'];
+let wRaf = 0;
+
+function renderPrize(){
+  $("bartitle").textContent = "גלגל הפרסים";
+  if (wRaf) { cancelAnimationFrame(wRaf); wRaf = 0; }
+
+  const wins = safeGet("wins")||[];
+
+  /* נעול: עדיין לא הושלמו כל השלבים */
+  if (!allDone()){
+    renderLock($("prize"), "הגלגל עוד נעול", "🎡",
+      `אחרי שכל ארבעת השלבים ירוקים — ${QUEST.spins === 1 ? "סיבוב אחד" : QUEST.spins + " סיבובים"} בגלגל.`,
+      STAGES.map(s => ({ok: stDone(s), em: s.em, t: s.name,
+        c: stDone(s) ? "✓" : `${s.at()}${s.pc?"%":""} / ${s.of()}${s.pc?"%":""}`})),
+      `<button class="btn pri" id="pnext">להמשיך בשלב הבא</button>`);
+    const nx = STAGES.find(s => !stDone(s));
+    $("pnext").onclick = () => showTab(nx ? nx.id : "video");
+    if (wins.length) $("prize").insertAdjacentHTML("beforeend", wonHTML(wins));
+    return;
+  }
+
+  /* הסיבוב כבר נוצל */
+  if (spinsLeft() === 0){
+    $("prize").innerHTML = `
+      <div class="hero" style="padding:14px 0 10px">
+        <h1 style="font-size:25px">🎉 סיימת הכול</h1>
+        <p>ארבעת השלבים ירוקים, והגלגל כבר סובב.</p>
+      </div>
+      ${wonHTML(wins)}
+      <div class="card" style="margin-top:12px">
+        <h2 style="font-size:18px;margin-bottom:8px">ומכאן?</h2>
+        <p style="color:var(--muted);font-size:15px;margin:0 0 4px">
+          המבדק ב${QUEST.examTxt}. אפשר להמשיך לתרגל כמה שרוצים —
+          ״רק מה שטעיתי״ הוא הכי שווה עכשיו.</p>
+        <div class="row">
+          <button class="btn pri" id="pw">🎯 לתרגל מה שטעיתי</button>
+          <button class="btn" id="pg">⚡ עוד סיבוב במשחק</button>
+        </div>
+      </div>
+      ${parentLink()}`;
+    $("pw").onclick = () => { showTab("practice"); start("wrong"); };
+    $("pg").onclick = () => showTab("game");
+    wireParent();
+    return;
+  }
+
+  /* פתוח — הגלגל */
+  const prizes = prizeList(), n = prizes.length;
+  $("prize").innerHTML = `
+    <section class="wstage">
+      <p class="whead">🎡 הרווחת סיבוב!</p>
+      <div class="wheelwrap"><canvas id="wheel" aria-label="גלגל הפרסים"></canvas><canvas id="confetti" aria-hidden="true"></canvas></div>
+      <div class="wlabel" id="wlabel">לחץ וגלה מה זכית ✨</div>
+      <button class="spinbig" id="go">לסובב!</button>
+    </section>
+    ${wins.length ? wonHTML(wins) : ""}
+    ${parentLink()}`;
+  wireParent();
+
+  const cv = $("wheel"), ctx = cv.getContext("2d"), cf = $("confetti"), cfx = cf.getContext("2d");
+  const availW = Math.round(cv.parentElement.getBoundingClientRect().width) || 320;
+  const size = Math.round(Math.max(160, Math.min(360, availW)));
+  const dpr = Math.min(window.devicePixelRatio||1, 3);
+  for (const c of [cv, cf]){
+    c.style.width = c.style.height = size+"px"; c.width = c.height = size*dpr;
+    c.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  }
+  const C = size/2, seg = Math.PI*2/n, R = C - size*0.075, RIM = C - size*0.02;
+  const label = $("wlabel");
+  let rot = 0, spinning = false, lastIdx = -1, tilt = 0, winIdx = -1;
+  const under = () => { const a = ((-rot)%(Math.PI*2)+Math.PI*2)%(Math.PI*2); return Math.floor(a/seg)%n; };
+
+  function draw(now){
+    ctx.clearRect(0,0,size,size);
+    const rim = ctx.createLinearGradient(0,0,size,size);
+    rim.addColorStop(0,"#EBD6A2"); rim.addColorStop(.5,"#CDA75E"); rim.addColorStop(1,"#E2C688");
+    ctx.beginPath(); ctx.arc(C,C,RIM,0,Math.PI*2); ctx.fillStyle = rim; ctx.fill();
+    ctx.beginPath(); ctx.arc(C,C,RIM,0,Math.PI*2); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(120,70,0,.35)"; ctx.stroke();
+
+    for (let k=0;k<n;k++){
+      const a0 = rot + k*seg - Math.PI/2, base = WHEEL_SLICES[k%WHEEL_SLICES.length];
+      const gr = ctx.createRadialGradient(C,C,R*.15,C,C,R);
+      gr.addColorStop(0,"#ffffff"); gr.addColorStop(.18,base); gr.addColorStop(1,base);
+      ctx.beginPath(); ctx.moveTo(C,C); ctx.arc(C,C,R,a0,a0+seg); ctx.closePath();
+      ctx.fillStyle = gr; ctx.fill();
+      ctx.lineWidth = Math.max(2,size*.008); ctx.strokeStyle = "#fff"; ctx.stroke();
+      const mid = a0 + seg/2, er = R*.66;
+      const fs = Math.min(R*.3, (2*Math.PI*er/n)*.62);
+      ctx.font = `${Math.round(fs)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(0,0,0,.18)"; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2;
+      ctx.fillText(emOf(prizes[k]), C + Math.cos(mid)*er, C + Math.sin(mid)*er);
+      ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    }
+
+    if (winIdx >= 0){
+      for (let k=0;k<n;k++){
+        if (k === winIdx) continue;
+        const a0 = rot + k*seg - Math.PI/2;
+        ctx.beginPath(); ctx.moveTo(C,C); ctx.arc(C,C,R,a0,a0+seg); ctx.closePath();
+        ctx.fillStyle = "rgba(20,10,50,.45)"; ctx.fill();
+      }
+      const a0 = rot + winIdx*seg - Math.PI/2;
+      ctx.save(); ctx.beginPath(); ctx.moveTo(C,C); ctx.arc(C,C,R,a0,a0+seg); ctx.closePath();
+      ctx.lineWidth = Math.max(4,size*.018); ctx.strokeStyle = "#FFE27A";
+      ctx.shadowColor = "rgba(255,226,122,.9)"; ctx.shadowBlur = 18; ctx.stroke(); ctx.restore();
+    }
+
+    const sh = ctx.createRadialGradient(C,C-R*.5,R*.1,C,C,R);
+    sh.addColorStop(0,"rgba(255,255,255,.22)"); sh.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.beginPath(); ctx.arc(C,C,R,0,Math.PI*2); ctx.fillStyle = sh; ctx.fill();
+
+    const nb = 20, br = Math.max(3,size*.014), blink = Math.floor((now||0)/(spinning?90:450))%2;
+    for (let b=0;b<nb;b++){
+      const a = b/nb*Math.PI*2, x = C+Math.cos(a)*(R+(RIM-R)/2), y = C+Math.sin(a)*(R+(RIM-R)/2);
+      const on = (b%2) === blink;
+      ctx.beginPath(); ctx.arc(x,y,br,0,Math.PI*2); ctx.fillStyle = on?"#FFFFFF":"#F3E8CC"; ctx.fill();
+      if (on){ ctx.beginPath(); ctx.arc(x,y,br*2.2,0,Math.PI*2); ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fill(); }
+    }
+
+    const hr = size*.085;
+    const hub = ctx.createRadialGradient(C-hr*.3,C-hr*.3,hr*.2,C,C,hr);
+    hub.addColorStop(0,"#FBF2DC"); hub.addColorStop(1,"#CDA75E");
+    ctx.beginPath(); ctx.arc(C,C,hr,0,Math.PI*2); ctx.fillStyle = hub; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.font = `${Math.round(hr*1.05)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("🦴", C, C+1);
+
+    ctx.save(); ctx.translate(C, size*.035); ctx.rotate(tilt);
+    const pw = size*.065, ph = size*.11;
+    ctx.beginPath(); ctx.moveTo(-pw,0); ctx.quadraticCurveTo(0,-pw*.5,pw,0); ctx.lineTo(0,ph); ctx.closePath();
+    ctx.shadowColor = "rgba(0,0,0,.3)"; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = "#C96077"; ctx.fill();
+    ctx.shadowColor = "transparent"; ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.restore();
+
+    const i = under();
+    if (i !== lastIdx){ if (lastIdx !== -1 && spinning) tilt = -0.35; lastIdx = i; }
+    tilt *= 0.82;
+  }
+
+  const idle = t => { if (!document.body.contains(cv)) return; if (!spinning) draw(t); wRaf = requestAnimationFrame(idle); };
+  wRaf = requestAnimationFrame(idle);
+  if (document.fonts) document.fonts.ready.then(() => draw(performance.now()));
+
+  function confetti(){
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cols = ["#D98198","#DFA862","#6FAE9C","#7196C2","#9A8ABE","#DCBC6C","#fff"];
+    const bits = [...Array(90)].map(() => ({x:C, y:C, vx:(Math.random()-.5)*9, vy:-Math.random()*9-2,
+      r:Math.random()*Math.PI, vr:(Math.random()-.5)*.4, w:5+Math.random()*5, h:8+Math.random()*6,
+      c:cols[Math.floor(Math.random()*cols.length)]}));
+    const t0 = performance.now();
+    const step = t => {
+      cfx.clearRect(0,0,size,size);
+      for (const b of bits){ b.x+=b.vx; b.y+=b.vy; b.vy+=.28; b.vx*=.99; b.r+=b.vr;
+        cfx.save(); cfx.translate(b.x,b.y); cfx.rotate(b.r); cfx.fillStyle=b.c;
+        cfx.fillRect(-b.w/2,-b.h/2,b.w,b.h); cfx.restore(); }
+      if (t-t0 < 2200) requestAnimationFrame(step); else cfx.clearRect(0,0,size,size);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function showWin(pz){
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ov = document.createElement("div");
+    ov.className = "winov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true");
+    ov.innerHTML = `<canvas class="winconf" aria-hidden="true"></canvas>
+      <div class="wincard">
+        <p class="wtitle">זכית!</p>
+        <div class="wemoji">${emOf(pz)}</div>
+        <p class="wtext">${txOf(pz)}</p>
+        <button class="btn wclose" id="wclose">סגירה</button>
+      </div>`;
+    document.body.appendChild(ov);
+    const card = ov.querySelector(".wincard"), r = cv.getBoundingClientRect();
+    const sx = r.left + r.width/2, sy = r.top + r.height*0.18;
+    const cr = card.getBoundingClientRect();
+    const dx = sx - (cr.left + cr.width/2), dy = sy - (cr.top + cr.height/2);
+    const close = () => { ov.classList.add("out"); setTimeout(() => ov.remove(), 250);
+      document.removeEventListener("keydown", esc_); renderPrize(); };
+    const esc_ = e => { if (e.key === "Escape") close(); };
+    ov.querySelector("#wclose").onclick = close;
+    ov.addEventListener("click", e => { if (e.target === ov) close(); });
+    document.addEventListener("keydown", esc_);
+    if (!reduce && card.animate) card.animate([
+      {transform:`translate(${dx}px,${dy}px) scale(.12) rotate(-540deg)`, opacity:0},
+      {transform:`translate(${dx*.3}px,${dy*.3}px) scale(.8) rotate(-120deg)`, opacity:1, offset:.6},
+      {transform:"translate(0,0) scale(1.08) rotate(6deg)", offset:.85},
+      {transform:"translate(0,0) scale(1) rotate(0)"}
+    ], {duration:1100, easing:"cubic-bezier(.2,.8,.2,1)"});
+
+    const c = ov.querySelector(".winconf"), x = c.getContext("2d");
+    const dpr_ = Math.min(window.devicePixelRatio||1,2), W_ = window.innerWidth, H_ = window.innerHeight;
+    c.width = W_*dpr_; c.height = H_*dpr_; c.style.width = W_+"px"; c.style.height = H_+"px";
+    x.setTransform(dpr_,0,0,dpr_,0,0);
+    if (reduce) return;
+    const cols = ["#D98198","#DFA862","#6FAE9C","#7196C2","#9A8ABE","#DCBC6C","#ffffff"];
+    const bits = [...Array(160)].map((_,i) => ({x:W_/2+(Math.random()-.5)*80, y:H_/2,
+      vx:(Math.random()-.5)*16, vy:-Math.random()*16-4, r:Math.random()*6, vr:(Math.random()-.5)*.4,
+      w:6+Math.random()*6, h:9+Math.random()*8, c:cols[i%cols.length]}));
+    const t0 = performance.now();
+    setTimeout(() => {
+      const st_ = t => { x.clearRect(0,0,W_,H_);
+        for (const b of bits){ b.x+=b.vx; b.y+=b.vy; b.vy+=.32; b.vx*=.99; b.r+=b.vr;
+          x.save(); x.translate(b.x,b.y); x.rotate(b.r); x.fillStyle=b.c;
+          x.fillRect(-b.w/2,-b.h/2,b.w,b.h); x.restore(); }
+        if (t-t0 < 3600 && document.body.contains(c)) requestAnimationFrame(st_); else x.clearRect(0,0,W_,H_); };
+      requestAnimationFrame(st_);
+    }, 650);
+  }
+
+  $("go").onclick = () => {
+    if (spinning || spinsLeft() === 0) return;
+    spinning = true; lastIdx = -1; winIdx = -1;
+    label.textContent = "מסתובב…"; $("go").disabled = true;
+    const win = Math.floor(Math.random()*n);
+    const start_ = rot, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const target = -(win*seg + seg/2 + (Math.random()-.5)*seg*.6);
+    const total = reduce ? 1 : 5200, t0 = performance.now();
+    const final = start_ + ((((target-start_)%(Math.PI*2))+Math.PI*2)%(Math.PI*2)) + Math.PI*2*(reduce?0:7);
+    function frame(t){
+      const k = Math.min(1,(t-t0)/total), e = 1 - Math.pow(1-k,4);
+      rot = start_ + (final-start_)*e; draw(t);
+      if (k < 1){ requestAnimationFrame(frame); return; }
+      spinning = false;
+      const pz = prizes[win];
+      safeSet("spins", (safeGet("spins")||0) + 1);
+      const w = safeGet("wins")||[];
+      w.unshift({p:pz, at:new Date().toISOString()});
+      safeSet("wins", w.slice(0,20));
+      winIdx = win; draw(performance.now()); confetti();
+      label.textContent = `${emOf(pz)} ${txOf(pz)}`;
+      bump();
+      setTimeout(() => { if (document.body.contains(cv)) showWin(pz); }, 1300);
+    }
+    requestAnimationFrame(frame);
+  };
+}
+
+function wonHTML(wins){
+  return `<div class="card" style="margin-top:14px">
+    <h2 style="font-size:18px;margin-bottom:12px">🏆 ${wins.length === 1 ? "מה זכית" : "במה זכית"}</h2>
+    ${wins.map(w => {
+      const d = new Date(w.at);
+      const dd = isNaN(d) ? "" : `${d.getDate()}.${d.getMonth()+1}`;
+      return `<div class="wonitem"><span class="we">${emOf(w.p)}</span>
+        <span class="wn">${txOf(w.p)}</span><span class="wd">${dd}</span></div>`;
+    }).join("")}
+    <p class="note" style="margin-top:14px;text-align:start">תראה את זה לאמא או לאבא — זה מגיע לך.</p>
+  </div>`;
+}
+
+/* ===================== להורים — עריכת הפרסים ===================== */
+function parentLink(){ return `<button class="parentlink" id="plink">⚙️ להורים — לשנות את הפרסים</button>`; }
+function wireParent(){ const b = $("plink"); if (b) b.onclick = prizeEditor; }
+
+function prizeEditor(){
+  if (wRaf){ cancelAnimationFrame(wRaf); wRaf = 0; }
+  $("bartitle").textContent = "להורים · הפרסים";
+  const list = prizeList().slice();
+
+  const paint = () => {
+    $("prize").innerHTML = `
+      <div class="hero" style="padding:12px 0 10px">
+        <h1 style="font-size:23px">⚙️ הפרסים בגלגל</h1>
+        <p>מה שכתוב כאן זה מה שגור יכול לזכות בו.<br>אימוג׳י בהתחלה, ואחריו הפרס.</p>
+      </div>
+      <div class="card">
+        <div id="pzl">${list.map((p,i) => `
+          <div class="pzrow">
+            <input type="text" value="${p.replace(/"/g,"&quot;")}" data-i="${i}" aria-label="פרס ${i+1}">
+            <button class="pzdel" data-d="${i}" aria-label="להסיר">✕</button>
+          </div>`).join("")}</div>
+        <div class="row">
+          <button class="btn sm" id="pzadd">+ עוד פרס</button>
+          <button class="btn sm" id="pzrst">לחזור לרשימה המקורית</button>
+        </div>
+        <div class="fb hint" style="margin-top:16px">
+          <b>כמה סיבובים?</b> כרגע ${QUEST.spins === 1 ? "סיבוב אחד" : QUEST.spins + " סיבובים"},
+          שנפתח רק אחרי שכל ארבעת השלבים הושלמו.
+          ${(safeGet("spins")||0) > 0 ? "<br>גור כבר סובב." : ""}
+        </div>
+        <div class="row">
+          <button class="btn pri" id="pzsave">לשמור</button>
+          <button class="btn" id="pzback">חזרה</button>
+        </div>
+        ${(safeGet("spins")||0) > 0 ? `<div class="row"><button class="btn sm" id="pzmore">🎡 לתת לו עוד סיבוב</button></div>` : ""}
+      </div>`;
+
+    $("pzl").querySelectorAll("input").forEach(inp =>
+      inp.oninput = () => { list[+inp.dataset.i] = inp.value; });
+    $("pzl").querySelectorAll("[data-d]").forEach(b =>
+      b.onclick = () => { if (list.length <= 2) { toast("צריך לפחות שני פרסים בגלגל."); return; }
+        list.splice(+b.dataset.d,1); paint(); });
+    $("pzadd").onclick = () => { list.push("🎁 פרס חדש"); paint(); };
+    $("pzrst").onclick = () => { list.length = 0; QUEST.prizes.forEach(p => list.push(p)); paint(); };
+    $("pzsave").onclick = () => {
+      const clean = list.map(s => s.trim()).filter(Boolean);
+      if (clean.length < 2){ toast("צריך לפחות שני פרסים בגלגל."); return; }
+      safeSet("prizes", clean); toast("נשמר. הגלגל מעודכן."); renderPrize();
+    };
+    $("pzback").onclick = renderPrize;
+    const m = $("pzmore");
+    if (m) m.onclick = () => { safeSet("spins", Math.max(0,(safeGet("spins")||0)-1)); bump();
+      toast("נוסף לו עוד סיבוב."); renderPrize(); };
+  };
+  paint();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ===================== NAVIGATION ===================== */
+const SECTIONS = ["video","home","quiz","result","study","game","prize"];
+function hideAll(){ SECTIONS.forEach(id => { const e = $(id); if (e) e.hidden = true; }); $("back").hidden = true; }
+
 function showTab(t){
   stopGame();
-  $("tabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  $("study").hidden = t !== "study";
-  $("game").hidden  = t !== "game";
-  if(t === "practice"){ renderHome(); }
-  else {
-    $("home").hidden = true; $("quiz").hidden = true; $("result").hidden = true; $("back").hidden = true;
-    if(t === "study"){ renderStudy(); $("bartitle").textContent = "סיכום החומר · עמ׳ 22–27"; }
-    else { renderGameHome(); }
+  if (wRaf){ cancelAnimationFrame(wRaf); wRaf = 0; }
+  if (vEl){ try { vEl.pause(); } catch(e){} vEl = null; }
+
+  /* השער: בלי הסרטון שום שלב אחר לא נפתח */
+  if (t !== "video" && !stDone(STAGES[0])){
+    hideAll(); $("video").hidden = false;
+    const pct = Math.round(vidPct()*100);
+    $("video").innerHTML = "";
+    renderLock($("video"), "קודם הסרטון", "🎬",
+      "המורה מסבירה בסרטון בדיוק את מה שיופיע במבדק. אחרי הצפייה כל השאר נפתח.",
+      [{ok:false, em:"🎬", t:"לצפות בסרטון של המורה", c:`${pct}%`}],
+      `<button class="btn pri" id="tovid">לצפות בסרטון ▶</button>`);
+    $("tovid").onclick = () => showTab("video");
+    drawJourney();
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
   }
+
+  hideAll();
+  if (t === "video"){ $("video").hidden = false; renderVideo(); }
+  else if (t === "practice"){ renderHome(); }
+  else if (t === "study"){ $("study").hidden = false; renderStudy(); $("bartitle").textContent = "סיכום החומר · עמ׳ 22–27"; }
+  else if (t === "game"){ $("game").hidden = false; renderGameHome(); }
+  else if (t === "prize"){ $("prize").hidden = false; renderPrize(); }
+
+  drawJourney();
   window.scrollTo({top:0, behavior:"smooth"});
 }
-$("tabs").querySelectorAll("button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
-renderHome();
+/* ===================== START ===================== */
+drawJourney();
+showTab(stDone(STAGES[0]) ? "practice" : "video");
 </script>
 </body>
 </html>
