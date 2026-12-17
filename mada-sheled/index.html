@@ -689,6 +689,23 @@ $("theme").onclick = () => {
 function safeGet(k){ try { return JSON.parse(localStorage.getItem(KEY)||"{}")[k]; } catch(e){ return undefined; } }
 function safeSet(k,v){ try { const o = JSON.parse(localStorage.getItem(KEY)||"{}"); o[k]=v; localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
 
+/* ---- איפוס בקישור: ?reset=1 ----
+   ההתקדמות יושבת ב-localStorage של המכשיר שעליו פתחו, ולכן אי אפשר לאפס
+   אותה מרחוק. זה הקיצור: פותחים את הכתובת הזו על המכשיר עצמו, וזהו.
+   הפרסים וערכת הצבע נשמרים, והפרמטר נמחק מהכתובת כדי שרענון לא יאפס שוב. */
+let WAS_RESET = false;
+(function(){
+  try{
+    if (!/[?&]reset=1\b/.test(location.search)) return;
+    const keep = safeGet("prizes"), th = safeGet("theme");
+    localStorage.removeItem(KEY);
+    if (keep) safeSet("prizes", keep);
+    if (th) safeSet("theme", th);
+    history.replaceState(null, "", location.pathname);
+    WAS_RESET = true;
+  }catch(e){}
+})();
+
 const TOPICS = [...new Set(BANK.map(q=>q.t))];
 const TCOLOR = {}; TOPICS.forEach((t,i)=>TCOLOR[t] = (i%6)+1);
 
@@ -836,7 +853,28 @@ function drawJourney(){
 }
 
 /* נקרא בכל פעם שמשהו התקדם */
-function bump(){ drawJourney(); }
+/* ---- תמונת מצב לעמוד הבית של גור ----
+   העמוד ב-/yaella/gur/ יושב על אותו origin ולכן יכול לקרוא את המפתח הזה,
+   אבל אסור לו להכיר את הפנימיות: כמה שאלות יש, כמה מקטעים, ומה נחשב
+   "צפה בסרטון". אז השלבים מדווחים על עצמם לכאן, והעמוד רק קורא.
+   זו כתיבה בלבד — שום לוגיקה של האפליקציה לא תלויה בשדה הזה. */
+function writeSummary(){
+  try{
+    const nx = STAGES.find(s => !stDone(s));
+    safeSet("sum", {
+      v: 1,
+      at: Date.now(),
+      stages: STAGES.map(s => ({id:s.id, em:s.em, lab:s.lab, name:s.name,
+                                unit:s.unit, at:s.at(), of:s.of(), pc:!!s.pc})),
+      done:  allDone(),
+      next:  nx ? nx.id : (spinsLeft() > 0 ? "prize" : null),
+      spins: spinsLeft(),
+      wins:  (safeGet("wins")||[]).length
+    });
+  }catch(e){}
+}
+
+function bump(){ drawJourney(); writeSummary(); }
 
 /* ===================== VIDEO — השער ===================== */
 let vEl = null, vTick = null;
@@ -2235,8 +2273,9 @@ function showTab(t){
 }
 
 /* ===================== START ===================== */
-drawJourney();
+bump();
 showTab(stDone(STAGES[0]) ? "practice" : "video");
+if (WAS_RESET) setTimeout(() => toast("↺ ההתקדמות אופסה — מתחילים מהסרטון."), 500);
 </script>
 </body>
 </html>

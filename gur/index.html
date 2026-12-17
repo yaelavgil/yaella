@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="עמוד הבית של גור — בוחרים מה לתרגל היום, ורואים מה הכי דחוף לפי המבחן הקרוב.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="מה מתרגלים היום?">
+<meta property="og:description" content="כל התרגולים של גור במקום אחד, לפי מה שהכי דחוף.">
+<meta property="og:url" content="https://yaelavgil.github.io/yaella/gur/">
+<link rel="icon" href="/yaella/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/yaella/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/yaella/apple-touch-icon.png">
+<title>מה מתרגלים היום?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* ערכת הצבע, הפונטים והכרטיסים לקוחים מ-mada-sheled — כדי שהמעבר בין
+   העמוד הזה לתרגול לא ירגיש כמו מעבר בין שני אתרים. */
+:root{
+  color-scheme:light;
+  --bg:#FAF6F0; --surface:#FFFFFF; --ink:#242B38; --muted:#6B7280; --line:#E7E0D6; --shadow:#E2DAD0; --on:#FFFFFF;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --c1:#B2593A; --t1:#F4E4DB;  --c2:#3F6490; --t2:#E0E8F1;  --c3:#8E7034; --t3:#F2EADA;
+  --c4:#44775B; --t4:#DEEAE2;  --c5:#6A5B8C; --t5:#E7E3EF;  --c6:#9D5468; --t6:#F2E2E6;
+  --good:#3C7A57; --goodbg:#E0EFE6; --bad:#B14A43; --badbg:#F6E3E1;
+  --f-display:"Fredoka","Rubik",system-ui,sans-serif;
+  --f-body:"Rubik",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151927; --surface:#242B40; --ink:#F2EEE3; --muted:#A9AFC6; --line:#323A57; --shadow:#0B0E19; --on:#111522;
+  --c1:#FF8A50; --t1:#45291B;  --c2:#78AEFF; --t2:#1B2D4C;  --c3:#F2C14E; --t3:#3F3418;
+  --c4:#55D592; --t4:#173A29;  --c5:#B094FF; --t5:#2E2650;  --c6:#FF74A8; --t6:#461D30;
+  --good:#5BD999; --goodbg:#173A28; --bad:#FF8379; --badbg:#46201E; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#151927; --surface:#242B40; --ink:#F2EEE3; --muted:#A9AFC6; --line:#323A57; --shadow:#0B0E19; --on:#111522;
+  --c1:#FF8A50; --t1:#45291B;  --c2:#78AEFF; --t2:#1B2D4C;  --c3:#F2C14E; --t3:#3F3418;
+  --c4:#55D592; --t4:#173A29;  --c5:#B094FF; --t5:#2E2650;  --c6:#FF74A8; --t6:#461D30;
+  --good:#5BD999; --goodbg:#173A28; --bad:#FF8379; --badbg:#46201E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 44px}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+
+/* ---------- כותרת ---------- */
+.bar{display:flex;align-items:center;gap:10px;padding-block:16px 8px}
+.bar .ttl{font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--muted);flex:1;min-width:0}
+.icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surface);
+  border:1px solid var(--line);font-size:17px;flex:none}
+.icon:active{transform:scale(.94)}
+.hero{padding:6px 0 18px}
+.hero h1{font-size:clamp(30px,8.5vw,40px);line-height:1.15;font-weight:700}
+.hero p{margin:8px 0 0;color:var(--muted);font-size:15px}
+
+/* ---------- כרטיס מקצוע ---------- */
+.subj{display:block;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;padding:18px 18px 20px;box-shadow:0 4px 0 var(--shadow);margin-bottom:16px;
+  position:relative;transition:.15s var(--ease)}
+.subj:active{transform:scale(.985)}
+/* הדחוף: מסגרת צבעונית, הילה רכה, וסרט בפינה. הרגוע נשאר בדיוק כמו שהוא. */
+.subj.hot{border:2px solid var(--c1);box-shadow:0 4px 0 var(--shadow),0 0 0 4px color-mix(in srgb,var(--c1) 16%,transparent)}
+.ribbon{position:absolute;inset-block-start:-11px;inset-inline-start:18px;background:var(--c1);color:var(--on);
+  font-family:var(--f-display);font-weight:700;font-size:12.5px;padding:3px 12px;border-radius:99px;
+  box-shadow:0 2px 0 var(--shadow);white-space:nowrap}
+
+.shead{display:flex;align-items:flex-start;gap:13px}
+.sem{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:29px;flex:none;
+  background:var(--t2);border:1px solid var(--line)}
+.stxt{flex:1;min-width:0}
+.stxt h2{font-size:22px;font-weight:600;line-height:1.25}
+.stxt .ssub{color:var(--muted);font-size:14px;margin-top:1px}
+
+/* שעון המבחן */
+.when{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:700;font-size:13.5px;
+  padding:4px 12px;border-radius:99px;margin-top:11px;background:var(--t3);color:var(--ink);border:1px solid var(--line)}
+.when.hot{background:var(--c1);color:var(--on);border-color:var(--c1)}
+.when.soon{background:var(--t1);color:var(--ink);border-color:var(--c1)}
+.when.calm{background:var(--bg)}
+
+/* התקדמות */
+.prog{height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin:16px 0 7px}
+.prog i{display:block;height:100%;background:var(--c4);border-radius:99px;transition:width .4s var(--ease)}
+.pmeta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.pmeta b{font-family:var(--f-display);color:var(--ink);font-weight:600}
+
+/* שרשרת השלבים — אותו רעיון של "מסע" שיש בתוך האפליקציה */
+.steps{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:4px 10px;border-radius:99px;
+  border:1px solid var(--line);background:var(--bg);color:var(--muted);white-space:nowrap}
+.step.done{background:var(--goodbg);border-color:var(--good);color:var(--ink);font-weight:500}
+.step.now{background:var(--t2);border-color:var(--c2);color:var(--ink);font-weight:700}
+
+/* מה הצעד הבא */
+.next{margin-top:15px;padding:13px 15px;border-radius:15px;background:var(--bg);border:1px solid var(--line);
+  font-size:14.5px;line-height:1.55}
+.next b{font-family:var(--f-display);font-weight:600}
+.subj.hot .next{background:var(--t1);border-color:var(--c1)}
+
+.go{display:block;margin-top:16px;padding:15px 18px;border-radius:16px;font-family:var(--f-display);font-weight:600;
+  font-size:18px;text-align:center;background:var(--surface);border:2px solid var(--line)}
+.subj.hot .go{background:var(--c1);color:var(--on);border-color:var(--c1)}
+
+/* ---------- תחתית ---------- */
+.foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;
+  display:grid;gap:7px}
+.foot b{color:var(--ink)}
+.sep{font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--muted);letter-spacing:.04em;
+  margin:4px 0 12px;display:flex;align-items:center;gap:10px}
+.sep::after{content:"";flex:1;height:1px;background:var(--line)}
+
+@media (max-width:380px){
+  .sem{width:46px;height:46px;font-size:25px}
+  .stxt h2{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <span class="ttl" id="bartitle">התרגולים של גור</span>
+    <button class="icon" id="theme" aria-label="מצב כהה או בהיר">🌓</button>
+  </div>
+
+  <div class="hero">
+    <h1 id="hhead">מה מתרגלים היום?</h1>
+    <p id="hsub"></p>
+  </div>
+
+  <div id="cards"></div>
+
+  <div class="foot" id="foot"></div>
+
+</div>
+
+<script>
+/* ============================================================
+   המקצועות והמבחנים — נתונים, לא קוד.
+   זה הבלוק היחיד שצריך לגעת בו כדי להוסיף מקצוע או מבחן חדש:
+
+     exam  — תאריך המבחן "YYYY-MM-DD", או null כשאין מבחן קרוב.
+     read  — הפונקציה שקוראת את ההתקדמות האמיתית מה-localStorage
+             של אותה אפליקציה. מחזירה null אם עוד לא נגעו בה בכלל.
+
+   הכול יושב על אותו origin (yaelavgil.github.io), ולכן העמוד הזה
+   רשאי לקרוא את ההתקדמות של כל אפליקציה. הוא קורא בלבד — הוא לא
+   כותב לאף אפליקציה ולא משנה בה כלום.
+   ============================================================ */
+const SUBJECTS = [
+  {
+    id:"mada-sheled",
+    em:"🔬", tone:4,
+    title:"מדעים",
+    sub:"השלד, השרירים והמפרקים",
+    url:"../mada-sheled/",
+    exam:"2026-12-22",
+    examLabel:"מבדק",
+    read:readMada
+  },
+  {
+    id:"english",
+    em:"🔤", tone:2,
+    title:"אנגלית",
+    sub:"מסע האותיות A→Z",
+    url:"../english-ready/",
+    exam:null,                 /* המבחן של 23.11 עבר. כשיהיה חדש — לכתוב כאן תאריך. */
+    examLabel:"מבחן",
+    read:readEnglish
+  }
+];
+
+/* ============================================================ */
+const $ = id => document.getElementById(id);
+
+/* --- מצב כהה/בהיר, נשמר בנפרד לעמוד הזה --- */
+const THEME_K = "gur-home-theme";
+try { const t = localStorage.getItem(THEME_K); if (t) document.documentElement.dataset.theme = t; } catch(e){}
+$("theme").onclick = () => {
+  const dark = matchMedia("(prefers-color-scheme:dark)").matches;
+  const cur = document.documentElement.dataset.theme || (dark ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_K, next); } catch(e){}
+};
+
+/* --- קריאה בטוחה מה-localStorage: מפתח חסר או שבור מחזיר null --- */
+function store(key){
+  try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : null; } catch(e){ return null; }
+}
+
+/* ============================================================
+   ימים עד המבחן. סופרים ימי לוח, לא שעות:
+   מבחן מחר בבוקר הוא "מחר" גם אם נשארו 14 שעות.
+   ============================================================ */
+function daysTo(iso){
+  if (!iso) return null;
+  const [y,m,d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return null;
+  const ex = new Date(y, m-1, d), t = new Date();
+  ex.setHours(0,0,0,0); t.setHours(0,0,0,0);
+  return Math.round((ex - t) / 864e5);
+}
+const HE_DAY = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+function dateHe(iso){
+  const [y,m,d] = iso.split("-").map(Number);
+  const dt = new Date(y, m-1, d);
+  return `יום ${HE_DAY[dt.getDay()]}, ${d}.${m}`;
+}
+
+/* הטקסט והדרגה של שעון המבחן */
+function whenOf(n, label){
+  if (n === null)            return {cls:"calm", txt:"אין מבחן קרוב", hot:false};
+  if (n < 0)                 return {cls:"calm", txt:`ה${label} כבר עבר`,  hot:false};
+  if (n === 0)               return {cls:"hot",  txt:`ה${label} היום!`,     hot:true};
+  if (n === 1)               return {cls:"hot",  txt:`ה${label} מחר!`,      hot:true};
+  if (n === 2)               return {cls:"hot",  txt:"עוד יומיים",          hot:true};
+  if (n <= 7)                return {cls:"soon", txt:`עוד ${n} ימים`,       hot:true};
+  if (n <= 14)               return {cls:"soon", txt:`עוד ${n} ימים`,       hot:false};
+  return {cls:"calm", txt:`עוד ${n} ימים`, hot:false};
+}
+
+/* ============================================================
+   מדעים — השלד והשרירים.
+   האפליקציה כותבת לעצמה תמונת מצב בשדה "sum", ולכן העמוד הזה לא
+   צריך לדעת כמה שאלות יש או מה נחשב "צפה בסרטון" — הוא רק קורא.
+   אם עוד לא נפתחה מאז העדכון אין "sum", ואז נופלים בחזרה לשדות
+   הגולמיים. שם הסרטון הוא כן/לא בלבד, כי אחוז הצפייה מחושב
+   בתוך האפליקציה ואין טעם לנחש אותו כאן.
+   ============================================================ */
+function readMada(){
+  const raw = store("mada-sheled-v1");
+  if (!raw || !Object.keys(raw).length) return null;
+
+  const s = raw.sum;
+  if (s && s.v === 1 && Array.isArray(s.stages)){
+    const stages = s.stages.map(x => ({
+      em:x.em, lab:x.lab, name:x.name, unit:x.unit,
+      at:x.at, of:x.of, pc:x.pc, done:x.at >= x.of
+    }));
+    return packMada(stages, s.wins||0, s.spins||0);
+  }
+
+  /* גיבוי: קריאה מהשדות הגולמיים */
+  const n = k => (Array.isArray(raw[k]) ? raw[k].length : (raw[k]||0));
+  const stages = [
+    {em:"🎬", lab:"סרטון", name:"הסרטון של המורה", unit:"",         at:raw.vdone?1:0, of:1,  done:!!raw.vdone},
+    {em:"📖", lab:"סיכום", name:"הסיכום של המורה", unit:"מקטעים",   at:n("secs"),     of:8,  done:n("secs")  >= 8},
+    {em:"✍️", lab:"תרגול", name:"השאלות",          unit:"שאלות",    at:n("qseen"),    of:35, done:n("qseen") >= 35},
+    {em:"⚡", lab:"משחק",  name:"מיון מהיר",        unit:"סיבובים",  at:n("games"),    of:1,  done:n("games") >= 1}
+  ];
+  return packMada(stages, n("wins"), 0);
+}
+
+function packMada(stages, wins, spins){
+  /* אחרי איפוס תמונת המצב קיימת אבל כולה אפסים. זה "עוד לא התחיל",
+     ולא 0% — 0% נראה כמו כישלון, ולא בשביל זה הוא נכנס. */
+  if (stages.every(s => !s.at) && !wins) return null;
+
+  const nx   = stages.find(s => !s.done);
+  const done = stages.filter(s => s.done).length;
+  /* אחוז: ממוצע ההתקדמות בארבעת השלבים, לא רק כמה שלבים נסגרו —
+     ככה 20 שאלות מתוך 35 גם נראות על הפס. */
+  const pct = Math.round(100 * stages.reduce((a,s) => a + Math.min(1, s.of ? s.at/s.of : 0), 0) / stages.length);
+
+  let line, next;
+  if (!nx){
+    line = spins > 0 ? `כל השלבים ירוקים · ${spins} ${spins===1?"סיבוב":"סיבובים"} בגלגל מחכים`
+                     : `כל השלבים ירוקים${wins ? ` · ${wins} ${wins===1?"פרס":"פרסים"}` : ""}`;
+    next = spins > 0 ? "🎡 <b>לסובב את הגלגל</b> — הרווחת את זה." : "✅ <b>סיימת הכול.</b> אפשר לחזור ולתרגל שוב לפני המבדק.";
+  } else {
+    line = `${done} מתוך ${stages.length} שלבים`;
+    const left = Math.max(0, nx.of - nx.at);
+    /* שלב שנמדד באחוזים (הסרטון) — לא אומרים עליו "נשארו 100 מהסרטון" */
+    next = nx.pc                   ? `${nx.em} הבא בתור: <b>${nx.name}</b>${nx.at ? ` — ${nx.at}% כבר מאחוריך.` : "."}`
+         : (nx.unit && nx.of > 1)  ? `${nx.em} הבא בתור: <b>${nx.name}</b> — נשארו ${left} ${nx.unit}.`
+         :                           `${nx.em} הבא בתור: <b>${nx.name}</b>.`;
+  }
+  return {pct, line, next, stages, started:true};
+}
+
+/* ============================================================
+   אנגלית — מסע 26 האותיות.
+   האפליקציה שומרת מקומית בכל שמירה, גם כשיש קישור הורה לענן:
+   עם ילד מקושר ל-english-ready-v1:<מזהה>, ובלעדיו ל-english-ready-v1.
+   לכן על המכשיר שגור מתרגל בו הקריאה המקומית מדויקת ועדכנית,
+   והעמוד הזה לא נוגע ב-Firebase בכלל.
+   ============================================================ */
+const ALPHA = "abcdefghijklmnopqrstuvwxyz";
+
+function readEnglish(){
+  let p = null;
+
+  /* הילד האחרון שהתרגל כאן */
+  const last = store("english-ready-v1:last");
+  if (last && last.id) p = store("english-ready-v1:" + last.id);
+
+  /* בלי קישור הורה — ההתקדמות יושבת במפתח הראשי */
+  if (!p) p = store("english-ready-v1");
+
+  /* ואם יש בדיוק ילד אחד שמור, זה הוא */
+  if (!p){
+    try {
+      const pre = "english-ready-v1:";
+      const ids = Object.keys(localStorage)
+        .filter(k => k.startsWith(pre) && !/:(last|orphan|sfx|pdash)$/.test(k));
+      if (ids.length === 1) p = store(ids[0]);
+    } catch(e){}
+  }
+  if (!p || !Object.keys(p).length) return null;
+
+  const J    = p.jour || {};
+  const n    = +J.n || 0;
+  const days = [...new Set(p.days || [])];
+  const wins = (p.wins || []).length;
+
+  /* אותו כלל: פרופיל ריק הוא "עוד לא התחיל", לא 0% */
+  if (!n && !days.length && !wins && !(+p.stars)) return null;
+
+  /* במסלול הדרכון מספר התחנות נקבע בתוך האפליקציה ולא ידוע כאן,
+     ולכן מציגים תחנה בלי מכנה ובלי פס — ולא ממציאים אחוז. */
+  const passport = (+J.lv || 1) >= 2 && !!J.jid;
+
+  const pct  = passport ? null : Math.round(100 * Math.min(1, n/26));
+  const letter = (ALPHA[Math.min(n,25)] || "z").toUpperCase();
+
+  const line = passport
+    ? `מסע הדרכון · תחנה ${n+1}`
+    : (n >= 26 ? "סיים את כל 26 האותיות" : `האות ${letter} · ${n} מתוך 26`);
+
+  const todayIso = (d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)(new Date());
+  const didToday = days.some(x => String(x).replace(/-(\d)(?=-|$)/g, "-0$1") === todayIso);
+
+  const next = didToday
+    ? `✅ <b>כבר תרגלת היום.</b> אפשר עוד, אם בא לך.`
+    : (passport ? `🔤 להמשיך ל<b>תחנה הבאה</b> במסע.`
+                : (n >= 26 ? `🔤 <b>סיימת את המסע.</b> אפשר לתרגל שוב.`
+                           : `🔤 הבאה בתור: <b>האות ${letter}</b>.`));
+
+  const extra = [];
+  if (days.length) extra.push(`${days.length} ימי תרגול`);
+  if (wins)        extra.push(`${wins} ${wins===1?"פרס":"פרסים"}`);
+
+  return {pct, line, next, extra, started:true, stages:null};
+}
+
+/* ============================================================
+   ציור הכרטיסים
+   ============================================================ */
+function cardHTML(s, w, pr, isTop){
+  const hot = w.hot;
+
+  const bar = (pr && pr.pct !== null && pr.pct !== undefined) ? `
+    <div class="prog"><i style="width:${pr.pct}%;background:var(--c${s.tone})"></i></div>
+    <div class="pmeta"><span><b>${pr.pct}%</b> ${pr.line}</span>
+      ${pr.extra && pr.extra.length ? `<span>${pr.extra.join(" · ")}</span>` : ""}</div>` : (pr ? `
+    <div class="pmeta" style="margin-top:16px"><span><b>${pr.line}</b></span>
+      ${pr.extra && pr.extra.length ? `<span>${pr.extra.join(" · ")}</span>` : ""}</div>` : "");
+
+  const nowIx = pr && pr.stages ? pr.stages.findIndex(x => !x.done) : -1;
+  const steps = (pr && pr.stages) ? `<div class="steps">${pr.stages.map((st,ix) => `
+      <span class="step${st.done?" done":(ix===nowIx?" now":"")}">${st.done?"✓":st.em} ${st.lab}${
+        st.done ? "" : (st.pc ? (st.at ? ` ${st.at}%` : "") : (st.of > 1 ? ` ${st.at}/${st.of}` : ""))}</span>`).join("")}</div>` : "";
+
+  /* עוד לא נגע באפליקציה — אומרים בדיוק את זה, בלי 0% שנראה ככישלון */
+  const body = pr
+    ? `${bar}${steps}<div class="next">${pr.next}</div>`
+    : `<div class="next">✨ <b>עוד לא התחלת כאן.</b><br>נכנסים, ומתחילים מההתחלה.</div>`;
+
+  return `<a class="subj${hot?" hot":""}" href="${s.url}">
+    ${isTop && hot ? `<span class="ribbon">⚡ הכי דחוף עכשיו</span>` : ""}
+    <div class="shead">
+      <span class="sem" style="background:var(--t${s.tone})">${s.em}</span>
+      <span class="stxt">
+        <h2>${s.title}</h2>
+        <span class="ssub">${s.sub}</span>
+        <br><span class="when ${w.cls}">${s.exam && w.cls!=="calm" ? "📅 " : ""}${w.txt}${
+          s.exam && daysTo(s.exam) >= 0 ? ` · ${dateHe(s.exam)}` : ""}</span>
+      </span>
+    </div>
+    ${body}
+    <span class="go">${pr ? "להמשיך מכאן ←" : "להתחיל ←"}</span>
+  </a>`;
+}
+
+function render(){
+  /* קוראים מצב אמיתי לכל מקצוע, מחשבים דחיפות, וממיינים:
+     קודם מי שיש לו מבחן קרוב, ואחר כך כל השאר. */
+  const rows = SUBJECTS.map(s => {
+    let pr = null;
+    try { pr = s.read(); } catch(e){ pr = null; }
+    const n = daysTo(s.exam);
+    return {s, pr, n, w:whenOf(n, s.examLabel)};
+  });
+
+  const rank = r => (r.n === null || r.n < 0) ? 9999 : r.n;
+  rows.sort((a,b) => rank(a) - rank(b));
+
+  const top = rows[0];
+  $("cards").innerHTML = rows.map((r,i) => cardHTML(r.s, r.w, r.pr, i === 0)).join("");
+
+  /* הכותרת אומרת את הדבר החשוב, בלי שצריך לקרוא את הכרטיסים */
+  if (top && top.w.hot){
+    $("hhead").textContent = top.n === 0 ? `ה${top.s.examLabel} ב${top.s.title} היום`
+                           : top.n === 1 ? `ה${top.s.examLabel} ב${top.s.title} מחר`
+                           : `${top.w.txt} ל${top.s.examLabel} ב${top.s.title}`;
+    $("hsub").textContent = `מתחילים מ${top.s.title} — זה מה שהכי דחוף. אחר כך כל השאר.`;
+  } else {
+    $("hhead").textContent = "מה מתרגלים היום?";
+    $("hsub").textContent  = "אין מבחן קרוב. בוחרים מה שבא לך.";
+  }
+
+  /* תחתית: כמה מבחנים ידועים, ומתי */
+  const withExam = rows.filter(r => r.n !== null && r.n >= 0)
+    .map(r => `<b>${r.s.title}</b> · ${dateHe(r.s.exam)} (${r.w.txt})`);
+  $("foot").innerHTML = (withExam.length
+      ? `<div>📅 מבחנים קרובים:</div>` + withExam.map(x => `<div>${x}</div>`).join("")
+      : `<div>📅 אין מבחן קרוב ביומן.</div>`)
+    + `<div style="margin-top:6px">ההתקדמות נשמרת בטלפון הזה, בכל אפליקציה בנפרד.</div>`;
+}
+
+render();
+/* חזרה לעמוד הזה אחרי תרגול — לרענן את המצב, לא להציג מספר ישן */
+addEventListener("pageshow", render);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+</script>
+</body>
+</html>
