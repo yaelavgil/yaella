@@ -297,6 +297,61 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes jbob{50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.jstep.prize.open .jdot{animation:none}}
 
+/* ---------- the world map: a path you walk, not a list ----------
+   הגיאומטריה כולה רצה ב-LTR בתוך המפה. אחרת כל left/rotate היה
+   מתהפך מול שאר הדף, והשביל היה מצייר את עצמו הפוך. */
+.world{position:relative;direction:ltr;margin:0 -4px;border-radius:26px;overflow:hidden;
+  border:1px solid var(--line);background:var(--surface)}
+.world>*{direction:rtl}
+.wsky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.world[data-bg="learn"] .wsky{background:
+  radial-gradient(130% 70% at 50% 0%, var(--t2) 0%, transparent 62%),
+  radial-gradient(90% 55% at 12% 100%, var(--t4) 0%, transparent 60%)}
+.world[data-bg="drill"] .wsky{background:
+  radial-gradient(130% 70% at 50% 0%, var(--t1) 0%, transparent 62%),
+  radial-gradient(90% 55% at 88% 100%, var(--t3) 0%, transparent 60%)}
+.world[data-bg="exam"] .wsky{background:
+  radial-gradient(130% 70% at 50% 0%, var(--t3) 0%, transparent 62%),
+  radial-gradient(90% 55% at 12% 100%, var(--t2) 0%, transparent 60%)}
+.wart{position:absolute;font-size:26px;opacity:.26;z-index:0;pointer-events:none;
+  animation:wfloat 7s ease-in-out infinite}
+.wart:nth-of-type(2){animation-delay:-2.3s}
+.wart:nth-of-type(3){animation-delay:-4.6s;font-size:20px}
+.wart:nth-of-type(4){animation-delay:-1.1s;font-size:22px}
+@keyframes wfloat{50%{transform:translateY(-11px) rotate(5deg)}}
+.wtrail{position:relative;z-index:1}
+.wpath{position:absolute;inset:0;width:100%;z-index:0;pointer-events:none}
+.wphase{position:absolute;inset-inline:14px;display:flex;align-items:center;gap:10px;z-index:2;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:9px 13px;
+  box-shadow:0 2px 0 var(--shadow)}
+.wphase.done{border-color:var(--good);background:var(--goodbg)}
+.wp-em{font-size:20px;line-height:1;flex:none}
+.wp-tx{flex:1;min-width:0}
+.wp-tx b{display:block;font-family:var(--f-display);font-size:16px}
+.wp-tx>span{display:block;font-size:12px;color:var(--muted)}
+.wp-n{font-size:17px;color:var(--good);font-weight:700;flex:none}
+.wnode{position:absolute;transform:translateX(-50%);display:grid;justify-items:center;gap:4px;
+  width:104px;background:none;z-index:2}
+.wdot{width:56px;height:56px;border-radius:19px;display:grid;place-items:center;font-size:27px;
+  background:var(--bg);border:3px solid var(--line);box-shadow:0 4px 0 var(--shadow);
+  transition:.18s var(--ease)}
+.wnode.done .wdot{background:var(--goodbg);border-color:var(--good)}
+.wnode.open .wdot{background:var(--surface);border-color:var(--c2);
+  box-shadow:0 4px 0 var(--shadow),0 0 0 4px var(--t2)}
+.wnode.lock{opacity:.45}
+.wnode.lock .wdot{box-shadow:none}
+.wnode:active:not([disabled]) .wdot{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.wnode.wheel.open .wdot{border-color:var(--c3);background:var(--t3);
+  box-shadow:0 4px 0 var(--shadow),0 0 0 4px var(--t3);animation:jbob 1.4s ease-in-out infinite}
+.wnm{font-family:var(--f-display);font-weight:600;font-size:12.5px;color:var(--ink);
+  line-height:1.25;text-align:center;direction:rtl}
+.wnode.lock .wnm{color:var(--muted)}
+.wat{font-size:11px;color:var(--c2);font-weight:700;direction:ltr}
+.wtick{position:absolute;top:-5px;inset-inline-end:16px;width:21px;height:21px;border-radius:50%;
+  background:var(--good);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:700;
+  border:2.5px solid var(--surface);z-index:3}
+@media (prefers-reduced-motion:reduce){.wart,.wnode.wheel.open .wdot{animation:none}}
+
 /* ---------- video ---------- */
 .vstage{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 4px 0 var(--shadow);
   background:var(--surface);margin-bottom:14px}
@@ -413,6 +468,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <!-- ===== VIDEO (the gate) ===== -->
   <section id="video" hidden></section>
 
+  <!-- ===== THE WORLD MAP — the home screen ===== -->
+  <section id="map" hidden>
+    <div class="hero" style="padding:12px 0 14px">
+      <h1 style="font-size:26px">🗺️ המסע בגוף</h1>
+      <p>שלושה שלבים · גלגל פרסים בסוף כל אחד</p>
+    </div>
+    <div id="mapmeter"></div>
+    <div class="world" id="world" data-bg="learn"></div>
+    <p class="note" id="mapnote"></p>
+    <div id="mapnext"></div>
+  </section>
+
   <!-- ===== HOME ===== -->
   <section id="home">
     <div class="hero">
@@ -424,6 +491,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="note" id="homenote"></p>
     <div id="hnext"></div>
   </section>
+
+  <!-- ===== EXAM — the third phase ===== -->
+  <section id="exam" hidden></section>
 
   <!-- ===== QUIZ ===== -->
   <section id="quiz" hidden>
@@ -775,41 +845,71 @@ const prizeList = () => { const p = safeGet("prizes"); return (Array.isArray(p) 
    השלבים — נתונים, לא קוד.
    כל שלב יודע לדווח על עצמו: כמה נעשה, כמה צריך, והאם נגמר.
    ============================================================ */
+const MOCK_N = 20;                          /* כמה שאלות בשלב השאלות */
 const STAGES = [
-  {id:"video", em:"🎬", lab:"סרטון", c:6, name:"הסרטון של המורה",
+  {id:"video", ph:"learn", em:"🎬", lab:"סרטון", c:6, name:"הסרטון של המורה",
    unit:"מהסרטון",
    at: () => Math.round(vidPct()*100), of: () => 100, pc: true,
    note:"לצפות בסרטון עד הסוף"},
 
-  {id:"study", em:"📖", lab:"סיכום", c:2, name:"הסיכום של המורה",
+  {id:"study", ph:"learn", em:"📖", lab:"סיכום", c:2, name:"הסיכום של המורה",
    unit:"מקטעים",
    at: () => (safeGet("secs")||[]).length, of: () => STUDY_SECS,
    note:`לפתוח את כל ${STUDY_SECS} המקטעים בסיכום`},
 
-  {id:"practice", em:"✍️", lab:"תרגול", c:4, name:`${BANK.length} השאלות`,
+  {id:"practice", ph:"drill", em:"🗺️", lab:"המסע", c:4, name:`${BANK.length} השאלות`,
    unit:"שאלות",
    at: () => (safeGet("qseen")||[]).length, of: () => BANK.length,
-   note:`לענות על כל ${BANK.length} השאלות — לא חייב בישיבה אחת`},
+   note:`לעבור על כל ${BANK.length} השאלות — לא חייב בישיבה אחת`},
 
-  {id:"game", em:"⚡", lab:"משחק", c:3, name:"מיון מהיר",
+  {id:"game", ph:"drill", em:"⚡", lab:"משחק", c:3, name:"מיון מהיר",
    unit:"סיבובים",
    at: () => safeGet("games")||0, of: () => 1,
-   note:"לשחק סיבוב אחד שלם"}
+   note:"לשחק סיבוב אחד שלם"},
+
+  {id:"mock", ph:"exam", em:"🏆", lab:"מבדק", c:1, name:`${MOCK_N} שאלות ברצף`,
+   unit:"מבדקים",
+   at: () => safeGet("mock")||0, of: () => 1,
+   note:`לענות על ${MOCK_N} שאלות בלי רמזים`}
 ];
-const stDone  = s => s.at() >= s.of();
-const allDone = () => STAGES.every(stDone);
+
+/* ============================================================
+   שלושה שלבים, וגלגל בסוף כל אחד.
+   זו התבנית לכל מבדק — לימוד, ואז תרגול, ואז שאלות אמיתיות.
+   ההבדל בין תרגול לשאלות הוא לא הקושי אלא העזרה:
+   בתרגול יש רמז, ניסיון שני והסבר מיד; בשאלות אין כלום עד הסוף.
+   ============================================================ */
+const PHASES = [
+  {id:"learn", em:"📚", nm:"לימוד",  sub:"רואים ומבינים את החומר"},
+  {id:"drill", em:"🗺️", nm:"תרגול",  sub:"מטיילים בגוף ומתאמנים"},
+  {id:"exam",  em:"🏆", nm:"שאלות",  sub:"כמו המבדק עצמו"}
+];
+const stageById = id => STAGES.find(s => s.id === id);
+const stDone    = s => s.at() >= s.of();
+const allDone   = () => STAGES.every(stDone);
+
+const phStages = p => STAGES.filter(s => s.ph === p.id);
+const phDone   = p => phStages(p).every(stDone);
+const phIdx    = p => PHASES.indexOf(p);
+/* שלב נפתח כשהקודם נגמר. הגלגל אינו שער — אפשר להתקדם בלי לסובב. */
+const phOpen   = p => phIdx(p) === 0 || phDone(PHASES[phIdx(p) - 1]);
+const phOf     = id => PHASES.find(p => p.id === id);
+/* השלב שעומדים בו עכשיו */
+const curPhase = () => PHASES.find(p => !phDone(p)) || PHASES[PHASES.length - 1];
 
 /* כמה סיבובים הורווחו עד כה:
-   אחד על סיום ארבעת השלבים, ועוד אחד על כל QUEST.perCorrect
-   תשובות נכונות בתרגול מאז. רק תרגול נספר — במשחק אפשר לצבור
-   עשרים נכונות בדקה, וזה היה מרוקן את הגלגל. */
-const corrCount  = () => safeGet("corr") || 0;
-const bonusSpins = () => Math.floor(corrCount() / QUEST.perCorrect);
-const spinsEarned = () => (allDone() ? 1 + bonusSpins() : 0);
+   אחד על סיום כל שלב — שלושה בסך הכול — ועוד אחד על כל
+   QUEST.perCorrect תשובות נכונות אחרי שכל שלושת השלבים נגמרו.
+   הבונוס מחכה לסוף בכוונה: אחרת היו נפתחים חמישה גלגלים בערב אחד,
+   וזה היה שובר את הקצב של גלגל ליום־יומיים. */
+const phasesDone  = () => PHASES.filter(phDone).length;
+const corrCount   = () => safeGet("corr") || 0;
+const bonusSpins  = () => (allDone() ? Math.floor(corrCount() / QUEST.perCorrect) : 0);
+const spinsEarned = () => phasesDone() + bonusSpins();
 const spinsLeft   = () => Math.max(0, spinsEarned() - (safeGet("spins")||0));
 const toNextSpin  = () => QUEST.perCorrect - (corrCount() % QUEST.perCorrect);
 
-/* תשובה נכונה בתרגול, אחרי שהפרס הראשון כבר נפתח */
+/* תשובה נכונה, אחרי ששלושת השלבים כבר נגמרו */
 function addCorrect(){
   if (!allDone()) return;
   const before = spinsLeft();
@@ -826,31 +926,168 @@ function vidPct(){
   return Math.min(1, b.length / Math.ceil(tot * QUEST.video.need));
 }
 
-/* ===================== JOURNEY STRIP ===================== */
+/* ===================== JOURNEY STRIP =====================
+   שלושה שלבים וגלגל אחרי כל אחד — שש תחנות, והן גם הניווט. */
+function wheelState(i){
+  const used = safeGet("spins") || 0;
+  return used > i ? "done" : (phDone(PHASES[i]) && used <= i ? "open" : "lock");
+}
 function drawJourney(){
-  const open = allDone() && spinsLeft() > 0;
-  const gate = stDone(STAGES[0]);
-  const steps = STAGES.map((s,i) => {
-    const done = stDone(s);
-    /* הנעילה: בלי הסרטון שום דבר לא נפתח */
-    const lock = i > 0 && !gate;
-    const now  = !done && !lock && STAGES.slice(0,i).every(x => stDone(x));
-    return `<button class="jstep${done?" done":""}${now?" now":""}${lock?" lock":""}${done&&i?" pass":""}"
-      data-go="${s.id}" aria-label="${s.name}">
-      <span class="jdot">${lock?"🔒":s.em}</span>
+  const cur = curPhase();
+  let html = "";
+  PHASES.forEach((p,i) => {
+    const done = phDone(p), open = phOpen(p), now = !done && open && p === cur;
+    const nx = phStages(p).find(s => !stDone(s)) || phStages(p)[0];
+    html += `<button class="jstep${done?" done pass":""}${now?" now":""}${open?"":" lock"}"
+      data-go="${open ? nx.id : "map"}" aria-label="${p.nm}">
+      <span class="jdot">${open?p.em:"🔒"}</span>
       ${done?'<span class="jtick">✓</span>':""}
-      <span class="jlab">${s.lab}</span></button>`;
-  }).join("");
+      <span class="jlab">${p.nm}</span></button>`;
 
-  const pdone = spinsLeft() === 0 && (safeGet("wins")||[]).length > 0;
-  const prize = `<button class="jstep prize${pdone?" done pass":""}${open?" open pass":""}${!open&&!pdone?" lock":""}"
-      data-go="prize" aria-label="גלגל הפרסים">
-      <span class="jdot">${open||pdone?"🎡":"🔒"}</span>
-      ${pdone?'<span class="jtick">✓</span>':""}
-      <span class="jlab">פרס</span></button>`;
+    const w = wheelState(i);
+    html += `<button class="jstep prize ${w}${w==="done"?" pass":""}" data-go="${w==="lock"?"map":"prize"}"
+      aria-label="גלגל הפרסים של שלב ${p.nm}">
+      <span class="jdot">${w==="lock"?"🔒":"🎡"}</span>
+      ${w==="done"?'<span class="jtick">✓</span>':""}
+      <span class="jlab">גלגל</span></button>`;
+  });
 
-  $("jrny").innerHTML = steps + prize;
+  $("jrny").innerHTML = html;
   $("jrny").querySelectorAll("[data-go]").forEach(b => b.onclick = () => showTab(b.dataset.go));
+}
+
+/* ===================== THE WORLD MAP =====================
+   עולם אחד לכל מבדק, שמחולק לשלושה שלבים, ובסוף כל שלב גלגל.
+   הצמתים אינם תפריט: כל צומת הוא חתיכת חומר אמיתית, והוא נפתח
+   רק כשמה שלפניו נוקה. זה מה שהופך רשימה למסע.
+   ============================================================ */
+const WART = {
+  learn: ["📖","✨","🔬","💡"],
+  drill: ["🦴","🫀","💪","✨"],
+  exam : ["🏆","⭐","🎯","✨"]
+};
+function worldNodes(){
+  const out = [];
+  PHASES.forEach((p,pi) => {
+    const open = phOpen(p);
+    out.push({kind:"head", em:p.em, nm:p.nm, sub:p.sub, done:phDone(p), open});
+    /* בתוך שלב גם כן הולכים לפי הסדר: צומת נפתח כשמה שלפניו נגמר.
+       בלי זה הסיכום נראה פתוח לפני הסרטון, ולחיצה עליו היתה מחזירה
+       למסך נעילה — צומת שנראה פתוח ולא נפתח הוא שקר קטן. */
+    let ok = open;
+    phStages(p).forEach(s => {
+      if (s.id === "practice"){
+        const can = ok;
+        REGIONS.forEach((R,r) => out.push({kind:"node",
+          em:R.em, nm:R.nm, done:regionDone(r), open:can && regionOpen(r),
+          at:regionAt(r), of:regionQs(r).length,
+          go:() => { CURTAB = "practice"; start("region", r); }}));
+      } else {
+        out.push({kind:"node", em:s.em, nm:s.lab,
+          done:stDone(s), open:ok, at:s.at(), of:s.of(), pc:!!s.pc,
+          go:() => showTab(s.id)});
+      }
+      if (!stDone(s)) ok = false;
+    });
+    const w = wheelState(pi);
+    out.push({kind:"node", wheel:true, em:"🎡", nm:"גלגל פרסים",
+      done:w === "done", open:w === "open", go:() => showTab("prize")});
+  });
+  return out;
+}
+
+function renderWorld(){
+  const items = worldNodes();
+  const COL = [20, 50, 80, 50];            /* השביל מתפתל: שמאל · מרכז · ימין · מרכז */
+  const DOT = 56, STEP = 98, HEAD = 64;
+  const pts = [];                           /* נקודות השביל, בסדר */
+  let y = 12, k = 0, html = "", run = true, donePts = [];
+
+  items.forEach((it,idx) => {
+    if (it.kind === "head"){
+      if (idx) y += 18;
+      html += `<div class="wphase${it.done?" done":""}" style="top:${y}px">
+        <span class="wp-em">${it.open?it.em:"🔒"}</span>
+        <span class="wp-tx"><b>${it.nm}</b><span>${it.sub}</span></span>
+        <span class="wp-n">${it.done?"✓":""}</span></div>`;
+      y += HEAD; k = 0;
+      return;
+    }
+    const x = COL[k++ % 4], cy = y + DOT/2;
+    pts.push([x, cy]);
+    if (run && it.done) donePts.push([x, cy]); else run = false;
+
+    const st = it.done ? "done" : it.open ? "open" : "lock";
+    const show = it.open || it.done;
+    const prog = (!it.done && it.open && it.of > 1)
+      ? `<span class="wat">${it.pc ? it.at + "%" : it.at + "/" + it.of}</span>` : "";
+    html += `<button class="wnode ${st}${it.wheel?" wheel":""}" data-i="${idx}"
+        style="left:${x}%;top:${y}px" ${show?"":"disabled"}
+        aria-label="${it.nm}${it.done?" — הושלם":it.open?"":" — נעול"}">
+        <span class="wdot">${show?it.em:"🔒"}</span>
+        ${it.done?'<span class="wtick">✓</span>':""}
+        <span class="wnm">${it.nm}</span>${prog}</button>`;
+    y += STEP;
+  });
+
+  const H = y + 10;
+  const poly = a => a.map(p => p.join(",")).join(" ");
+  const ph = curPhase();
+  const art = (WART[ph.id]||[]).map((e,i) =>
+    `<span class="wart" style="left:${[6,82,74,12][i]}%;top:${[9,21,68,80][i]}%">${e}</span>`).join("");
+
+  $("world").innerHTML = `
+    <div class="wsky"></div>${art}
+    <div class="wtrail" style="height:${H}px;position:relative">
+      <svg class="wpath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" height="${H}" aria-hidden="true">
+        <polyline points="${poly(pts)}" fill="none" stroke="var(--line)" stroke-width="4"
+          stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 9" vector-effect="non-scaling-stroke"/>
+        ${donePts.length > 1 ? `<polyline points="${poly(donePts)}" fill="none" stroke="var(--good)"
+          stroke-width="4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>` : ""}
+      </svg>${html}
+    </div>`;
+  $("world").dataset.bg = ph.id;
+  $("world").querySelectorAll("[data-i]").forEach(b =>
+    b.onclick = () => { const n = items[+b.dataset.i]; if (n && n.go) n.go(); });
+}
+
+/* ===================== EXAM — השלב השלישי =====================
+   לא נופלים ישר לתוך עשרים שאלות. מסך קצר שאומר מה עומד לקרות,
+   כי מבחן ניסיון בלי הכנה מרגיש כמו מארב. */
+function renderExam(){
+  $("bartitle").textContent = "שלב השאלות";
+  const n = safeGet("mock")||0, last = safeGet("last");
+  $("exam").innerHTML = `
+    <div class="hero" style="padding:14px 0">
+      <h1 style="font-size:25px">🏆 ${MOCK_N} שאלות ברצף</h1>
+      <p>השלב האחרון במסע.<br>הכי דומה למבדק האמיתי ביום שלישי.</p>
+    </div>
+    <div class="card">
+      <div class="lockneed" style="margin-top:0">
+        <div class="lneed"><span class="lb">🚫</span><span class="lt">בלי רמזים</span><span class="lc"></span></div>
+        <div class="lneed"><span class="lb">1️⃣</span><span class="lt">ניסיון אחד לכל שאלה</span><span class="lc"></span></div>
+        <div class="lneed"><span class="lb">📊</span><span class="lt">התשובות והפילוח מגיעים בסוף</span><span class="lc"></span></div>
+      </div>
+      ${n ? `<div class="fb good" style="margin-top:18px"><b>✓ כבר עשית את המבדק${n>1?` ${n} פעמים`:""}.</b>
+             ${last?` בפעם האחרונה: <b>${last.score}/${last.total}</b>.`:""} אפשר לעשות שוב — שאלות אחרות.</div>` : ""}
+      <div class="row"><button class="btn pri" id="exgo">${n?"לעשות שוב":"להתחיל את המבדק"} ←</button></div>
+      <p class="note" style="margin-top:14px;text-align:start">אפשר לעצור באמצע — אבל אז המבדק לא נספר.</p>
+    </div>
+    ${nextCTA("mock")}`;
+  $("exgo").onclick = () => start("mock");
+  wireNext();
+}
+
+function renderMap(){
+  $("bartitle").textContent = `${QUEST.subject} · ${QUEST.examTxt}`;
+  $("mapmeter").innerHTML = spinMeter();
+  renderWorld();
+  const left = PHASES.filter(p => !phDone(p)).length;
+  $("mapnote").innerHTML = allDone()
+    ? `<b>✓ עברת את כל שלושת השלבים.</b><br>מכאן כל ${QUEST.perCorrect} תשובות נכונות פותחות עוד סיבוב.`
+    : `נשארו <b>${left}</b> ${left === 1 ? "שלב" : "שלבים"} עד סוף המסע.<br>בסוף כל שלב מחכה סיבוב בגלגל.`;
+  $("mapnext").innerHTML = nextCTA(null);
+  wireNext();
 }
 
 /* נקרא בכל פעם שמשהו התקדם */
@@ -865,8 +1102,12 @@ function writeSummary(){
     safeSet("sum", {
       v: 1,
       at: Date.now(),
-      stages: STAGES.map(s => ({id:s.id, em:s.em, lab:s.lab, name:s.name,
+      stages: STAGES.map(s => ({id:s.id, ph:s.ph, em:s.em, lab:s.lab, name:s.name,
                                 unit:s.unit, at:s.at(), of:s.of(), pc:!!s.pc})),
+      phases: PHASES.map(p => ({id:p.id, em:p.em, nm:p.nm,
+                                at:phStages(p).filter(stDone).length,
+                                of:phStages(p).length, done:phDone(p)})),
+      phase: curPhase().nm,
       done:  allDone(),
       next:  nx ? nx.id : (spinsLeft() > 0 ? "prize" : null),
       spins: spinsLeft(),
@@ -882,7 +1123,7 @@ let vEl = null, vTick = null;
 
 function renderVideo(){
   $("bartitle").textContent = QUEST.video.ttl;
-  const done = stDone(STAGES[0]);
+  const done = stDone(stageById("video"));
   $("video").innerHTML = `
     <div class="hero" style="padding:14px 0 14px">
       <h1 style="font-size:25px">🎬 ${QUEST.video.ttl}</h1>
@@ -951,7 +1192,7 @@ function setRate(r){
 }
 
 function paintVid(){
-  const pct = Math.round(vidPct()*100), done = stDone(STAGES[0]);
+  const pct = Math.round(vidPct()*100), done = stDone(stageById("video"));
   const bi = $("vbi"); if (bi) bi.style.width = pct + "%";
   const bar = document.querySelector(".vbar"); if (bar) bar.classList.toggle("full", done);
   const tx = $("vtx");
@@ -1024,8 +1265,8 @@ function renderLock(host, ttl, em, why, needs, cta){
 
 /* ===================== HOME ===================== */
 function renderHome(){
-  $("home").hidden=false; $("quiz").hidden=true; $("result").hidden=true; $("back").hidden=true;
-  $("bartitle").textContent="מבחן תרגול · מדעים";
+  hideAll(); $("home").hidden=false; $("back").hidden=false;
+  $("bartitle").textContent="שלב התרגול · המסע בגוף";
 
   const wrong = safeGet("wrong")||[];
   const last = safeGet("last");
@@ -1104,6 +1345,11 @@ function start(mode, topic){
   if (mode==="full")  list = shuffle(BANK.map((_,i)=>i));
   else if (mode==="quick") list = shuffle(BANK.map((_,i)=>i)).slice(0,10);
   else if (mode==="wrong") list = (safeGet("wrong")||[]).filter(i=>i<BANK.length);
+  else if (mode==="mock"){
+    /* המבדק: שאלות סגורות בלבד. שאלה פתוחה היא בדיקה עצמית,
+       ואי אפשר לתת לילד לתת לעצמו ציון במבחן. */
+    list = shuffle(BANK.map((_,i)=>i).filter(i => BANK[i].type !== "open")).slice(0, MOCK_N);
+  }
   else if (mode==="region"){
     /* באזור — קודם מה שעוד לא נענה, כדי שחזרה לאזור תמשיך ולא תתחיל מחדש */
     const seen = safeGet("qseen")||[], all = regionQs(topic);
@@ -1115,8 +1361,9 @@ function start(mode, topic){
 
   if(!list.length){ renderHome(); return; }
   const reg = (mode==="region") ? topic : null;
-  state = {mode, topic, region:reg, list, i:0, answers:[], sel:null, checked:false, tries:0};
-  $("home").hidden=true; $("result").hidden=true; $("quiz").hidden=false; $("back").hidden=false;
+  state = {mode, topic, region:reg, list, i:0, answers:[], sel:null, checked:false, tries:0,
+           exam: mode === "mock"};
+  hideAll(); $("quiz").hidden=false; $("back").hidden=false;
   renderQ();
 }
 
@@ -1124,7 +1371,8 @@ $("back").onclick = ()=>{
   if(!$("quiz").hidden && state.answers.length){
     if(!confirmLeave()) return;
   }
-  renderHome();
+  /* מתוך שאלה בתוך אזור — חוזרים למסך התרגול. מכל מקום אחר — למפה. */
+  showTab(!$("quiz").hidden && state.mode === "region" ? "practice" : "map");
 };
 function confirmLeave(){ return true; }
 
@@ -1241,12 +1489,42 @@ function buttons(q){
   if (state.checked) return;
   $("qrow").innerHTML = q.type==="open"
     ? `<button class="btn pri" id="go" ${ready(q)?"":"disabled"}>להשוות לתשובה</button>`
-    : `<button class="btn pri" id="go" ${ready(q)?"":"disabled"}>לבדוק</button>`;
+    : `<button class="btn pri" id="go" ${ready(q)?"":"disabled"}>${state.exam?"לאשר ולהמשיך ←":"לבדוק"}</button>`;
   const go=$("go"); if(go) go.onclick = ()=>check(q);
 }
 
-/* ===================== CHECK ===================== */
+/* ===================== CHECK =====================
+   judge בודק נכון/לא נכון בלי לגעת במסך. זה מה שמאפשר לשלב
+   "שאלות" לרוץ בלי לחשוף כלום: אותה שאלה, בלי צביעה ובלי הסבר. */
+function judge(q){
+  if (q.type==="mc")    return state.sel === q.a;
+  if (q.type==="tf")    return state.sel === (q.a ? 1 : 0);
+  if (q.type==="multi") return q.a.slice().sort().join(",") === state.sel.slice().sort().join(",");
+  if (q.type==="match") return q.pairs.every((p,r) => state.sel[r] === p[1]);
+  if (q.type==="order") return q.items.every((it,i) => state.sel[i] === it);
+  return false;
+}
+function noteWrong(correct){
+  const id = state.list[state.i];
+  let w = safeGet("wrong")||[];
+  if (correct) w = w.filter(x => x !== id);
+  else if (!w.includes(id)) w.push(id);
+  safeSet("wrong", w);
+}
+
 function check(q){
+  /* שלב השאלות: נרשם וממשיכים. אין רמז, אין ניסיון שני, אין תשובה. */
+  if (state.exam && q.type !== "open"){
+    const correct = judge(q);
+    state.checked = true;
+    state.answers.push(correct);
+    sawQ(state.list[state.i]);
+    noteWrong(correct);
+    if (correct) addCorrect();
+    advance();
+    return;
+  }
+
   let correct=false;
 
   if (q.type==="mc"||q.type==="tf"){
@@ -1336,8 +1614,15 @@ function advance(){
 
 /* ===================== RESULT ===================== */
 function renderResult(){
+  /* סיום מבדק = השלב השלישי נסגר, והגלגל השלישי נפתח */
+  if (state.exam && !state.scored){
+    state.scored = true;
+    safeSet("mock", (safeGet("mock")||0) + 1);
+    bump();
+    toast("🏆 סיימת את המבדק!");
+  }
   $("quiz").hidden=true; $("result").hidden=false; $("back").hidden=false;
-  $("bartitle").textContent="סיכום";
+  $("bartitle").textContent = state.exam ? "תוצאות המבדק" : "סיכום";
   const total=state.answers.length, score=state.answers.filter(a=>a).length;
   const pct = Math.round(score/total*100);
   safeSet("last",{score,total,at:new Date().toISOString()});
@@ -1363,17 +1648,17 @@ function renderResult(){
 
       ${weak.length ? `<div class="fb hint" style="margin-top:20px"><b>מה לחזור עליו:</b> ${weak.join(" · ")}.</div>` : ""}
 
-      ${nextCTA("practice")}
+      ${nextCTA(state.exam ? "mock" : "practice")}
 
       <div class="row">
         ${weak.length ? `<button class="btn" id="ragain">לתרגל שוב מה שטעיתי</button>` : ""}
-        <button class="btn" id="home2">למסך הבית</button>
+        <button class="btn" id="home2">🗺️ למפת המסע</button>
       </div>
     </div>
     <p class="note">התרגול הזה בנוי מהסיכום של המורה, עמודים 22–27.<br>הוא לא מחליף את החוברת והמחברת — הוא בודק מה כבר יושב.</p>`;
 
   const ag=$("ragain"); if(ag) ag.onclick=()=>start("wrong");
-  $("home2").onclick=renderHome;
+  $("home2").onclick=()=>showTab("map");
   wireNext();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1597,16 +1882,17 @@ function renderStudy(){
 }
 
 function studyProg(total){
-  const st = STAGES[1], n = st.at(), done = n >= total;
+  const st = stageById("study"), n = st.at(), done = n >= total;
   const box = $("snext"); if (!box) return;
+  const fresh = done && !safeGet("sdone");
   box.innerHTML = done
-    ? `<div class="fb good" style="margin-top:4px"><b>✓ עברת על כל הסיכום.</b> עכשיו נבדוק מה נשאר בראש.</div>
-       <div class="row"><button class="btn pri" id="sgo">לשלב הבא — ${BANK.length} השאלות ✍️</button></div>`
+    ? `<div class="fb good" style="margin-top:4px"><b>✓ עברת על כל הסיכום — שלב הלימוד נגמר.</b>
+         ${spinsLeft() > 0 ? "מגיע לך סיבוב בגלגל." : "אפשר להמשיך למסע בגוף."}</div>
+       <div class="row"><button class="btn pri ncta">${spinsLeft() > 0 ? "🎡 לסובב את הגלגל" : "🗺️ למסע בגוף"}</button></div>`
     : `<div class="fb hint" style="margin-top:4px"><b>פתחת ${n} מתוך ${total} מקטעים.</b>
-         פותחים את כולם, וממשיכים לשאלות.</div>`;
-  const g = $("sgo"); if (g) g.onclick = () => showTab("practice");
-  if (done && !safeGet("sdone")){ safeSet("sdone", true); bump(); toast("📖 סיימת את הסיכום!"); }
-  bump();
+         פותחים את כולם, ושלב הלימוד נגמר.</div>`;
+  if (fresh){ safeSet("sdone", true); bump(); toast("📖 סיימת את שלב הלימוד!"); }
+  bump(); wireNext();
 }
 
 /* מד הפרס — תמיד גלוי, כדי שהמאמץ והגמול יהיו באותו מסך */
@@ -1617,9 +1903,11 @@ function spinMeter(){
       <b>יש לך ${left === 1 ? "סיבוב אחד" : left + " סיבובים"} שמחכה בגלגל!</b></span>
       <button class="btn sm ncta" style="flex:none;padding:8px 14px;font-size:14px">לגלגל</button></div>`;
   if (!allDone()){
-    const nx = STAGES.find(s => !stDone(s));
-    return `<div class="spinmeter"><span class="sm">🔒</span><span class="st">
-      <b>הפרס הראשון</b> נפתח אחרי ארבעת השלבים.<br>נשאר: ${nx.em} ${nx.name}.</span></div>`;
+    const p = curPhase(), nx = phStages(p).find(s => !stDone(s)) || phStages(p)[0];
+    const n = phStages(p).length, at = phStages(p).filter(stDone).length;
+    return `<div class="spinmeter"><span class="sm">${p.em}</span><span class="st">
+      <b>שלב ${p.nm}</b> — ובסופו סיבוב בגלגל.<br>נשאר: ${nx.em} ${nx.name}.
+      ${n > 1 ? `<span class="sb"><i style="width:${Math.round(at/n*100)}%"></i></span>` : ""}</span></div>`;
   }
   const n = toNextSpin(), pc = Math.round((QUEST.perCorrect - n) / QUEST.perCorrect * 100);
   return `<div class="spinmeter"><span class="sm">🎯</span><span class="st">
@@ -1630,13 +1918,19 @@ function spinMeter(){
 /* ===================== מה הלאה ===================== */
 /* אותו רכיב בסוף כל שלב: או הגלגל נפתח, או השלב הבא שחסר */
 function nextCTA(from){
-  if (allDone() && spinsLeft() > 0)
+  const left = spinsLeft();
+  if (left > 0){
+    /* איזה שלב זה הגלגל שנפתח עכשיו */
+    const i = Math.min(safeGet("spins")||0, PHASES.length - 1);
+    const p = PHASES[i];
     return `<div class="fb good" style="margin-top:20px"><b>🎡 הגלגל נפתח!</b>
-      סיימת את כל ארבעת השלבים — מגיע לך ${QUEST.spins === 1 ? "סיבוב" : QUEST.spins + " סיבובים"}.</div>
+      ${phDone(p) && (safeGet("spins")||0) === i ? `סיימת את שלב ${p.em} ${p.nm}.` : ""}
+      מחכה לך ${left === 1 ? "סיבוב אחד" : left + " סיבובים"}.</div>
       <div class="row"><button class="btn pri ncta">🎡 לסובב את הגלגל</button></div>`;
+  }
   const nx = STAGES.find(s => !stDone(s) && s.id !== from);
   if (!nx) return "";
-  return `<div class="fb hint" style="margin-top:20px"><b>מה נשאר:</b>
+  return `<div class="fb hint" style="margin-top:20px"><b>מה נשאר בשלב ${phOf(nx.ph).nm}:</b>
       ${nx.em} ${nx.name} — ${nx.at()}${nx.pc?"%":""} מתוך ${nx.of()}${nx.pc?"%":""}.</div>
     <div class="row"><button class="btn pri ncta">${nx.em} ${nx.note}</button></div>`;
 }
@@ -1644,9 +1938,9 @@ function nextCTA(from){
    נשארים ב-DOM. getElementById היה מחזיר תמיד את הראשון — זה שלא על המסך. */
 function wireNext(){
   document.querySelectorAll(".ncta").forEach(b => b.onclick = () => {
-    if (allDone() && spinsLeft() > 0) return showTab("prize");
+    if (spinsLeft() > 0) return showTab("prize");
     const nx = STAGES.find(s => !stDone(s));
-    showTab(nx ? nx.id : "prize");
+    showTab(nx ? nx.id : "map");
   });
 }
 
@@ -2189,11 +2483,11 @@ function markStage(id){
   if (id === "study")    { safeSet("secs", Array.from({length:STUDY_SECS},(_,i)=>i)); safeSet("sdone", true); }
   if (id === "practice") { safeSet("qseen", BANK.map((_,i)=>i)); safeSet("pdone", true); }
   if (id === "game")     { safeSet("games", 1); }
+  if (id === "mock")     { safeSet("mock", 1); }
 }
 function skipStage(id){
   markStage(id); bump();
-  const nx = STAGES.find(s => !stDone(s));
-  showTab(nx ? nx.id : "prize");
+  showTab(spinsLeft() > 0 ? "prize" : "map");
   toast("דילגת על השלב.");
 }
 
@@ -2239,7 +2533,7 @@ function drawSkip(tab){
 }
 
 /* ===================== NAVIGATION ===================== */
-const SECTIONS = ["video","home","quiz","result","study","game","prize"];
+const SECTIONS = ["video","map","exam","home","quiz","result","study","game","prize"];
 function hideAll(){ SECTIONS.forEach(id => { const e = $(id); if (e) e.hidden = true; }); $("back").hidden = true; }
 
 function showTab(t){
@@ -2247,8 +2541,9 @@ function showTab(t){
   if (wRaf){ cancelAnimationFrame(wRaf); wRaf = 0; }
   if (vEl){ try { vEl.pause(); } catch(e){} vEl = null; }
 
-  /* השער: בלי הסרטון שום שלב אחר לא נפתח */
-  if (t !== "video" && !stDone(STAGES[0])){
+  /* השער: בלי הסרטון שום שלב אחר לא נפתח.
+     המפה עצמה פתוחה תמיד — לראות את המסע נעול זה חלק מהעניין. */
+  if (t !== "video" && t !== "map" && !stDone(stageById("video"))){
     hideAll(); $("video").hidden = false;
     const pct = Math.round(vidPct()*100);
     $("video").innerHTML = "";
@@ -2264,10 +2559,12 @@ function showTab(t){
 
   hideAll();
   if (t === "video"){ $("video").hidden = false; renderVideo(); }
-  else if (t === "practice"){ renderHome(); }
-  else if (t === "study"){ $("study").hidden = false; renderStudy(); $("bartitle").textContent = "סיכום החומר · עמ׳ 22–27"; }
-  else if (t === "game"){ $("game").hidden = false; renderGameHome(); }
-  else if (t === "prize"){ $("prize").hidden = false; renderPrize(); }
+  else if (t === "map"){ $("map").hidden = false; renderMap(); }
+  else if (t === "practice"){ renderHome(); $("back").hidden = false; }
+  else if (t === "mock"){ $("exam").hidden = false; renderExam(); $("back").hidden = false; }
+  else if (t === "study"){ $("study").hidden = false; $("back").hidden = false; renderStudy(); $("bartitle").textContent = "סיכום החומר · עמ׳ 22–27"; }
+  else if (t === "game"){ $("game").hidden = false; $("back").hidden = false; renderGameHome(); }
+  else if (t === "prize"){ $("prize").hidden = false; $("back").hidden = false; renderPrize(); }
 
   drawJourney(); drawSkip(t);
   window.scrollTo({top:0, behavior:"smooth"});
@@ -2275,7 +2572,7 @@ function showTab(t){
 
 /* ===================== START ===================== */
 bump();
-showTab(stDone(STAGES[0]) ? "practice" : "video");
+showTab("map");
 if (WAS_RESET) setTimeout(() => toast("↺ ההתקדמות אופסה — מתחילים מהסרטון."), 500);
 </script>
 </body>
