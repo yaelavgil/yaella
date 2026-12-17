@@ -256,6 +256,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .vtx{font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .vtx b{font-family:var(--f-display);color:var(--ink)}
 .vtx.full b{color:var(--good)}
+.spd{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.spd .sl{font-size:13px;color:var(--muted);flex:none}
+.spd .sg{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1}
+.spd .sg button{flex:1;padding:8px 4px;border-radius:9px;font-family:var(--f-display);font-weight:600;
+  font-size:14px;color:var(--muted);transition:.15s var(--ease)}
+.spd .sg button.on{background:var(--c6);color:var(--on)}
+.spd .sg button:active{transform:scale(.95)}
 
 /* ---------- lock screens ---------- */
 .lockcard{text-align:center;padding:32px 22px}
@@ -658,6 +665,7 @@ const QUEST = {
 };
 
 const STUDY_SECS = 8;                       /* כמה מקטעים יש בסיכום */
+const VRATES = [1, 1.5, 2];                 /* מהירויות הצפייה. 5:35 הופך ל-3:43 ול-2:48 */
 const EMRE = /^(\p{Extended_Pictographic}[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]*)\s*/u;
 const emOf = s => (String(s).match(EMRE) || [,"🎁"])[1];
 const txOf = s => String(s).replace(EMRE, "").trim() || String(s);
@@ -747,6 +755,12 @@ function renderVideo(){
       <div class="vmeta">
         <div class="vbar${done?" full":""}"><i id="vbi" style="width:${Math.round(vidPct()*100)}%"></i></div>
         <div class="vtx${done?" full":""}" id="vtx"></div>
+        <div class="spd">
+          <span class="sl">מהירות</span>
+          <div class="sg" id="spd" role="group" aria-label="מהירות הסרטון">
+            ${VRATES.map(r => `<button data-r="${r}">${r === 1 ? "רגיל" : "×"+r}</button>`).join("")}
+          </div>
+        </div>
       </div>
     </div>
     <div id="vnext"></div>
@@ -754,9 +768,12 @@ function renderVideo(){
 
   vEl = $("vp");
   paintVid();
+  setRate(safeGet("vrate") || 1);
+  $("spd").querySelectorAll("[data-r]").forEach(b => b.onclick = () => setRate(+b.dataset.r));
 
   vEl.addEventListener("loadedmetadata", () => {
     if (vEl.duration && isFinite(vEl.duration)) safeSet("vtot", Math.ceil(vEl.duration/5));
+    setRate(safeGet("vrate") || 1);   /* חלק מהדפדפנים מאפסים את המהירות כשנטען המקור */
     paintVid();
   });
 
@@ -782,6 +799,16 @@ function renderVideo(){
   setTimeout(() => {
     if (vEl && document.body.contains(vEl) && !(vEl.duration > 0)) vidFail();
   }, 15000);
+}
+
+/* מהירות צפייה. הספירה לא מושפעת: timeupdate רץ לפי זמן אמיתי,
+   ולכן גם ב-×2 כל מקטע של 5 שניות עדיין מקבל כמה דגימות. */
+function setRate(r){
+  if (!VRATES.includes(r)) r = 1;
+  safeSet("vrate", r);
+  if (vEl) try { vEl.playbackRate = r; } catch(e){}
+  const g = $("spd");
+  if (g) g.querySelectorAll("[data-r]").forEach(b => b.classList.toggle("on", +b.dataset.r === r));
 }
 
 function paintVid(){
