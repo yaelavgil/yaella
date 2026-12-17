@@ -1,0 +1,32 @@
+rules_version = '2';
+// מוכן לאנגלית: one document per kid.
+// Anyone holding the kid's link (the long random id) can read it and update only its progress.
+// Only the parent who created it can list it, change settings or delete it.
+//
+// Two write lanes, and they never cross:
+//   progress  — English only. saveProgress() replaces the whole map on every save.
+//   subjects  — every other practice app, one key per subject (e.g. "mada-sheled").
+// Because a lane may only be written on its own, English cannot overwrite another
+// subject's snapshot and another subject cannot corrupt English. That isolation is
+// what the parent page relies on to show several subjects for one kid.
+//
+// Deploy: console.firebase.google.com ➜ english-ready-dca3c ➜ Firestore Database ➜ Rules ➜ Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /kids/{kid} {
+      allow get: if true;
+      allow list: if request.auth != null && resource.data.owner == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.owner == request.auth.uid
+        && kid.size() >= 16;
+      allow update: if (request.auth != null
+          && resource.data.owner == request.auth.uid
+          && request.resource.data.owner == resource.data.owner)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['progress', 'updatedAt'])
+          && request.resource.data.progress is map)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['subjects', 'updatedAt'])
+          && request.resource.data.subjects is map);
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+    }
+  }
+}

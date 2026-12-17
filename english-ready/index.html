@@ -763,6 +763,29 @@ body.pdash .pbar{margin-bottom:12px}
 .kstat.on{outline:2px solid var(--kc,var(--c2))}
 .kstat .ktmore{position:absolute;left:12px;top:12px;font-style:normal;color:var(--muted)}
 .kson{color:#1f8a4c}.ksoff{color:var(--muted)}.ksdot{color:var(--muted)}
+/* ---------- one row per subject inside the kid's card ----------
+   English is a row like any other. A third subject adds a row and nothing else:
+   its line and its panel are drawn from the snapshot it writes itself. */
+.ksubs{display:grid;gap:8px;margin-top:12px}
+.ksub{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:start;
+  padding:10px 30px 10px 12px;border:1.5px solid transparent;border-radius:12px;
+  background:var(--bg);font:inherit;color:var(--ink);cursor:pointer;position:relative;
+  transition:border-color .15s}
+.ksub:hover{border-color:var(--line)}
+.ksub.on{border-color:var(--ink)}
+.ksub:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.ksub .ktmore{top:12px;inset-inline-end:11px}
+.ksem{font-size:19px;line-height:1.25;flex:none}
+.kstx{flex:1;min-width:0;display:grid;gap:2px}
+.kstt{font:700 15px var(--f-display);display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.kssub{font-size:13px;color:var(--muted);line-height:1.35}
+.ksex{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;
+  background:var(--line);color:var(--muted);white-space:nowrap}
+.ksex.soon{background:#FDE7D3;color:#8A4B12}
+.ksex.now{background:#FBD5D1;color:#8A1C14}
+.ksubd{display:grid;gap:8px}
+.ksubd .ktiles,.ksubd .kdet{margin-top:0}
+.kslink{justify-self:start}
 .kdweek{display:flex;gap:6px;margin:8px 0 2px}
 .kdweek span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--bg);color:var(--muted)}
 .kdweek span.on{background:#1f8a4c;color:#fff;font-weight:700}
@@ -2319,6 +2342,9 @@ async function api() {
     createKid: async (uid, name) => { const id = newId(); await kids.doc(id).set({ owner: uid, name, settings: defaultSettings(), progress: {}, createdAt: Date.now(), updatedAt: Date.now() }); return id; },
     saveSettings: (id, settings, name) => kids.doc(id).update({ settings, name, updatedAt: Date.now() }),
     saveProgress: (id, progress) => kids.doc(id).update({ progress, updatedAt: Date.now() }),
+    // Another practice app's snapshot. A field path, so it only ever touches its own
+    // key under `subjects` — never `progress`, and never another subject's key.
+    saveSubject: (id, key, snap) => kids.doc(id).update({ ['subjects.' + key]: snap, updatedAt: Date.now() }),
     saveProfile: (id, profile) => kids.doc(id).update({ profile }),
     clearMyPrize: id => kids.doc(id).update({ 'progress.myPrize': firebase.firestore.FieldValue.delete(), 'progress.updatedAt': Date.now(), updatedAt: Date.now() }),
     deleteKid: id => kids.doc(id).delete(),
@@ -2340,6 +2366,7 @@ function demoApi() { // local stand-in for Firebase (only with ?demo on this com
     createKid: async (uid, name) => { const o = db(), id = newId(); o[id] = { owner: uid, name, settings: defaultSettings(), progress: {}, createdAt: Date.now() }; put(o); return id; },
     saveSettings: async (id, settings, name) => { const o = db(); Object.assign(o[id], { settings, name }); put(o); },
     saveProgress: async (id, progress) => { const o = db(); if (o[id]) { o[id].progress = progress; put(o); } },
+    saveSubject: async (id, key, snap) => { const o = db(); if (o[id]) { (o[id].subjects = o[id].subjects || {})[key] = snap; put(o); } },
     saveProfile: async (id, profile) => { const o = db(); if (o[id]) { o[id].profile = profile; put(o); } },
     clearMyPrize: async id => { const o = db(); if (o[id] && o[id].progress) { delete o[id].progress.myPrize; o[id].progress.updatedAt = Date.now(); put(o); } },
     deleteKid: async id => { const o = db(); delete o[id]; put(o); },
@@ -2659,6 +2686,71 @@ function kidDetail(k, key) {
   }
   return '';
 }
+/* ---------- several subjects for one kid ----------
+   English's state lives in `progress`, where it has always lived, and keeps its own rich
+   panel. Every other practice app writes `subjects[<id>]` on the same kid document (see
+   firestore.rules: the two are separate write lanes, so neither can overwrite the other).
+   A subject there carries both its own label (em/title/sub/url/exam) and `sum`, the generic
+   snapshot its app already keeps for the hub page. So a third and fourth subject need no
+   code here at all: they appear as soon as they write themselves in. */
+const KSUB = {}; // which subject row is open, per kid
+const daysToExam = iso => { // calendar days, like the hub page: an exam tomorrow morning is "tomorrow"
+  if (!iso) return null;
+  const [y, m, d] = String(iso).split('-').map(Number); if (!y || !m || !d) return null;
+  const ex = new Date(y, m - 1, d), t = new Date(); ex.setHours(0, 0, 0, 0); t.setHours(0, 0, 0, 0);
+  return Math.round((ex - t) / 864e5);
+};
+function examChip(s) {
+  const n = daysToExam(s.exam);
+  if (n == null || n < 0) return '';
+  const lab = esc(s.examLabel || 'מבחן');
+  const txt = n === 0 ? `${lab} היום` : n === 1 ? `${lab} מחר` : `${lab} בעוד ${n} ימים`;
+  return `<span class="ksex ${n <= 1 ? 'now' : n <= 7 ? 'soon' : ''}">${txt}</span>`;
+}
+function kidSubjects(k) {
+  const p = k.progress || {}, J = p.jour || {};
+  const out = [{ id: 'english', eng: true, em: '🔤', title: 'אנגלית', sub: 'מסע האותיות A→Z',
+    url: '', exam: null, examLabel: 'מבחן', at: p.updatedAt || 0, started: !!(p.updatedAt || J.n || (p.days || []).length) }];
+  const S = k.subjects || {};
+  Object.keys(S).forEach(key => { const s = S[key]; if (!s || !s.sum) return;
+    out.push({ id: key, em: s.em || '📘', title: s.title || key, sub: s.sub || '', url: s.url || '',
+      exam: s.exam || null, examLabel: s.examLabel || 'מבחן', at: s.at || 0, sum: s.sum,
+      started: !!(s.at || (s.sum.phases || []).some(x => x.at > 0)) });
+  });
+  return out.sort((a, b) => { // the nearest exam first, then whatever was practised last
+    const da = daysToExam(a.exam), db = daysToExam(b.exam);
+    const qa = da == null || da < 0, qb = db == null || db < 0;
+    if (qa !== qb) return qa ? 1 : -1;
+    if (!qa && da !== db) return da - db;
+    return (b.at || 0) - (a.at || 0);
+  });
+}
+function subjectLine(k, s) { // the one line under the subject's name, closed
+  if (!s.started) return `עוד לא ${GIRL_K(k) ? 'התחילה' : 'התחיל'}`;
+  if (s.eng) { const n = (kidDay(k).rs || []).filter(r => r.ok).length;
+    return esc(kidLevel(k).line) + (n ? ` · ${n === 1 ? 'שלב אחד' : `${n} שלבים`} היום` : ''); }
+  const ph = s.sum.phases || [], at = ph.reduce((a, x) => a + (x.at || 0), 0), of = ph.reduce((a, x) => a + (x.of || 0), 0);
+  if (s.sum.done) return `✅ ${GIRL_K(k) ? 'עברה' : 'עבר'} את כל ${ph.length} השלבים`;
+  const cur = ph.find(x => !x.done), i = ph.indexOf(cur) + 1;
+  return `${cur ? `${cur.em || ''} ${esc(cur.nm || '')}${ph.length > 1 ? ` (${i} מתוך ${ph.length})` : ''}` : esc(s.sum.phase || '')} · ${at} מתוך ${of} משימות`;
+}
+function subjectDetail(k, s) { // drawn from the snapshot alone, so it fits any subject
+  const m = s.sum || {}, ph = m.phases || [], st = m.stages || [], g = GIRL_K(k), nm = esc(k.name);
+  const nx = m.next && m.next !== 'prize' ? st.find(x => x.id === m.next) : null;
+  const next = m.done ? `${g ? 'עברה' : 'עבר'} את כל השלבים. מכאן כל סיבוב בגלגל נפתח בתשובות נכונות.`
+    : nx ? `${nx.em || ''} ${esc(nx.name || nx.lab || '')}${nx.of ? ` — ${nx.at || 0} מתוך ${nx.of}${nx.unit ? ' ' + esc(nx.unit) : ''}` : ''}`
+    : m.next === 'prize' ? 'מחכה לו סיבוב בגלגל.' : 'אין שלב פתוח כרגע.';
+  return `<h4>${s.em} ${esc(s.title)}${s.sub ? ` · ${esc(s.sub)}` : ''}</h4>
+    ${ph.length ? `<ul class="kdbars">${ph.map(x => `<li><span>${x.em || ''} ${esc(x.nm || '')}</span><b class="${x.done ? 'kdok' : ''}">${x.at || 0} מתוך ${x.of || 0}${x.done ? ' ✓' : ''}</b></li>`).join('')}</ul>` : ''}
+    <p class="kdnext">👉 הבא: ${next}</p>
+    <ul class="kdbars">
+      <li><span>סיבובים שמחכים בגלגל</span><b>${m.spins || 0}</b></li>
+      <li><span>פרסים ש${g ? 'זכתה' : 'זכה'} בהם</span><b>${m.wins || 0}</b></li>
+      <li><span>פעיל לאחרונה</span><b>${s.at ? agoTxt(s.at).replace('פעיל לאחרונה: ', '') : 'עוד לא'}</b></li>
+    </ul>
+    ${s.url ? `<p class="kdnext kslink"><a href="${esc(s.url)}" target="_blank" rel="noopener">לפתוח את התרגול של ${nm} ↗</a></p>` : ''}`;
+}
+
 function renderParentBar() {
   const bar = $('#pbar'); if (!bar || !PUSER) return;
   const who = esc((PUSER.name || PUSER.email || '').split(' ')[0] || 'הורה');
@@ -2685,15 +2777,26 @@ function renderParentBar() {
           <div class="kstact"><button class="btn sm kstlink" data-link="${k.id}">שליחת קישור</button><button class="btn sm" data-set="${k.id}">הגדרות</button></div>
         </header>
         <button type="button" class="kstat ${OPEN === 'status' ? 'on' : ''}" data-kd="status" data-kid="${k.id}" aria-expanded="${OPEN === 'status'}">${kidStatusLine(k)}<i class="ktmore" aria-hidden="true">${OPEN === 'status' ? '▴' : '▾'}</i></button>
-        <div class="ktiles">
-          ${tile(road.v, road.l, 'road')}
-          ${tile(`${mins}${mx ? `<small>/${mx}</small>` : ''}`, mx ? 'דקות היום (מתוך ההגבלה)' : freeT ? 'דקות היום (היום בלי הגבלה)' : 'דקות תרגול היום', 'mins')}
-          ${pk === 'k5' ? '' : tile((d.rs || []).length || d.jl || 0, 'שלבים במסע היום', 'rounds')}
-          ${tile(d.spins || 0, 'סיבובים בגלגל היום', 'spins')}
-          ${tile((p.days || []).length, 'ימי תרגול', 'days')}
-          ${p.mock ? tile(`${p.mock.score}/${p.mock.n}`, 'מבחן ניסיון אחרון', 'mock') : ''}
-        </div>
-        ${OPEN ? `<div class="kdet" role="region">${kidDetail(k, OPEN)}</div>` : ''}
+        ${OPEN === 'status' ? `<div class="kdet" role="region">${kidDetail(k, 'status')}</div>` : ''}
+        <div class="ksubs">${kidSubjects(k).map(s => {
+          const SO = (KSUB[k.id] || '') === s.id;
+          const row = `<button type="button" class="ksub ${SO ? 'on' : ''}" data-ks="${s.id}" data-kid="${k.id}" aria-expanded="${SO}">
+            <span class="ksem" aria-hidden="true">${s.em}</span>
+            <span class="kstx"><span class="kstt">${esc(s.title)}${examChip(s)}</span><span class="kssub">${subjectLine(k, s)}</span></span>
+            <i class="ktmore" aria-hidden="true">${SO ? '▴' : '▾'}</i></button>`;
+          if (!SO) return row;
+          // English keeps the tiles and panels it has always had; any other subject is drawn from its snapshot
+          const body = s.eng ? `<div class="ktiles">
+              ${tile(road.v, road.l, 'road')}
+              ${tile(`${mins}${mx ? `<small>/${mx}</small>` : ''}`, mx ? 'דקות היום (מתוך ההגבלה)' : freeT ? 'דקות היום (היום בלי הגבלה)' : 'דקות תרגול היום', 'mins')}
+              ${pk === 'k5' ? '' : tile((d.rs || []).length || d.jl || 0, 'שלבים במסע היום', 'rounds')}
+              ${tile(d.spins || 0, 'סיבובים בגלגל היום', 'spins')}
+              ${tile((p.days || []).length, 'ימי תרגול', 'days')}
+              ${p.mock ? tile(`${p.mock.score}/${p.mock.n}`, 'מבחן ניסיון אחרון', 'mock') : ''}
+            </div>${OPEN && OPEN !== 'status' ? `<div class="kdet" role="region">${kidDetail(k, OPEN)}</div>` : ''}`
+            : `<div class="kdet" role="region">${subjectDetail(k, s)}</div>`;
+          return row + `<div class="ksubd">${body}</div>`;
+        }).join('')}</div>
         <div class="kquick">
           ${(st.goal || {}).max !== 0 ? `<span class="kqgrp"><span class="kqlab">⚡ עוד זמן היום:</span>${[[10, '+10'], [30, '+30'], [60, '+שעה']].map(([m, t]) => `<button class="btn sm" data-qe="${k.id}" data-m="${m}">${t}</button>`).join('')}<button class="btn sm" data-qe="${k.id}" data-m="u">♾ בלי הגבלה</button>${xeGrant(st) ? `<button class="btn sm" data-qe="${k.id}" data-m="0">ביטול</button>` : ''}</span>` : ''}
           ${st.wheel ? `<button class="btn sm" data-qs="${k.id}">🎁 עוד סיבוב היום</button>` : ''}
@@ -2708,10 +2811,11 @@ function renderParentBar() {
   $$('[data-link]', bar).forEach(b => b.onclick = () => sendKidLink(b, PKIDS.find(k => k.id === b.dataset.link)));
   $$('[data-set]', bar).forEach(b => b.onclick = () => settingsSheet(b.dataset.set, 'learn'));
   $$('.kst', bar).forEach(c => c.onclick = e => { // the photo, the name, the grade and the space around: the kid's settings
-    if (e.target.closest('button, a, input, select, textarea, label, .kdet, .kquick') || String(getSelection() || '')) return;
+    if (e.target.closest('button, a, input, select, textarea, label, .kdet, .kquick, .ksubs') || String(getSelection() || '')) return;
     settingsSheet(c.dataset.k, 'learn');
   });
   $$('[data-kd]', bar).forEach(b => b.onclick = () => { KOPEN[b.dataset.kid] = KOPEN[b.dataset.kid] === b.dataset.kd ? '' : b.dataset.kd; renderParentBar(); const t = $(`.kst[data-k="${b.dataset.kid}"] [data-kd="${b.dataset.kd}"]`); if (t) t.focus({ preventScroll: true }); });
+  $$('[data-ks]', bar).forEach(b => b.onclick = () => { KSUB[b.dataset.kid] = KSUB[b.dataset.kid] === b.dataset.ks ? '' : b.dataset.ks; renderParentBar(); const t = $(`.kst[data-k="${b.dataset.kid}"] [data-ks="${b.dataset.ks}"]`); if (t) t.focus({ preventScroll: true }); });
   $$('[data-qp]', bar).forEach(b => b.onclick = () => settingsSheet(b.dataset.qp, 'goal'));
   $$('[data-qg]', bar).forEach(b => b.onclick = () => settingsSheet(b.dataset.qg, 'prog'));
   const quick = async (b, f, msg) => { // one tap, saved straight to the child's settings
@@ -2751,7 +2855,20 @@ const GOAL_NOTE = {
 };
 const winRowsHTML = wins => wins.length ? `<ul class="winrows">${wins.map(w => { const he = heOf(w.prize);
   return `<li><span class="wrill" aria-hidden="true">${emojiOf(w.prize)}</span><span class="wrtx"><span class="en">${esc(textOf(w.prize))}</span>${fineHTML(w.prize)}${he ? `<small>${esc(he)}</small>` : ''}${fineHeHTML(w.prize)}</span><span class="wrdate">${w.date.split('-').slice(1).reverse().join('.')}</span></li>`; }).join('')}</ul>` : '<p class="hint">עוד אין.</p>';
+/* The tabs, grouped. `פרטים` and `קישור` belong to the child; the other four are English's
+   own settings and say so once a second subject exists. Every cloud subject adds one tab of
+   its own, read from the kid's document — so a third and fourth subject need nothing here. */
 const SHEET_TABS = [['kid', 'פרטים'], ['learn', 'לימוד'], ['time', 'זמן ואנרגיה'], ['goal', 'הפתעות'], ['prog', 'התקדמות'], ['link', 'קישור']];
+const ENG_TABS = ['learn', 'time', 'goal', 'prog'];
+function sheetTabs(kid) {
+  const subs = kid ? kidSubjects(kid).filter(s => !s.eng) : [];
+  const lab = id => { const t = (SHEET_TABS.find(x => x[0] === id) || [])[1] || ''; return subs.length && ENG_TABS.includes(id) ? `🔤 ${t}` : t; };
+  const out = [['kid', lab('kid')]];                      // the child
+  ENG_TABS.forEach(id => out.push([id, lab(id)]));        // English's own settings
+  subs.forEach(s => out.push([`s:${s.id}`, `${s.em} ${s.title}`])); // one per other subject
+  out.push(['link', lab('link')]);                        // the child again: his link
+  return out;
+}
 function settingsSheet(kidId, tab) {
   const old = document.querySelector('.sheetov'); if (old) old.remove();
   let kid = PKIDS.find(k => k.id === kidId) || PKIDS[0] || null;
@@ -2801,7 +2918,10 @@ function settingsSheet(kidId, tab) {
     $$s('[data-kid]').forEach(b => b.onclick = async () => {
       if (kid && b.dataset.kid === kid.id && cur !== 'add') return;
       let was = false; if (dirty) { if (!(await doSave())) return; was = true; } // changes are saved before moving on, never dropped
-      kid = PKIDS.find(k => k.id === b.dataset.kid); if (cur === 'add') cur = 'kid'; loadKid(); kidsRow(); tabs(); body();
+      kid = PKIDS.find(k => k.id === b.dataset.kid); if (cur === 'add') cur = 'kid';
+      // the child we moved to may not practise that subject at all: back to his own details
+      if (cur.startsWith('s:') && !sheetTabs(kid).some(x => x[0] === cur)) cur = 'kid';
+      loadKid(); kidsRow(); tabs(); body();
       if (was) $s('#shok').textContent = 'השינויים נשמרו ✓';
     });
     $s('#shadd').onclick = async () => { if (dirty && !(await doSave())) return; cur = 'add'; kidsRow(); tabs(); body(); };
@@ -2811,9 +2931,9 @@ function settingsSheet(kidId, tab) {
     ov.dataset.confirm = '1'; $s('#shok').textContent = 'יש שינויים שלא נשמרו. לחיצה נוספת תמשיך בלי לשמור.'; return false;
   }
   function tabs() {
-    const show = kid && cur !== 'add';
-    $s('#shtabs').hidden = !show;
-    $s('#shtabs').innerHTML = SHEET_TABS.map(([id, t]) => `<button role="tab" class="shtab ${cur === id ? 'on' : ''}" aria-selected="${cur === id}" data-tab="${id}">${t}</button>`).join('');
+    const show = kid && cur !== 'add' && !cur.startsWith('s:'); // another subject's tab is read-only
+    $s('#shtabs').hidden = !kid || cur === 'add';
+    $s('#shtabs').innerHTML = sheetTabs(kid).map(([id, t]) => `<button role="tab" class="shtab ${cur === id ? 'on' : ''}" aria-selected="${cur === id}" data-tab="${id}">${t}</button>`).join('');
     $$s('[data-tab]').forEach(b => b.onclick = () => { cur = b.dataset.tab; tabs(); body(); });
     $s('.shfoot').classList.toggle('nosave', !show);
   }
@@ -2839,7 +2959,7 @@ function settingsSheet(kidId, tab) {
   function body() {
     body0();
     const B = $s('#shbody'); if (!kid || cur === 'add') return;
-    const T = (SHEET_TABS.find(x => x[0] === cur) || [])[1] || '';
+    const T = (sheetTabs(kid).find(x => x[0] === cur) || [])[1] || '';
     B.insertAdjacentHTML('afterbegin', `<div class="shanchor">${kidAva(kid, 'shava big')}<div><b>ההגדרות של ${esc(kid.name)}</b><span>${T}</span></div><span class="shdirty">✎ יש שינויים שלא נשמרו. ״שמירה״ למטה, או שהם יישמרו כשתעברו ילד או תחזרו.</span></div>`);
   }
   function body0() {
@@ -2991,6 +3111,14 @@ function settingsSheet(kidId, tab) {
       };
       $$s('[data-lt]').forEach(x => { x.onclick = () => showLt(x.dataset.lt); x.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showLt(x.dataset.lt); } }; });
       bindReset();
+    } else if (cur.startsWith('s:')) { // another subject: everything here is read from its own snapshot
+      const s = kidSubjects(kid).find(x => x.id === cur.slice(2));
+      B.innerHTML = s ? `<div class="shgrp kdet">${subjectDetail(kid, s)}</div>
+        <div class="shgrp"><h3>איך זה מגיע לכאן</h3>
+        ${blt([`${esc(s.title)} שומרת את ההתקדמות על המכשיר של ${esc(kid.name)}, ושולחת עותק לכאן בכל פעם שמשהו מתקדם.`,
+          'להגדרות של המקצוע עצמו — פרסים, איפוס — נכנסים מתוך התרגול.',
+          'האיפוס עובד רק מהמכשיר שלו, כי ההתקדמות יושבת בדפדפן שלו.'], 'hint')}</div>`
+        : '<p class="hint">המקצוע הזה כבר לא מדווח.</p>';
     } else if (cur === 'link') {
       const url = kidLink(kid.id, st.linkMode);
       B.innerHTML = `
