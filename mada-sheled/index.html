@@ -192,6 +192,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .qlist{counter-reset:qq}
 .qlist li{margin-bottom:9px}
 
+/* ---------- making the summary worth reading ---------- */
+.hook{background:linear-gradient(135deg,var(--t2),var(--t5));border:2px solid var(--c2);border-radius:18px;
+  padding:15px 17px;margin:0 0 16px}
+.hook .hq{font-family:var(--f-display);font-weight:600;font-size:16.5px;line-height:1.45;margin:0 0 11px}
+.hbtn{background:var(--c2);color:var(--on);border-radius:999px;padding:8px 18px;font-family:var(--f-display);
+  font-weight:600;font-size:14px}
+.hbtn:active{transform:scale(.96)}
+.ha{margin:12px 0 0;font-size:15px;line-height:1.7;animation:reveal .3s both}
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ha{animation:none}}
+.tryit{border:2px dashed var(--c4);background:var(--t4);border-radius:16px;padding:13px 16px;margin:15px 0;
+  font-size:15px;line-height:1.65}
+.tryit b{font-family:var(--f-display);display:block;margin-bottom:5px;color:var(--c4)}
+.whatif{border:2px solid var(--c3);background:var(--t3);border-radius:16px;padding:13px 16px;margin:15px 0;
+  font-size:15px;line-height:1.65}
+.whatif b{font-family:var(--f-display);display:block;margin-bottom:5px}
+.whatif>p{margin:0 0 10px}
+.whatif .hbtn{background:var(--c3)}
+
 /* ---------- game ---------- */
 .gtop{display:flex;gap:9px;margin-bottom:12px}
 .gtop div{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:9px 6px;
@@ -1195,13 +1214,13 @@ function renderResult(){
       ${nextCTA("practice")}
 
       <div class="row">
-        ${weak.length ? `<button class="btn" id="again">לתרגל שוב מה שטעיתי</button>` : ""}
+        ${weak.length ? `<button class="btn" id="ragain">לתרגל שוב מה שטעיתי</button>` : ""}
         <button class="btn" id="home2">למסך הבית</button>
       </div>
     </div>
     <p class="note">התרגול הזה בנוי מהסיכום של המורה, עמודים 22–27.<br>הוא לא מחליף את החוברת והמחברת — הוא בודק מה כבר יושב.</p>`;
 
-  const ag=$("again"); if(ag) ag.onclick=()=>start("wrong");
+  const ag=$("ragain"); if(ag) ag.onclick=()=>start("wrong");
   $("home2").onclick=renderHome;
   wireNext();
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1373,20 +1392,21 @@ function nextCTA(from){
   if (allDone() && spinsLeft() > 0)
     return `<div class="fb good" style="margin-top:20px"><b>🎡 הגלגל נפתח!</b>
       סיימת את כל ארבעת השלבים — מגיע לך ${QUEST.spins === 1 ? "סיבוב" : QUEST.spins + " סיבובים"}.</div>
-      <div class="row"><button class="btn pri" id="ncta">🎡 לסובב את הגלגל</button></div>`;
+      <div class="row"><button class="btn pri ncta">🎡 לסובב את הגלגל</button></div>`;
   const nx = STAGES.find(s => !stDone(s) && s.id !== from);
   if (!nx) return "";
   return `<div class="fb hint" style="margin-top:20px"><b>מה נשאר:</b>
       ${nx.em} ${nx.name} — ${nx.at()}${nx.pc?"%":""} מתוך ${nx.of()}${nx.pc?"%":""}.</div>
-    <div class="row"><button class="btn pri" id="ncta">${nx.em} ${nx.note}</button></div>`;
+    <div class="row"><button class="btn pri ncta">${nx.em} ${nx.note}</button></div>`;
 }
+/* מחלקה ולא מזהה: הכפתור הזה מופיע בכמה מסכים בו-זמנית, והמסכים המוסתרים
+   נשארים ב-DOM. getElementById היה מחזיר תמיד את הראשון — זה שלא על המסך. */
 function wireNext(){
-  const b = $("ncta"); if (!b) return;
-  b.onclick = () => {
+  document.querySelectorAll(".ncta").forEach(b => b.onclick = () => {
     if (allDone() && spinsLeft() > 0) return showTab("prize");
     const nx = STAGES.find(s => !stDone(s));
     showTab(nx ? nx.id : "prize");
-  };
+  });
 }
 
 /* כל שאלה שנענתה נספרת פעם אחת, בכל מצב תרגול */
@@ -1645,7 +1665,7 @@ function renderPrize(){
       <p class="whead">🎡 הרווחת סיבוב!</p>
       <div class="wheelwrap"><canvas id="wheel" aria-label="גלגל הפרסים"></canvas><canvas id="confetti" aria-hidden="true"></canvas></div>
       <div class="wlabel" id="wlabel">לחץ וגלה מה זכית ✨</div>
-      <button class="spinbig" id="go">לסובב!</button>
+      <button class="spinbig" id="wspin">לסובב!</button>
     </section>
     ${wins.length ? wonHTML(wins) : ""}
     ${parentLink()}`;
@@ -1804,10 +1824,10 @@ function renderPrize(){
     }, 650);
   }
 
-  $("go").onclick = () => {
+  $("wspin").onclick = () => {
     if (spinning || spinsLeft() === 0) return;
     spinning = true; lastIdx = -1; winIdx = -1;
-    label.textContent = "מסתובב…"; $("go").disabled = true;
+    label.textContent = "מסתובב…"; $("wspin").disabled = true;
     const win = Math.floor(Math.random()*n);
     const start_ = rot, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const target = -(win*seg + seg/2 + (Math.random()-.5)*seg*.6);
