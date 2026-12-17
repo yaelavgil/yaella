@@ -239,6 +239,39 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .streak{font-family:var(--f-display);font-weight:700;color:var(--c1);font-size:14px;text-align:center;
   margin-bottom:12px;min-height:20px}
 
+/* ---------- the body journey ---------- */
+.journeyhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:12px;padding-inline:2px}
+.journeyhead b{font-family:var(--f-display);font-size:18px}
+.journeyhead span{font-size:13px;color:var(--muted)}
+.rgmap{display:grid;gap:10px;position:relative}
+.rg{display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:19px;background:var(--surface);
+  border:2px solid var(--line);box-shadow:0 3px 0 var(--shadow);text-align:start;width:100%;
+  transition:.18s var(--ease)}
+.rg:active:not([disabled]){transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.rg.done{border-color:var(--good);background:var(--goodbg)}
+.rg.cur{border-color:var(--c2);box-shadow:0 3px 0 var(--shadow),0 0 0 3px var(--t2)}
+.rg.lock{opacity:.5;box-shadow:none}
+.rgem{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:24px;flex:none;
+  background:var(--bg)}
+.rg.done .rgem{background:#fff}
+.rgtx{flex:1;min-width:0}
+.rgtx b{display:block;font-family:var(--f-display);font-size:17px;margin-bottom:2px}
+.rgtx>span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.rgbar{display:block;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:7px}
+.rgbar i{display:block;height:100%;background:var(--c2);border-radius:99px;transition:width .4s var(--ease)}
+.rg.done .rgbar i{background:var(--good)}
+.rgn{font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--muted);flex:none}
+.rg.done .rgn{color:var(--good);font-size:19px}
+.sec.more{margin-top:16px}
+.sec.more>summary{font-size:15px;color:var(--muted);padding:13px 18px}
+.spinmeter{display:flex;align-items:center;gap:10px;background:var(--t3);border:1px solid var(--c3);
+  border-radius:16px;padding:12px 15px;margin-bottom:14px;font-size:14px}
+.spinmeter .sm{font-size:22px;flex:none;line-height:1}
+.spinmeter .st{flex:1;min-width:0}
+.spinmeter b{font-family:var(--f-display)}
+.spinmeter .sb{display:block;height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.spinmeter .sb i{display:block;height:100%;background:var(--c3);border-radius:99px;transition:width .4s var(--ease)}
+
 /* ---------- journey strip (navigation + progress in one) ---------- */
 .jrny{display:flex;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
   border-radius:18px;padding:11px 4px 9px;box-shadow:0 3px 0 var(--shadow)}
@@ -385,6 +418,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <h1>השלד, השרירים<br>והמפרקים</h1>
       <p>תרגול למבחן במדעים · עמודים 22–27</p>
     </div>
+    <div id="spinmeter"></div>
     <div class="modes" id="modes"></div>
     <p class="note" id="homenote"></p>
     <div id="hnext"></div>
@@ -674,7 +708,10 @@ const QUEST = {
   video   : { src:"sheled.mp4", len:"5:35", need:0.92,
               ttl:"הסרטון של המורה",
               sub:"עמוד השדרה, החוליות, הדיסקים והמפרקים." },
-  spins   : 1,
+  /* כלכלת הפרסים.
+     פרס ראשון: סרטון + סיכום + כל החומר פעם אחת + סיבוב משחק.
+     אחר כך: סיבוב נוסף על כל perCorrect תשובות נכונות בתרגול. */
+  perCorrect : 10,
   prizes  : [
     "🍿 חטיף לבחירתך",
     "📱 עוד 30 דקות מסך",
@@ -686,6 +723,28 @@ const QUEST = {
     "🌙 חצי שעה יותר מאוחר לישון, בסופ׳ש"
   ]
 };
+
+/* ============================================================
+   המסע בגוף — שישה אזורים, מהראש למטה ואז פנימה אל תוך העצם.
+   האזורים הם לא קישוט: כל אזור הוא בדיוק נושא מהמבדק, ולכן
+   "לנקות אזור" פירושו לשלוט בחלק אמיתי של החומר.
+   ============================================================ */
+const REGIONS = [
+  {em:"💀", nm:"הגולגולת",       sub:"הקסדה של המוח · עצם שטוחה ומפרק תפר"},
+  {em:"🧍", nm:"עמוד השדרה",     sub:"חוליות, סחוסים וחוט השדרה"},
+  {em:"🫁", nm:"בית החזה",       sub:"הצלעות, ושרירים שלא שולטים בהם"},
+  {em:"💪", nm:"הזרועות",        sub:"מפרק כדורי, גידים והתכווצות"},
+  {em:"🦿", nm:"האגן והרגליים",  sub:"מפרק ציר ונשיאת משקל"},
+  {em:"🩸", nm:"בתוך העצם",      sub:"מח עצם, סידן והחלמת שבר"}
+];
+/* האזור של כל שאלה, לפי מקומה ב-BANK */
+const QREGION = [0,0,1,1,1,1,0,0,3,2,4,4,3,3,4,0,4,3,3,3,3,2,2,2,5,5,5,5,5,5,5,5,3,1,0];
+const regionQs   = r => BANK.map((_,i)=>i).filter(i => QREGION[i] === r);
+const regionDone = r => { const s = safeGet("qseen")||[]; return regionQs(r).every(i => s.includes(i)); };
+const regionAt   = r => { const s = safeGet("qseen")||[]; return regionQs(r).filter(i => s.includes(i)).length; };
+/* באזור הראשון הכול פתוח; אחר כך נפתח אזור רק כשהקודם נוקה —
+   זה מה שהופך את זה למסע ולא לתפריט. אחרי סבב מלא הכול נשאר פתוח. */
+const regionOpen = r => r === 0 || regionDone(r-1) || (safeGet("qseen")||[]).length >= BANK.length;
 
 const STUDY_SECS = 8;                       /* כמה מקטעים יש בסיכום */
 const VRATES = [1, 1.5, 2];                 /* מהירויות הצפייה. 5:35 הופך ל-3:43 ול-2:48 */
@@ -721,7 +780,25 @@ const STAGES = [
 ];
 const stDone  = s => s.at() >= s.of();
 const allDone = () => STAGES.every(stDone);
-const spinsLeft = () => Math.max(0, QUEST.spins - (safeGet("spins")||0));
+
+/* כמה סיבובים הורווחו עד כה:
+   אחד על סיום ארבעת השלבים, ועוד אחד על כל QUEST.perCorrect
+   תשובות נכונות בתרגול מאז. רק תרגול נספר — במשחק אפשר לצבור
+   עשרים נכונות בדקה, וזה היה מרוקן את הגלגל. */
+const corrCount  = () => safeGet("corr") || 0;
+const bonusSpins = () => Math.floor(corrCount() / QUEST.perCorrect);
+const spinsEarned = () => (allDone() ? 1 + bonusSpins() : 0);
+const spinsLeft   = () => Math.max(0, spinsEarned() - (safeGet("spins")||0));
+const toNextSpin  = () => QUEST.perCorrect - (corrCount() % QUEST.perCorrect);
+
+/* תשובה נכונה בתרגול, אחרי שהפרס הראשון כבר נפתח */
+function addCorrect(){
+  if (!allDone()) return;
+  const before = spinsLeft();
+  safeSet("corr", corrCount() + 1);
+  bump();
+  if (spinsLeft() > before) toast("🎡 הרווחת עוד סיבוב בגלגל!");
+}
 
 /* --- צפייה בסרטון: מקטעים שבאמת התנגנו, לא כפתור --- */
 function vidPct(){
@@ -914,19 +991,46 @@ function renderHome(){
   const wrong = safeGet("wrong")||[];
   const last = safeGet("last");
 
-  const modes = [
-    {k:"full", em:"📋", c:4, b:"מבחן מלא", s:`כל ${BANK.length} השאלות, בסדר מעורבב. זה התרגול שהכי דומה למבחן האמיתי.`},
-    {k:"topic", em:"🧩", c:2, b:"לפי נושא", s:"בוחרים נושא אחד ומתרגלים רק אותו. טוב כשמשהו ספציפי לא ברור."},
-    {k:"wrong", em:"🎯", c:1, b:"רק מה שטעיתי", s: wrong.length ? `${wrong.length} שאלות שטעית בהן בפעם הקודמת.` : "עוד לא עשית סבב, אז אין כאן שאלות.", off: !wrong.length},
-    {k:"quick", em:"⚡", c:3, b:"סבב מהיר — 10 שאלות", s:"עשר שאלות אקראיות. כשיש חמש דקות לפני השינה."}
-  ];
+  $("spinmeter").innerHTML = spinMeter();
 
-  $("modes").innerHTML = modes.map(m=>`
-    <button class="mode" data-m="${m.k}" ${m.off?"disabled":""}>
-      <span class="em" style="background:var(--t${m.c})">${m.em}</span>
-      <span class="tx"><b>${m.b}</b><span>${m.s}</span></span>
-    </button>`).join("");
+  /* ---- המסע בגוף: שישה אזורים, מהראש פנימה ---- */
+  const firstPass = (safeGet("qseen")||[]).length >= BANK.length;
+  const map = REGIONS.map((R,r)=>{
+    const n = regionQs(r).length, at = regionAt(r), done = regionDone(r), open = regionOpen(r);
+    const cur = open && !done;
+    return `<button class="rg${done?" done":""}${cur?" cur":""}${open?"":" lock"}" data-r="${r}" ${open?"":"disabled"}>
+      <span class="rgem">${open?R.em:"🔒"}</span>
+      <span class="rgtx"><b>${R.nm}</b><span>${R.sub}</span>
+        <span class="rgbar"><i style="width:${Math.round(at/n*100)}%"></i></span></span>
+      <span class="rgn">${done?"✓":at+"/"+n}</span>
+    </button>`;
+  }).join("");
 
+  $("modes").innerHTML = `
+    <div class="journeyhead">
+      <b>🗺️ המסע בגוף</b>
+      <span>${firstPass ? "עברת על כל הגוף. אפשר לחזור לכל אזור." : "כל אזור שנוקה פותח את הבא."}</span>
+    </div>
+    <div class="rgmap">${map}</div>
+    <details class="sec more"><summary><span class="tx">עוד דרכים לתרגל</span></summary>
+      <div class="body" style="padding-top:10px">
+        <div class="modes">
+          <button class="mode" data-m="full">
+            <span class="em" style="background:var(--t4)">📋</span>
+            <span class="tx"><b>מבחן מלא</b><span>כל ${BANK.length} השאלות מעורבבות — הכי דומה למבדק האמיתי.</span></span></button>
+          <button class="mode" data-m="wrong" ${wrong.length?"":"disabled"}>
+            <span class="em" style="background:var(--t1)">🎯</span>
+            <span class="tx"><b>רק מה שטעיתי</b><span>${wrong.length ? wrong.length+" שאלות שטעית בהן." : "עוד אין טעויות שמורות."}</span></span></button>
+          <button class="mode" data-m="quick">
+            <span class="em" style="background:var(--t3)">⏱️</span>
+            <span class="tx"><b>סבב מהיר — 10 שאלות</b><span>כשיש חמש דקות לפני השינה.</span></span></button>
+          <button class="mode" data-m="topic">
+            <span class="em" style="background:var(--t2)">🧩</span>
+            <span class="tx"><b>לפי נושא</b><span>נושא אחד בלבד, כשמשהו ספציפי לא ברור.</span></span></button>
+        </div>
+      </div></details>`;
+
+  $("modes").querySelectorAll("[data-r]").forEach(b=> b.onclick = ()=> start("region", +b.dataset.r));
   $("modes").querySelectorAll("[data-m]").forEach(b=>{
     b.onclick = ()=> b.dataset.m==="topic" ? pickTopic() : start(b.dataset.m);
   });
@@ -961,10 +1065,18 @@ function start(mode, topic){
   if (mode==="full")  list = shuffle(BANK.map((_,i)=>i));
   else if (mode==="quick") list = shuffle(BANK.map((_,i)=>i)).slice(0,10);
   else if (mode==="wrong") list = (safeGet("wrong")||[]).filter(i=>i<BANK.length);
+  else if (mode==="region"){
+    /* באזור — קודם מה שעוד לא נענה, כדי שחזרה לאזור תמשיך ולא תתחיל מחדש */
+    const seen = safeGet("qseen")||[], all = regionQs(topic);
+    const fresh = all.filter(i=>!seen.includes(i));
+    list = shuffle(fresh.length ? fresh : all);
+    state.region = topic;
+  }
   else list = BANK.map((_,i)=>i).filter(i=>BANK[i].t===topic);
 
   if(!list.length){ renderHome(); return; }
-  state = {mode, topic, list, i:0, answers:[], sel:null, checked:false, tries:0};
+  const reg = (mode==="region") ? topic : null;
+  state = {mode, topic, region:reg, list, i:0, answers:[], sel:null, checked:false, tries:0};
   $("home").hidden=true; $("result").hidden=true; $("quiz").hidden=false; $("back").hidden=false;
   renderQ();
 }
@@ -1153,6 +1265,7 @@ function check(q){
   state.checked=true;
   state.answers.push(correct && state.tries===0);
   sawQ(state.list[state.i]);
+  if (correct) addCorrect();
   if(!correct){ const w=safeGet("wrong")||[]; const id=state.list[state.i]; if(!w.includes(id)) w.push(id); safeSet("wrong",w); }
   else { const w=(safeGet("wrong")||[]).filter(x=>x!==state.list[state.i]); safeSet("wrong",w); }
 
@@ -1168,7 +1281,7 @@ function openAnswer(q){
     `<div class="ans"><b>תשובה מלאה:</b>${q.model.split("\n").map(l=>`<div>• ${l}</div>`).join("")}</div>
      <div class="qsub" style="margin-top:14px;margin-bottom:0">השווה למה שכתבת — ואז תסמן אם ידעת.</div>`);
   $("qrow").innerHTML = `<button class="btn pri" id="knew">ידעתי</button><button class="btn" id="didnt">לא ידעתי</button>`;
-  $("knew").onclick  = ()=>{ state.answers.push(true);  const w=(safeGet("wrong")||[]).filter(x=>x!==state.list[state.i]); safeSet("wrong",w); advance(); };
+  $("knew").onclick  = ()=>{ state.answers.push(true);  const w=(safeGet("wrong")||[]).filter(x=>x!==state.list[state.i]); safeSet("wrong",w); addCorrect(); advance(); };
   $("didnt").onclick = ()=>{ state.answers.push(false); const w=safeGet("wrong")||[]; const id=state.list[state.i]; if(!w.includes(id)) w.push(id); safeSet("wrong",w); advance(); };
 }
 
@@ -1457,6 +1570,24 @@ function studyProg(total){
   bump();
 }
 
+/* מד הפרס — תמיד גלוי, כדי שהמאמץ והגמול יהיו באותו מסך */
+function spinMeter(){
+  const left = spinsLeft();
+  if (left > 0)
+    return `<div class="spinmeter"><span class="sm">🎡</span><span class="st">
+      <b>יש לך ${left === 1 ? "סיבוב אחד" : left + " סיבובים"} שמחכה בגלגל!</b></span>
+      <button class="btn sm ncta" style="flex:none;padding:8px 14px;font-size:14px">לגלגל</button></div>`;
+  if (!allDone()){
+    const nx = STAGES.find(s => !stDone(s));
+    return `<div class="spinmeter"><span class="sm">🔒</span><span class="st">
+      <b>הפרס הראשון</b> נפתח אחרי ארבעת השלבים.<br>נשאר: ${nx.em} ${nx.name}.</span></div>`;
+  }
+  const n = toNextSpin(), pc = Math.round((QUEST.perCorrect - n) / QUEST.perCorrect * 100);
+  return `<div class="spinmeter"><span class="sm">🎯</span><span class="st">
+    עוד <b>${n}</b> ${n === 1 ? "תשובה נכונה" : "תשובות נכונות"} — ועוד סיבוב בגלגל.
+    <span class="sb"><i style="width:${pc}%"></i></span></span></div>`;
+}
+
 /* ===================== מה הלאה ===================== */
 /* אותו רכיב בסוף כל שלב: או הגלגל נפתח, או השלב הבא שחסר */
 function nextCTA(from){
@@ -1704,27 +1835,32 @@ function renderPrize(){
     return;
   }
 
-  /* הסיבוב כבר נוצל */
+  /* הסיבובים שהורווחו נוצלו — אבל אפשר להרוויח עוד */
   if (spinsLeft() === 0){
+    const n = toNextSpin(), pc = Math.round((QUEST.perCorrect - n) / QUEST.perCorrect * 100);
     $("prize").innerHTML = `
       <div class="hero" style="padding:14px 0 10px">
-        <h1 style="font-size:25px">🎉 סיימת הכול</h1>
-        <p>ארבעת השלבים ירוקים, והגלגל כבר סובב.</p>
+        <h1 style="font-size:25px">🎉 הגלגל סובב</h1>
+        <p>אבל הוא לא נגמר — כל ${QUEST.perCorrect} תשובות נכונות בתרגול<br>פותחות סיבוב נוסף.</p>
       </div>
-      ${wonHTML(wins)}
-      <div class="card" style="margin-top:12px">
-        <h2 style="font-size:18px;margin-bottom:8px">ומכאן?</h2>
-        <p style="color:var(--muted);font-size:15px;margin:0 0 4px">
-          המבדק ב${QUEST.examTxt}. אפשר להמשיך לתרגל כמה שרוצים —
-          ״רק מה שטעיתי״ הוא הכי שווה עכשיו.</p>
+      <div class="card">
+        <div class="spinmeter" style="margin:0">
+          <span class="sm">🎯</span><span class="st">
+          עוד <b>${n}</b> ${n === 1 ? "תשובה נכונה" : "תשובות נכונות"} — וייפתח עוד סיבוב.
+          <span class="sb"><i style="width:${pc}%"></i></span></span>
+        </div>
         <div class="row">
           <button class="btn pri" id="pw">🎯 לתרגל מה שטעיתי</button>
-          <button class="btn" id="pg">⚡ עוד סיבוב במשחק</button>
+          <button class="btn" id="pj">🗺️ חזרה למסע בגוף</button>
         </div>
+        <p class="note" style="margin-top:14px;text-align:start">
+          המבדק ב${QUEST.examTxt}. ״רק מה שטעיתי״ הוא התרגול הכי שווה עכשיו —
+          ובדרך הוא גם מקרב אותך לסיבוב הבא.</p>
       </div>
+      ${wonHTML(wins)}
       ${parentLink()}`;
     $("pw").onclick = () => { showTab("practice"); start("wrong"); };
-    $("pg").onclick = () => showTab("game");
+    $("pj").onclick = () => showTab("practice");
     wireParent();
     return;
   }
@@ -1733,7 +1869,7 @@ function renderPrize(){
   const prizes = prizeList(), n = prizes.length;
   $("prize").innerHTML = `
     <section class="wstage">
-      <p class="whead">🎡 הרווחת סיבוב!</p>
+      <p class="whead">🎡 הרווחת ${spinsLeft() > 1 ? spinsLeft()+" סיבובים!" : "סיבוב!"}</p>
       <div class="wheelwrap"><canvas id="wheel" aria-label="גלגל הפרסים"></canvas><canvas id="confetti" aria-hidden="true"></canvas></div>
       <div class="wlabel" id="wlabel">לחץ וגלה מה זכית ✨</div>
       <button class="spinbig" id="wspin">לסובב!</button>
