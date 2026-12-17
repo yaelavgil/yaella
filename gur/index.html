@@ -110,6 +110,19 @@ a{color:inherit;text-decoration:none}
 .subj.hot .go{background:var(--c1);color:var(--on);border-color:var(--c1)}
 
 /* ---------- תחתית ---------- */
+/* ---------- גיבוי ---------- */
+.backup{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px 16px}
+.backup h3{font-size:15px;font-weight:600;margin-bottom:5px}
+.backup p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.backup .brow{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.backup .bbtn{flex:1;min-width:132px;padding:11px 14px;border-radius:13px;font-family:var(--f-display);
+  font-weight:600;font-size:14.5px;text-align:center;background:var(--bg);border:2px solid var(--line)}
+.backup .bbtn.pri{background:var(--c4);color:var(--on);border-color:var(--c4)}
+.backup .bbtn:active{transform:scale(.97)}
+.backup .bmsg{margin-top:10px;font-size:13px;padding:9px 12px;border-radius:11px;background:var(--goodbg);
+  border:1px solid var(--good);color:var(--ink)}
+.backup .bmsg.bad{background:var(--badbg);border-color:var(--bad)}
+
 .foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;
   display:grid;gap:7px}
 .foot b{color:var(--ink)}
@@ -137,6 +150,8 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <div id="cards"></div>
+
+  <div class="backup" id="backup"></div>
 
   <div class="foot" id="foot"></div>
 
@@ -427,10 +442,117 @@ function render(){
     + `<div style="margin-top:6px">ההתקדמות נשמרת בטלפון הזה, בכל אפליקציה בנפרד.</div>`;
 }
 
+/* ============================================================
+   גיבוי — כדי ששום דבר שגור כבר השיג לא יילך לאיבוד.
+   ההתקדמות של שתי האפליקציות יושבת ב-localStorage של הדפדפן הזה,
+   וזה נמחק אם מנקים נתוני גלישה, אם iOS מפנה מקום, או אם עוברים
+   מכשיר. כאן שומרים הכול לקובץ אחד, ומשם אפשר להחזיר.
+   הקריאה היא קריאה בלבד; השחזור כותב רק אחרי אישור מפורש.
+   ============================================================ */
+const BK_KEYS = [
+  /^mada-sheled-v1$/,
+  /^english-ready-v1$/,
+  /^english-ready-v1:/,
+  /^english-ready-(sfx|pdash)$/,
+  /^gur-home-theme$/
+];
+const backupable = k => BK_KEYS.some(re => re.test(k));
+
+function collect(){
+  const out = {};
+  try { Object.keys(localStorage).filter(backupable).forEach(k => out[k] = localStorage.getItem(k)); } catch(e){}
+  return out;
+}
+
+/* תיאור קצר של מה שיש בגיבוי, בלשון בני אדם */
+function describe(data){
+  const bits = [];
+  try{
+    const eKey = Object.keys(data).find(k => /^english-ready-v1(:|$)/.test(k) && !/:(last|orphan)$/.test(k));
+    if (eKey){
+      const p = JSON.parse(data[eKey]) || {};
+      const n = +((p.jour||{}).n) || 0, d = (p.days||[]).length, w = (p.wins||[]).length;
+      bits.push(`אנגלית: ${n===1?"כוכב אחד":`${n} כוכבים`} · ${d===1?"יום תרגול אחד":`${d} ימי תרגול`}${
+        w ? ` · ${w===1?"פרס אחד":`${w} פרסים`}` : ""}`);
+    }
+    if (data["mada-sheled-v1"]){
+      const m = JSON.parse(data["mada-sheled-v1"]) || {};
+      const q = (m.qseen||[]).length, s = (m.secs||[]).length;
+      if (q || s || m.vdone) bits.push(`מדעים: ${q} שאלות · ${s} מקטעים`);
+    }
+  }catch(e){}
+  return bits;
+}
+
+function bmsg(txt, bad){
+  const el = document.querySelector("#backup .bmsg");
+  if (el) { el.textContent = txt; el.className = "bmsg" + (bad ? " bad" : ""); el.hidden = false; }
+}
+
+function drawBackup(){
+  const data = collect(), bits = describe(data);
+  const has = bits.length > 0;
+  $("backup").innerHTML = `
+    <h3>💾 גיבוי ההתקדמות</h3>
+    <p>${has
+      ? `שמור כרגע על הטלפון הזה:<br>${bits.join("<br>")}`
+      : "עוד אין מה לגבות — ההתקדמות נשמרת אחרי התרגול הראשון."}</p>
+    <div class="brow">
+      <button class="bbtn pri" id="bsave"${has?"":" disabled style=opacity:.5"}>⬇ לשמור קובץ גיבוי</button>
+      <button class="bbtn" id="bload">⬆ לשחזר מגיבוי</button>
+    </div>
+    <input type="file" id="bfile" accept="application/json,.json" hidden>
+    <div class="bmsg" hidden></div>`;
+
+  $("bsave").onclick = () => {
+    const data = collect();
+    if (!Object.keys(data).length) return bmsg("אין עדיין התקדמות לשמור.", true);
+    const d = new Date();
+    const stamp = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    const blob = new Blob([JSON.stringify({app:"gur-lomed", v:1, at:d.toISOString(), data}, null, 2)],
+                          {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `גיבוי-התרגולים-של-גור-${stamp}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    bmsg("✅ הקובץ נשמר. כדאי לשלוח אותו לעצמך בוואטסאפ, כדי שיהיה גם מחוץ לטלפון.");
+  };
+
+  $("bload").onclick = () => $("bfile").click();
+
+  $("bfile").onchange = ev => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      let o = null;
+      try { o = JSON.parse(r.result); } catch(e){}
+      if (!o || o.app !== "gur-lomed" || !o.data) return bmsg("זה לא קובץ גיבוי של התרגולים.", true);
+
+      const inBits = describe(o.data);
+      const ok = confirm(
+        "לשחזר את הגיבוי?\n\n" +
+        (inBits.length ? inBits.join("\n") + "\n\n" : "") +
+        "זה יחליף את ההתקדמות ששמורה עכשיו בטלפון הזה.");
+      if (!ok) return;
+
+      let n = 0;
+      try {
+        Object.keys(o.data).filter(backupable).forEach(k => { localStorage.setItem(k, o.data[k]); n++; });
+      } catch(e){ return bmsg("השחזור נכשל — אין מקום פנוי בדפדפן.", true); }
+      bmsg(`✅ שוחזרו ${n} פריטים.`);
+      render(); drawBackup();
+    };
+    r.readAsText(f);
+  };
+}
+
 render();
+drawBackup();
 /* חזרה לעמוד הזה אחרי תרגול — לרענן את המצב, לא להציג מספר ישן */
-addEventListener("pageshow", render);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+addEventListener("pageshow", () => { render(); drawBackup(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { render(); drawBackup(); } });
 </script>
 </body>
 </html>

@@ -99,6 +99,9 @@ h2{font:600 24px/1.2 var(--f-display);margin:0;text-wrap:balance}
 
 /* shared top bar */
 .qtop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+/* חזרה לכל התרגולים — זמין מכל מסך, גם באמצע שלב */
+.qtop .allprac{margin-inline-start:auto;flex:none;text-decoration:none}
+a.pill.allprac{text-decoration:none;display:inline-block}
 .ttl{font:600 21px/1.2 var(--f-display);flex:1;min-width:0}
 .qnum{direction:ltr;unicode-bidi:isolate;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .bar{height:12px;border-radius:99px;background:var(--surface);border:2px solid var(--line);overflow:hidden;margin-bottom:14px}
@@ -2163,7 +2166,7 @@ function go(fn, ...a) {
   window.scrollTo(0, 0);
 }
 const top = (title, back = 'home', extra = '') =>
-  `<div class="qtop"><button class="btn icon" data-back="${back}" aria-label="חזרה">→</button><div class="ttl">${title}</div>${extra}</div>`;
+  `<div class="qtop"><button class="btn icon" data-back="${back}" aria-label="חזרה">→</button><div class="ttl">${title}</div>${extra}<a class="btn icon allprac" href="../gur/" aria-label="כל התרגולים" title="כל התרגולים">🏠</a></div>`;
 
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-say]');
@@ -2214,7 +2217,7 @@ function home() {
     <div class="blocks" aria-hidden="true"><span class="blk h1">A</span><span class="blk h2">B</span><span class="blk h4">C</span></div>
     <h1>${KID ? `${KID.photo ? `<img class="kavatar" src="${KID.photo}" alt="">` : ''}שלום ${esc(KID.name)}!` : 'מאסטר אנגלית'}</h1>
     ${KID ? `<p class="sub">${KID.mode === 'test' ? 'כאן עושים מבחן ניסיון.' : KID.mode === 'learn' ? 'כאן מתרגלים אנגלית.<br>בהצלחה!' : 'מתכוננים למבחן באנגלית.'}</p>` : ''}
-    <div class="pills">${G4 ? `<span class="pill due">${countdown()}</span>` : ''}<span class="pill">${isPP(st) ? `🛂 ${jour(st).n}/${JOUR_N} חותמות` : isStars(st) ? `⭐ ${jour(st).n}/26 כוכבים` : `🔤 ${jour(st).n}/26 אותיות`}</span></div>
+    <div class="pills">${G4 ? `<span class="pill due">${countdown()}</span>` : ''}<span class="pill">${isPP(st) ? `🛂 ${jour(st).n}/${JOUR_N} חותמות` : isStars(st) ? `⭐ ${jour(st).n}/26 כוכבים` : `🔤 ${jour(st).n}/26 אותיות`}</span><a class="pill allprac" href="../gur/">🏠 כל התרגולים</a></div>
   </header>
 
   ${ORPH_MSG ? `<section class="stk pbox orph"><h2>✓ התרגול שויך ל${esc(KID.name)}</h2>${blt([ORPH_MSG, 'הוא נשמר לחשבון שלו ועלה לענן.', 'המקום במסע לא השתנה — הוא ממשיך מאיפה שהיה.'])}</section>` : ''}
