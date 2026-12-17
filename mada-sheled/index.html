@@ -391,6 +391,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <!-- ===== PRIZE WHEEL ===== -->
   <section id="prize" hidden></section>
 
+  <!-- דילוג להורים — קוד נדרש -->
+  <div id="pskip"></div>
+
 </div>
 
 <script>
@@ -647,6 +650,7 @@ function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.flo
 const QUEST = {
   subject : "מדעים",
   exam    : "2026-12-22",
+  code    : "290682",            /* קוד הורה — פותח דילוג על שלב ואיפוס התקדמות */
   examTxt : "יום שלישי, 22.12",
   video   : { src:"sheled.mp4", len:"5:35", need:0.92,
               ttl:"הסרטון של המורה",
@@ -1899,6 +1903,75 @@ function prizeEditor(){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
+/* ===================== דילוג להורים ===================== */
+/* קוד נדרש, ונזכר רק עד שסוגרים את הלשונית — כדי שלא יישאר פתוח לגור */
+const PK = "mada-parent-ok";
+const parentOK = () => { try { return sessionStorage.getItem(PK) === "1"; } catch(e){ return false; } };
+function askCode(then){
+  if (parentOK()) return then();
+  const v = prompt("קוד הורה:");
+  if (v === null) return;
+  if (String(v).trim() === QUEST.code){
+    try { sessionStorage.setItem(PK,"1"); } catch(e){}
+    toast("קוד אושר. הדילוג פתוח עד שתסגרי את הלשונית.");
+    drawSkip(CURTAB); then();
+  } else toast("קוד שגוי.");
+}
+
+function markStage(id){
+  if (id === "video")    { safeSet("vdone", true); }
+  if (id === "study")    { safeSet("secs", Array.from({length:STUDY_SECS},(_,i)=>i)); safeSet("sdone", true); }
+  if (id === "practice") { safeSet("qseen", BANK.map((_,i)=>i)); safeSet("pdone", true); }
+  if (id === "game")     { safeSet("games", 1); }
+}
+function skipStage(id){
+  markStage(id); bump();
+  const nx = STAGES.find(s => !stDone(s));
+  showTab(nx ? nx.id : "prize");
+  toast("דילגת על השלב.");
+}
+
+function resetAll(){
+  if (!confirm("לאפס את כל ההתקדמות של גור?\nהסרטון, הסיכום, השאלות, המשחק והגלגל יחזרו להתחלה.")) return;
+  const keep = safeGet("prizes"), th = safeGet("theme");
+  try { localStorage.removeItem(KEY); } catch(e){}
+  if (keep) safeSet("prizes", keep);
+  if (th) safeSet("theme", th);
+  bump(); showTab("video"); toast("ההתקדמות אופסה.");
+}
+
+let CURTAB = "video";
+function drawSkip(tab){
+  CURTAB = tab;
+  const box = $("pskip"); if (!box) return;
+  const st = STAGES.find(s => s.id === tab);
+  const can = st && !stDone(st);
+  box.innerHTML = `
+    <button class="parentlink" id="pskipb">⏭ ${can ? "לדלג על השלב" : "כלים להורים"} (הורים)</button>
+    <div id="pskipx"></div>`;
+  $("pskipb").onclick = () => askCode(() => {
+    $("pskipx").innerHTML = `
+      <div class="card" style="margin-top:4px">
+        <h3 style="font-size:16px;margin-bottom:10px">⚙️ כלים להורים</h3>
+        <div class="lockneed" style="margin-top:0">${STAGES.map(s => `
+          <div class="lneed${stDone(s)?" ok":""}">
+            <span class="lb">${stDone(s)?"✓":s.em}</span>
+            <span class="lt">${s.name}</span>
+            ${stDone(s)?'<span class="lc">הושלם</span>'
+              :`<span class="lc"><button class="btn sm" data-skip="${s.id}" style="padding:6px 12px;font-size:13px">לדלג</button></span>`}
+          </div>`).join("")}</div>
+        <div class="row">
+          <button class="btn sm" id="skipall">⏭ לדלג על הכול — ישר לגלגל</button>
+          <button class="btn sm" id="rstall">↺ לאפס הכול</button>
+        </div>
+        <p class="note" style="margin-top:12px;text-align:start">הקוד נזכר עד שסוגרים את הלשונית.</p>
+      </div>`;
+    $("pskipx").querySelectorAll("[data-skip]").forEach(b => b.onclick = () => skipStage(b.dataset.skip));
+    $("skipall").onclick = () => { STAGES.forEach(s => markStage(s.id)); bump(); showTab("prize"); toast("כל השלבים סומנו."); };
+    $("rstall").onclick = resetAll;
+  });
+}
+
 /* ===================== NAVIGATION ===================== */
 const SECTIONS = ["video","home","quiz","result","study","game","prize"];
 function hideAll(){ SECTIONS.forEach(id => { const e = $(id); if (e) e.hidden = true; }); $("back").hidden = true; }
@@ -1918,7 +1991,7 @@ function showTab(t){
       [{ok:false, em:"🎬", t:"לצפות בסרטון של המורה", c:`${pct}%`}],
       `<button class="btn pri" id="tovid">לצפות בסרטון ▶</button>`);
     $("tovid").onclick = () => showTab("video");
-    drawJourney();
+    drawJourney(); drawSkip("video");
     window.scrollTo({top:0, behavior:"smooth"});
     return;
   }
@@ -1930,7 +2003,7 @@ function showTab(t){
   else if (t === "game"){ $("game").hidden = false; renderGameHome(); }
   else if (t === "prize"){ $("prize").hidden = false; renderPrize(); }
 
-  drawJourney();
+  drawJourney(); drawSkip(t);
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
