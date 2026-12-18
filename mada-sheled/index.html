@@ -1253,10 +1253,27 @@ const PHASES = [
 ];
 const stageById = id => STAGES.find(s => s.id === id);
 const stDone    = s => s.at() >= s.of();
-const allDone   = () => STAGES.every(stDone);
+/* 🔴 18.12, יעל: אי אפשר לעבור הלאה עם שאלות שנענו לא נכון.
+   זה חל גם על ההכרזה "מוכן למבחן" — היא תהיה שקר אם משהו עוד פתוח. */
+const allDone   = () => STAGES.every(stDone) && wrongOpen() === 0;
 
 const phStages = p => STAGES.filter(s => s.ph === p.id);
-const phDone   = p => phStages(p).every(stDone);
+/* 🔴 18.12, יעל: ״הוא צריך לענות על כל השאלות שענה לא נכון כדי לעבור
+   לשלב הבא.״ שאלה שנענתה לא נכון חוזרת ל-wrong ויוצאת משם רק כשהיא
+   נענית נכון. כל עוד נשאר שם משהו — השלב לא נסגר והגלגל לא נפתח. */
+const wrongOpen = () => (safeGet("wrong")||[]).filter(i => i < BANK.length).length;
+const phFull   = p => phStages(p).every(stDone);          /* השלבים עצמם */
+/* שלב שכבר נסגר פעם אחת בלי טעויות פתוחות — נשאר סגור לנצח. בלי זה,
+   טעות אחת בשלב 3 הייתה "פותחת" מחדש את שלב 1 וגור היה רואה את עצמו
+   נזרק אחורה. הגדר חוסם רק את השלב שהוא עומד לסיים. */
+function phBank(){
+  const b = safeGet("phbank") || 0;
+  if (wrongOpen() !== 0) return b;
+  const n = PHASES.filter(phFull).length;
+  if (n > b){ safeSet("phbank", n); return n; }
+  return b;
+}
+const phDone   = p => phFull(p) && (PHASES.indexOf(p) < phBank() || wrongOpen() === 0);
 const phIdx    = p => PHASES.indexOf(p);
 /* שלב נפתח כשהקודם נגמר. הגלגל אינו שער — אפשר להתקדם בלי לסובב. */
 const phOpen   = p => phIdx(p) === 0 || phDone(PHASES[phIdx(p) - 1]);
@@ -1313,6 +1330,30 @@ function addCorrect(){
 }
 
 /* --- צפייה בסרטון: מקטעים שבאמת התנגנו, לא כפתור --- */
+/* 🔴 18.12: גור צפה, דילג על קטעים, ונתקע על 87% בלי לדעת מה חסר
+   ובלי דרך להשלים. אחוז הוא לא מידע — "נשאר לך עוד 4 דקות" הוא כן. */
+function vNeed(){ return Math.ceil((safeGet("vtot")||0) * QUEST.video.need); }
+function vGaps(){
+  const b = safeGet("vseen")||[], tot = safeGet("vtot")||0, out = [];
+  for (let k = 0; k < tot; k++) if (!b.includes(k)) out.push(k);
+  return out;
+}
+function vLeftSecs(){
+  if (safeGet("vdone")) return 0;
+  return Math.max(0, vNeed() - (safeGet("vseen")||[]).length) * 5;
+}
+/* תמיד כלפי מטה: ילד שרואה "נשאר 5" ומגלה 6 מפסיק להאמין למספר */
+function vLeftTx(){
+  const s = vLeftSecs();
+  if (s <= 0) return "";
+  if (s < 60) return "פחות מדקה";
+  return Math.floor(s/60) + " דק׳";
+}
+function mmss(sec){
+  const m = Math.floor(sec/60), ss = Math.floor(sec%60);
+  return m + ":" + String(ss).padStart(2,"0");
+}
+
 function vidPct(){
   if (safeGet("vdone")) return 1;
   const b = safeGet("vseen")||[], tot = safeGet("vtot")||0;
@@ -1720,6 +1761,7 @@ function bump(){ drawJourney(); writeSummary(); }
 
 /* ===================== VIDEO — השער ===================== */
 let vEl = null, vTick = null;
+let VFILL = false;   /* מצב "להשלים את מה שחסר": מדלג מעל מה שכבר נראה */
 
 function renderVideo(){
   $("bartitle").textContent = QUEST.video.ttl;
@@ -1743,6 +1785,7 @@ function renderVideo(){
         </div>
       </div>
     </div>
+    <div id="vgap"></div>
     <div id="vnext"></div>
     <p class="note">הסרטון הוא של המורה, מהוואטסאפ של הכיתה.<br>הוא מלמד בדיוק את מה שיופיע במבדק.</p>`;
 
@@ -1763,13 +1806,32 @@ function renderVideo(){
     const k = Math.floor(vEl.currentTime/5);
     const b = safeGet("vseen")||[];
     if (!b.includes(k)){ b.push(k); safeSet("vseen", b); paintVid(); }
+    else if (VFILL){
+      /* במצב השלמה מדלגים מעל מה שכבר נראה, ישר לחסר הבא */
+      const g = vGaps();
+      if (!g.length) VFILL = false;
+      else {
+        const nxt = g.find(x => x > k);
+        if (nxt != null && nxt > k + 1) vEl.currentTime = nxt * 5;
+        else if (nxt == null && g[0] < k) vEl.currentTime = g[0] * 5;
+      }
+    }
+    safeSet("vpos", Math.floor(vEl.currentTime));   /* כדי לא להתחיל מ-0:00 בכל כניסה */
   });
+
+  /* חוזרים לאן שהפסיק, לא לתחילת הסרטון */
+  vEl.addEventListener("loadeddata", () => {
+    const pos = safeGet("vpos");
+    if (pos && !safeGet("vdone") && pos < (vEl.duration||0) - 3) vEl.currentTime = pos;
+  }, {once:true});
+  vEl.addEventListener("pause", paintVid);
 
   vEl.addEventListener("ended", () => {
     /* הגיע לסוף: גם אם מקטע או שניים נפלו בדרך, זו צפייה */
+    VFILL = false;
     const b = safeGet("vseen")||[], tot = safeGet("vtot")||1;
     if (b.length >= tot*0.8) finishVid();
-    else paintVid();
+    else paintVid();   /* ואז קופסת "מה חסר" מסבירה למה עוד לא נגמר */
   });
 
   /* דלת חירום: אם הקובץ לא נטען, אסור שגור ייתקע בלי להתכונן.
@@ -1800,9 +1862,28 @@ function paintVid(){
     tx.classList.toggle("full", done);
     tx.innerHTML = done
       ? `<span><b>✓ צפית בסרטון.</b> שאר השלבים פתוחים.</span>`
-      : `<span>התקדמות בצפייה</span><b>${pct}%</b>`;
+      : `<span>נשאר לך עוד <b>${vLeftTx()}</b> להשלים</span><b>${pct}%</b>`;
   }
   if (!done && pct >= 100) finishVid();
+
+  /* מה חסר, ואיך להשלים אותו */
+  const gap = $("vgap");
+  if (gap){
+    const g = vGaps();
+    const show = !done && g.length && (safeGet("vseen")||[]).length > 0;
+    gap.innerHTML = !show ? "" : `
+      <div class="fb hint" style="margin-top:10px">
+        <b>נשאר לך עוד ${vLeftTx()} להשלים.</b><br>
+        דילגת על חלקים, והם לא ברצף: ${g.slice(0,4).map(k => mmss(k*5)).join(" · ")}${g.length > 4 ? " ועוד" : ""}.<br>
+        הכפתור מקפיץ אותך לראשון שחסר, ומדלג על מה שכבר ראית.</div>
+      <div class="row"><button class="btn pri" id="vfill">▶ להשלים את מה שחסר</button></div>`;
+    const f = $("vfill");
+    if (f) f.onclick = () => {
+      const g2 = vGaps(); if (!g2.length || !vEl) return;
+      VFILL = true; vEl.currentTime = g2[0] * 5; vEl.play();
+      toast("מדלג למה שחסר.");
+    };
+  }
   const nx = $("vnext");
   if (nx) nx.innerHTML = done
     ? `<div class="row"><button class="btn pri" id="vgo">לשלב הבא — הסיכום 📖</button></div>`
@@ -2555,6 +2636,15 @@ function studyProg(total){
     $("sgo").onclick = () => start("check");
     bump(); return;
   }
+  const wOpen = wrongOpen();
+  if (checked && wOpen){
+    box.innerHTML = `<div class="fb bad" style="margin-top:4px">
+        <b>עברת את הבדיקה, אבל נשאר${wOpen === 1 ? "ה שאלה אחת שענית" : "ו " + wOpen + " שאלות שענית"} לא נכון.</b><br>
+        עונים עליהן נכון, ואז שלב הלימוד נסגר והגלגל נפתח.</div>
+      <div class="row"><button class="btn pri" id="sfix">✗ לתקן ${wOpen === 1 ? "אותה" : "אותן"}</button></div>`;
+    $("sfix").onclick = () => { showTab("practice"); start("wrong"); };
+    bump(); return;
+  }
   if (checked){
     const fresh = !safeGet("sdone");
     box.innerHTML = `<div class="fb good" style="margin-top:4px"><b>✓ קראת את הסיכום ועברת את הבדיקה — שלב הלימוד נגמר.</b>
@@ -2576,11 +2666,20 @@ function spinMeter(){
       <b>יש לך ${left === 1 ? "סיבוב אחד" : left + " סיבובים"} שמחכה בגלגל!</b></span>
       <button class="btn sm ncta" style="flex:none;padding:8px 14px;font-size:14px">לגלגל</button></div>`;
   if (!allDone()){
-    const p = curPhase(), nx = phStages(p).find(s => !stDone(s)) || phStages(p)[0];
-    const n = phStages(p).length, at = phStages(p).filter(stDone).length;
+    /* 🔴 18.12, יעל: ״כתוב מה נשאר… אבל יש עוד דברים אחרי הסרטון״
+       ו״אין צורך שזה יופיע פעמיים״. אז: כל מה שנשאר בשלב, הגלגל בתוך
+       הרשימה ולא גם במשפט למעלה, והסרטון עם הזמן שבאמת נשאר בו. */
+    const p = curPhase(), st = phStages(p);
+    const n = st.length, at = st.filter(stDone).length;
+    const bits = st.filter(s => !stDone(s)).map(s =>
+      s.id === "video" && vLeftTx() ? `${s.em} ${s.lab} (${vLeftTx()})`
+                                    : `${s.em} ${s.lab}`);
+    const w = wrongOpen();
+    if (w) bits.push(`✗ ${w} ${w === 1 ? "שאלה לתקן" : "שאלות לתקן"}`);
+    bits.push("🎡 גלגל");
     return `<div class="spinmeter"><span class="sm">${p.em}</span><span class="st">
-      <b>שלב ${p.nm}</b> — ובסופו סיבוב בגלגל.<br>נשאר: ${nx.em} ${nx.name}.
-      ${n > 1 ? `<span class="sb"><i style="width:${Math.round(at/n*100)}%"></i></span>` : ""}</span></div>`;
+      <b>שלב ${p.nm}</b><br>נשאר: ${bits.join(" · ")}
+      <span class="sb"><i style="width:${Math.round(at/n*100)}%"></i></span></span></div>`;
   }
   const n = toNextSpin(), pc = Math.round((QUEST.perCorrect - n) / QUEST.perCorrect * 100);
   return `<div class="spinmeter"><span class="sm">🎯</span><span class="st">
@@ -2611,14 +2710,22 @@ function nextCTA(from){
         ${R.em} ${R.nm} — ${rdAt(r)} מתוך ${rdQs(r).length} שאלות.</div>
       <div class="row"><button class="btn pri" id="gord">${R.em} להמשיך ל${R.nm}</button></div>`;
   }
-  return `<div class="fb hint" style="margin-top:20px"><b>מה נשאר בשלב ${phOf(nx.ph).nm}:</b>
-      ${nx.em} ${nx.name} — ${nx.at()}${nx.pc?"%":""} מתוך ${nx.of()}${nx.pc?"%":""}.</div>
+  const w0 = wrongOpen();
+  if (!nx && w0)   /* כל השלבים נגמרו, אבל נשארו טעויות — זה מה שחוסם */
+    return `<div class="fb bad" style="margin-top:20px">
+        <b>נשאר${w0 === 1 ? "ה שאלה אחת" : "ו " + w0 + " שאלות"} שענית לא נכון.</b><br>
+        עונים עליהן נכון, והשלב נסגר.</div>
+      <div class="row"><button class="btn pri" id="gfix">✗ לתקן ${w0 === 1 ? "אותה" : "אותן"}</button></div>`;
+  return `<div class="fb hint" style="margin-top:20px"><b>מה נשאר בשלב ${phOf(nx.ph).nm}:</b><br>
+      ${nx.em} ${nx.name} — ${nx.at()}${nx.pc?"%":""} מתוך ${nx.of()}${nx.pc?"%":""}.
+      ${w0 ? `<br>✗ ועוד ${w0} ${w0 === 1 ? "שאלה שענית" : "שאלות שענית"} לא נכון — צריך לתקן לפני סוף השלב.` : ""}</div>
     <div class="row"><button class="btn pri ncta">${nx.em} ${nx.note}</button></div>`;
 }
 /* מחלקה ולא מזהה: הכפתור הזה מופיע בכמה מסכים בו-זמנית, והמסכים המוסתרים
    נשארים ב-DOM. getElementById היה מחזיר תמיד את הראשון — זה שלא על המסך. */
 function wireNext(){
   const g = $("gord"); if (g) g.onclick = () => start("bonus", nextRound());
+  const fx = $("gfix"); if (fx) fx.onclick = () => { showTab("practice"); start("wrong"); };
   document.querySelectorAll(".ncta").forEach(b => b.onclick = () => {
     if (spinsLeft() > 0) return showTab("prize");
     const nx = STAGES.find(s => !stDone(s));
