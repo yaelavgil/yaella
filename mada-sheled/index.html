@@ -383,6 +383,40 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .wpan{animation:none}
 }
 
+/* ---------- bonus rounds: the close-up becomes the background ---------- */
+.artbox{position:relative;border-radius:20px;overflow:hidden;background:var(--plasma);
+  border:1.5px solid var(--boneline);aspect-ratio:3/4;max-width:360px;margin:0 auto}
+.artbox img{width:100%;height:100%;object-fit:cover;display:block}
+.artfall{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;text-align:center;padding:22px}
+.artbox.noart .artfall{display:flex}
+.artfall .e{font-size:76px;line-height:1;animation:evbob 4s ease-in-out infinite}
+.artfall b{font-family:var(--f-display);font-size:19px}
+.artfall span{font-size:13.5px;line-height:1.5;opacity:.85;max-width:240px}
+.dots{position:absolute;left:0;right:0;bottom:0;display:flex;gap:7px;justify-content:center;
+  padding:13px 10px;background:linear-gradient(transparent,rgba(0,0,0,.42))}
+.dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.42);
+  border:1.5px solid rgba(255,255,255,.75);transition:background .3s var(--ease)}
+.dots i.on{background:var(--good);border-color:#fff}
+.rdcard{margin-bottom:17px}
+.rdhead{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.rdhead .e{font-size:30px;flex:none}
+.rdhead b{display:block;font-family:var(--f-display);font-size:18px}
+.rdhead span{display:block;font-size:13px;opacity:.78;line-height:1.45}
+.rdhead .n{margin-inline-start:auto;font-size:13px;font-weight:600;direction:ltr;opacity:.75}
+.rdcard.lock{opacity:.5}
+.rdcard.lock .artbox{filter:grayscale(.75)}
+
+/* ---------- the two big moments ---------- */
+.crown{text-align:center;padding:26px 18px 22px}
+.crown .big{font-size:72px;line-height:1.05;margin-bottom:12px;
+  animation:pop .6s var(--ease) both}
+.crown h2{font-family:var(--f-display);font-size:27px;line-height:1.25;margin-bottom:9px}
+.crown p{font-size:15px;line-height:1.6;opacity:.88;max-width:330px;margin:0 auto}
+.crown .artbox{margin:20px auto 4px;max-width:300px}
+@keyframes pop{from{opacity:0;transform:scale(.55) rotate(-14deg)}}
+@media (prefers-reduced-motion:reduce){.crown .big,.artfall .e{animation:none}}
+
 /* ---------- the event that opens a region ---------- */
 .evcard{display:flex;align-items:flex-start;gap:11px;margin:-4px -4px 18px;padding:13px 14px;
   border-radius:17px;background:var(--plasma);border:1.5px solid var(--boneline);
@@ -556,6 +590,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <section id="game" hidden></section>
 
   <!-- ===== PRIZE WHEEL ===== -->
+  <section id="bonus" hidden></section>
+  <section id="ready" hidden></section>
+  <section id="master" hidden></section>
   <section id="prize" hidden></section>
 
   <!-- דילוג להורים — קוד נדרש -->
@@ -784,6 +821,224 @@ const BANK = [
 
 ];
 
+/* ============================================================
+   BONUS — חמישה סבבים אחרי שהשלד נגמר.
+   הקושי עולה מסבב לסבב, והוא לא "ידע חדש" אלא חיבור בין
+   שתי עובדות שכבר למד. סבבים 1–3 נשענים אך ורק על הסיכום
+   של המורה; רק ב-4 ו-5 יש "קצת מעבר", וזה מסומן ב-xtra.
+   כל שאלה כאן נכתבה על פער שאיתרתי — עובדה שכתובה בחומר
+   ואף אחת מ-35 השאלות לא נגעה בה.
+   ============================================================ */
+const BONUS = [
+
+/* ========== סבב 1 · 💀 הגולגולת ========== */
+{rd:0, t:"הגולגולת", type:"mc", q:"מפרק התפר לא מאפשר תנועה בכלל. למה דווקא בגולגולת זה יתרון?",
+ opts:["כי מבנה קשיח שלא זז מגן על המוח טוב יותר","כי ככה הראש נשאר קל יותר","כי העצמות עדיין גדלות ואסור להן לזוז","כי אין בגולגולת שרירים שיזיזו אותה"],
+ a:0,
+ why:"מפרק שלא זז הופך את הגולגולת לקופסה קשיחה אחת. בדיוק זה מה שמגן על המוח — מפרק שזז היה מאפשר למכה להיכנס פנימה.",
+ hint:"מה היית רוצה שיקרה לקסדה כשמקבלים מכה — שתזוז או שתישאר במקום?"},
+
+{rd:0, t:"הגולגולת", type:"mc", q:"הגולגולת היא עצם מאיזה סוג, ואיך זה מתאים לתפקיד שלה?",
+ opts:["שטוחה — ועצמות שטוחות מגינות על איברים","גלילית — ועצמות גליליות מאפשרות תנועה","קטנה — ועצמות קטנות נותנות יציבות","לא אחידה — ועצמות לא אחידות תומכות"],
+ a:0,
+ why:"שטוחה. בחומר כתוב: שטוחות ← הגנה על איברים. הגולגולת היא הדוגמה הכי ברורה לכך שצורת העצם נגזרת מהתפקיד שלה.",
+ hint:"תחשוב על הצורה שלה — היא יותר כמו צינור או יותר כמו לוח מעוגל?"},
+
+{rd:0, t:"הגולגולת", type:"match", q:"התאם לכל עצם את האיבר שעליו היא מגינה:",
+ sub:"בחר איבר אחד לכל עצם.",
+ chips:["המוח","הלב והריאות","חוט השדרה","איברי האגן"],
+ pairs:[["גולגולת","המוח"],["צלעות","הלב והריאות"],["עמוד השדרה","חוט השדרה"],["אגן","איברי האגן"]],
+ why:"ארבע מגינות, ארבעה איברים. שים לב שהאגן גם מגן וגם תומך — הוא לא רק מחבר בין השדרה לרגליים."},
+
+{rd:0, t:"הגולגולת", type:"tf", q:"בגולגולת אין מפרקים בכלל.",
+ a:false,
+ why:"לא נכון. בגולגולת דווקא יש מפרקים — מפרקי תפר, בין עצמות הגולגולת. פשוט אין בהם תנועה. מפרק הוא מקום חיבור בין עצמות, גם כשהוא לא זז.",
+ hint:"מה ההגדרה של מפרק? האם היא דורשת שתהיה תנועה?"},
+
+{rd:0, t:"הגולגולת", type:"mc", q:"מה היה קורה אילו המפרקים בגולגולת היו מפרקים כדוריים?",
+ opts:["עצמות הגולגולת היו זזות, והמוח היה מוגן הרבה פחות","הראש היה מסתובב מהר יותר","המוח היה גדל מהר יותר","לא היה קורה כלום — זה אותו דבר"],
+ a:0,
+ why:"מפרק כדורי מאפשר תנועה לכל הכיוונים. בגולגולת זה בדיוק ההפך ממה שצריך: המגן היה מתפרק לחלקים נעים, והמוח היה חשוף.",
+ hint:"מה מפרק כדורי מאפשר, ומה הגולגולת אמורה למנוע?"},
+
+{rd:0, t:"הגולגולת", type:"multi", q:"אילו מאלה הן עצמות שטוחות שתפקידן להגן?",
+ sub:"אפשר לסמן יותר מתשובה אחת.",
+ opts:["הגולגולת","הצלעות","עצם הזרוע","עצם הירך","עצמות שורש כף היד"],
+ a:[0,1],
+ why:"הגולגולת והצלעות — שטוחות ומגינות. הזרוע והירך גליליות ותפקידן תנועה. עצמות שורש כף היד הן קטנות, ליציבות ותנועה.",
+ hint:"הפרד קודם לפי צורה, ורק אחר כך לפי תפקיד — בחומר הן הולכות יחד."},
+
+{rd:0, t:"הגולגולת", type:"open", q:"הסבר במילים שלך: למה הגולגולת היא הדוגמה הכי טובה לקשר בין צורת עצם לתפקיד שלה?",
+ model:"הגולגולת שטוחה ומעוגלת, והיא סוגרת על המוח כמו קופסה.\nהמפרקים שלה הם מפרקי תפר שלא זזים, ולכן היא נשארת קשיחה ולא מתפרקת במכה.\nאילו היתה גלילית או בעלת מפרק נע — היא לא היתה יכולה להגן.\nכלומר הצורה שלה והמפרק שלה שניהם נגזרים מתפקיד אחד: הגנה."},
+
+/* ========== סבב 2 · 🦴 עמוד השדרה ========== */
+{rd:1, t:"עמוד השדרה", type:"mc", q:"מאיפה ועד איפה נמצא עמוד השדרה?",
+ opts:["מהצוואר ועד האגן","מהראש ועד הברכיים","מהכתפיים ועד הצלעות","מהצוואר ועד אמצע הגב בלבד"],
+ a:0,
+ why:"מהצוואר ועד האגן, לאורך כל הגב. בגלל האורך הזה הוא יכול גם לתמוך בכל הגוף וגם להגן על חוט השדרה לכל אורכו.",
+ hint:"עד איזו עצם הוא מגיע למטה — זו שמחברת לרגליים."},
+
+{rd:1, t:"עמוד השדרה", type:"mc", q:"חוט השדרה, שעליו מגן עמוד השדרה, הוא חלק מאיזו מערכת בגוף?",
+ opts:["מערכת העצבים","מערכת העיכול","מערכת הדם","מערכת השרירים"],
+ a:0,
+ why:"מערכת העצבים. זו הסיבה שההגנה עליו כל כך חשובה — דרכו עוברים המסרים בין המוח לשאר הגוף.",
+ hint:"מה מעביר את ההוראות מהמוח אל השרירים?"},
+
+{rd:1, t:"עמוד השדרה", type:"mc", q:"למה עמוד השדרה נחשב עצם מיוחדת במיוחד?",
+ opts:["הוא היחיד שממלא את שלושת תפקידי השלד יחד","הוא העצם הארוכה ביותר בגוף","הוא העצם היחידה שמייצרת דם","הוא העצם היחידה שאין בה מפרקים"],
+ a:0,
+ why:"הגנה על חוט השדרה, תנועה של הגב, ויציבות שמאפשרת לעמוד זקוף — שלושתם יחד, בעצם אחת. אף עצם אחרת לא עושה את כל השלושה.",
+ hint:"ספור כמה תפקידים יש לשלד, ובדוק כמה מהם עמוד השדרה עושה."},
+
+{rd:1, t:"עמוד השדרה", type:"mc", q:"עצמות קטנות, כמו בשורש כף היד — מה התפקיד שלהן?",
+ opts:["יציבות ותנועה","הגנה על איברים","ייצור תאי דם בלבד","תמיכה במשקל הגוף"],
+ a:0,
+ why:"קטנות ← יציבות ותנועה. הרבה עצמות קטנות יחד נותנות גם חוזק וגם המון כיווני תנועה קטנים — בדיוק מה שצריך בכף היד.",
+ hint:"נסה לכופף את האצבעות. כמה תנועות קטנות ושונות יצאו לך?"},
+
+{rd:1, t:"עמוד השדרה", type:"mc", q:"מה היה קורה לגב בלי הסחוסים שבין החוליות?",
+ opts:["החוליות היו מתחככות זו בזו, בלי בלימת זעזועים ובלי גמישות","הגב היה גמיש הרבה יותר","חוט השדרה היה מוגן יותר","לא היה שום הבדל"],
+ a:0,
+ why:"הסחוסים (הדיסקים) בולמים זעזועים ומאפשרים גמישות. בלעדיהם כל קפיצה היתה מגיעה ישר לעצם, והגב לא היה מצליח להתכופף.",
+ hint:"מה הדיסק עושה בכל פעם שאתה קופץ או יורד במדרגה?"},
+
+{rd:1, t:"עמוד השדרה", type:"tf", q:"עמוד השדרה בנוי מעצם אחת ארוכה.",
+ a:false,
+ why:"לא נכון. הוא בנוי מהרבה עצמות קטנות — חוליות — ובין כל שתיים יש סחוס. דווקא זה מה שמאפשר לו להתכופף. עצם אחת ארוכה היתה נוקשה לגמרי.",
+ hint:"אם הוא היה עצם אחת, היית מצליח להתכופף לקשור נעליים?"},
+
+{rd:1, t:"עמוד השדרה", type:"match", q:"התאם לכל חלק בגב את התפקיד שלו:",
+ sub:"בחר תפקיד אחד לכל חלק.",
+ chips:["בולם זעזועים ומאפשר גמישות","מעביר מסרים בין המוח לגוף","העצמות הקטנות שמהן בנוי הגב"],
+ pairs:[["סחוס (דיסק)","בולם זעזועים ומאפשר גמישות"],["חוט השדרה","מעביר מסרים בין המוח לגוף"],["חוליה","העצמות הקטנות שמהן בנוי הגב"]],
+ why:"חוליות הן העצמות, הסחוסים הם מה שביניהן, וחוט השדרה הוא מה שמוגן בתוכן. שלושה דברים שונים לגמרי שקל להתבלבל ביניהם."},
+
+/* ========== סבב 3 · 🫁 בית החזה ========== */
+{rd:2, t:"בית החזה", type:"mc", q:"הצלעות הן עצמות שטוחות. איך זה מסתדר עם התפקיד שלהן?",
+ opts:["שטוחות ← הגנה, והן מגינות על הלב והריאות","שטוחות ← תנועה, והן מזיזות את החזה","שטוחות ← יציבות, והן מחזיקות את הגב","הן בכלל גליליות, כי הן ארוכות ומעוקלות"],
+ a:0,
+ why:"בחומר הכלל ברור: שטוחות ← הגנה על איברים. הצלעות ארוכות ומעוקלות, אבל הן שטוחות — והן בונות כלוב שמגן על הלב והריאות.",
+ hint:"אל תלך לפי האורך. לך לפי הכלל שכתוב בסיכום."},
+
+{rd:2, t:"בית החזה", type:"mc", q:"שריר הלב פועל גם כשאתה ישן. איזה סוג שריר הוא?",
+ opts:["שריר לא רצוני — פועל אוטומטית, בלי שליטה מודעת","שריר רצוני — אפשר להאט ולהאיץ אותו בהחלטה","שריר רצוני בשינה ולא רצוני בערות","זה בכלל לא שריר"],
+ a:0,
+ why:"לא רצוני. בחומר הוא מופיע כדוגמה המרכזית, יחד עם שרירי מערכת העיכול. הוא פועל אוטומטית — גם בשינה, וגם בלי שתחשוב עליו.",
+ hint:"נסה להחליט להפסיק אותו לרגע. מצליח?"},
+
+{rd:2, t:"בית החזה", type:"multi", q:"אילו מאלה הם שרירים רצוניים?",
+ sub:"אפשר לסמן יותר מתשובה אחת.",
+ opts:["שרירי הידיים","שרירי הרגליים","שריר הלב","שרירי מערכת העיכול"],
+ a:[0,1],
+ why:"ידיים ורגליים — רצוניים, אפשר לשלוט בהם באופן מודע. הלב ומערכת העיכול — לא רצוניים, הם פועלים לבד.",
+ hint:"על מה אתה יכול להחליט, ועל מה הגוף מחליט בשבילך?"},
+
+{rd:2, t:"בית החזה", type:"tf", q:"אפשר להחליט בראש להפסיק את פעימות הלב לדקה.",
+ a:false,
+ why:"לא נכון, ולמזלנו. הלב הוא שריר לא רצוני — הוא פועל אוטומטית ולא מחכה להחלטה שלך. בדיוק בגלל זה הוא ממשיך לפעום בשינה.",
+ hint:"איזה סוג שריר הוא הלב, ומה המשמעות של השם הזה?"},
+
+{rd:2, t:"בית החזה", type:"mc", q:"מה משותף לגולגולת ולצלעות?",
+ opts:["שתיהן עצמות שטוחות, ושתיהן מגינות על איבר פנימי","שתיהן עצמות גליליות שמאפשרות תנועה","שתיהן עצמות קטנות שנותנות יציבות","שתיהן מייצרות תאי דם ותו לא"],
+ a:0,
+ why:"אותה צורה, אותו תפקיד: שטוחות ומגינות. הגולגולת על המוח, הצלעות על הלב והריאות. זה בדיוק הקשר בין הצורה לתפקיד.",
+ hint:"בדוק קודם את הצורה של שתיהן, ואז את התפקיד."},
+
+{rd:2, t:"בית החזה", type:"mc", q:"למה דווקא הלב והריאות זכו לכלוב עצמות סביבם?",
+ opts:["כי הם איברים פנימיים חיוניים, והגנה היא אחד מתפקידי השלד","כי הם כבדים וצריך לשאת אותם","כי הם מייצרים תאי דם","כי הם צריכים לזוז הרבה"],
+ a:0,
+ why:"הגנה על איברים פנימיים היא אחד מחמשת תפקידי העצמות. הלב והריאות חיוניים, ולכן הם מוקפים בכלוב — בדיוק כמו המוח בגולגולת.",
+ hint:"תחשוב על רשימת תפקידי העצמות. איזה מהם מתאים כאן?"},
+
+{rd:2, t:"בית החזה", type:"match", q:"התאם לכל שריר את הסוג שלו:",
+ sub:"בחר סוג אחד לכל שריר.",
+ chips:["רצוני","לא רצוני"],
+ pairs:[["שריר היד","רצוני"],["שריר הרגל","רצוני"],["שריר הלב","לא רצוני"],["שרירי מערכת העיכול","לא רצוני"]],
+ why:"הכלל פשוט: אם אתה יכול להחליט להפעיל אותו — רצוני. אם הוא עובד לבד, גם בשינה — לא רצוני."},
+
+/* ========== סבב 4 · 💪 השריר בתקריב ========== */
+{rd:3, t:"השריר", type:"mc", q:"מה קורה לשריר ברגע שהוא מתרפה?",
+ opts:["הוא מתארך, חוזר למצב רפוי ומפסיק למשוך את העצם","הוא מתקצר ומתעבה","הוא מתנתק מהגיד לרגע","הוא ממשיך למשוך, אבל חלש יותר"],
+ a:0,
+ why:"בהרפיה השריר מתארך וחוזר למצב רפוי, ומפסיק למשוך. זה ההפך המדויק מהתכווצות, שבה הוא מתקצר ומתעבה ומושך.",
+ hint:"אם בהתכווצות הוא מתקצר — מה ההפך מזה?"},
+
+{rd:3, t:"השריר", type:"mc", q:"כשמיישרים את המרפק — מה קורה לזוג השרירים?",
+ opts:["האחורי מתכווץ והקדמי מתרפה — הפעולה מתחלפת","הקדמי מתכווץ והאחורי מתרפה, כמו בכיפוף","שניהם מתכווצים יחד","שניהם מתרפים יחד"],
+ a:0,
+ why:"בכיפוף הקדמי מתכווץ והאחורי מתרפה. ביישור הפעולה מתחלפת בדיוק. זה מה שהופך אותם לזוג: כל אחד מושך לכיוון ההפוך.",
+ hint:"מי היה פעיל בכיפוף? עכשיו הפוך את התפקידים."},
+
+{rd:3, t:"השריר", type:"mc", q:"למה שרירים חייבים לעבוד בזוגות, ולא לבד?",
+ opts:["כי שריר יודע רק למשוך, אף פעם לא לדחוף — וצריך שריר שני שימשוך בחזרה","כי שריר אחד נחלש מהר מדי","כי בלי זוג המפרק היה נפתח","כי כל שריר שולט בעצם אחרת"],
+ a:0,
+ why:"זה הלב של העניין. התכווצות = משיכה. שריר לא יכול לדחוף את העצם בחזרה, אז צריך שריר נגדי שימשוך לכיוון השני. לכן כשאחד מתכווץ — הנגדי מתרפה.",
+ hint:"מה בדיוק קורה בהתכווצות — השריר מושך או דוחף?",
+ xtra:1},
+
+{rd:3, t:"השריר", type:"mc", q:"במה מחוברים שרירי השלד לעצמות?",
+ opts:["בגידים","בסחוסים","בחוליות","במפרקים"],
+ a:0,
+ why:"בגידים. אל תתבלבל: סחוס נמצא בין עצמות (כמו בין החוליות), ומפרק הוא מקום החיבור בין שתי עצמות. גיד מחבר שריר לעצם.",
+ hint:"שלושה דברים שונים מחברים דברים שונים. מי מחבר שריר לעצם?"},
+
+{rd:3, t:"השריר", type:"order", q:"סדר את מה שקורה מרגע ההחלטה ועד שהיד זזה:",
+ sub:"לחץ על השלבים לפי הסדר הנכון. אפשר לבטל ולנסות שוב.",
+ items:["ההחלטה להזיז את היד","השריר מתכווץ ומתקצר","הגיד מושך את העצם","היד זזה, והשריר הנגדי מתרפה"],
+ why:"קודם ההחלטה, אחר כך ההתכווצות, אחר כך המשיכה דרך הגיד, ואז התנועה — ובאותו רגע ממש השריר הנגדי מתרפה כדי לאפשר אותה.",
+ xtra:1},
+
+{rd:3, t:"השריר", type:"tf", q:"שריר שמתכווץ נעשה ארוך ודק יותר.",
+ a:false,
+ why:"לא נכון, וזו טעות נפוצה. בהתכווצות השריר מתקצר ומתעבה — תנסה לכופף את המרפק ולמשש. דווקא בהרפיה הוא מתארך.",
+ hint:"כופף את היד וגע בשריר. הוא התארך או התנפח?"},
+
+{rd:3, t:"השריר", type:"open", q:"הסבר במילים שלך: למה שריר אחד לבדו לא יכול גם לכופף את היד וגם ליישר אותה?",
+ model:"שריר יודע לעשות דבר אחד בלבד: להתכווץ, כלומר להתקצר ולמשוך את העצם.\nהוא לא יכול לדחוף אותה בחזרה.\nלכן צריך שריר שני בצד הנגדי: כשהקדמי מתכווץ היד מתכופפת, וכשהאחורי מתכווץ היד מתיישרת.\nבכל פעם אחד מושך והשני מתרפה — ולכן הם תמיד עובדים בזוג."},
+
+/* ========== סבב 5 · 🩸 בתוך העצם ========== */
+{rd:4, t:"בתוך העצם", type:"mc", q:"מה הסידן עושה לעצם עצמה?",
+ opts:["מעניק לה קשיחות וחוזק","מאפשר לה לגדול לאורך","מייצר בה תאי דם","מחבר אותה לשריר"],
+ a:0,
+ why:"סידן נותן לעצם את הקשיחות והחוזק שלה. זה חוץ מהתפקיד השני שלו — להיות מאגר שהגוף שואב ממנו כשהוא זקוק לסידן בדם.",
+ hint:"מה מרגישים כשנוגעים בעצם — רך או קשה? מי אחראי לזה?"},
+
+{rd:4, t:"בתוך העצם", type:"mc", q:"בהחלמת עצם שבורה — מה נוצר בשלב השני, אחרי קריש הדם?",
+ opts:["רקמת חיבור ורקמת סחוס, שמחברות בהדרגה בין חלקי העצם","רקמת עצם חדשה וקשה","גבס טבעי מסידן","קריש דם שני, גדול יותר"],
+ a:0,
+ why:"קודם קריש דם, ואז רקמת חיבור וסחוס. הסחוס הוא גשר רך וזמני — רק אחריו מגיעה רקמת עצם חדשה.",
+ hint:"בין הקריש הרך לעצם הקשה חייב להיות שלב ביניים. מאיזה חומר?"},
+
+{rd:4, t:"בתוך העצם", type:"mc", q:"ומה קורה בשלב הרביעי והאחרון של ההחלמה?",
+ opts:["העצם ממשיכה להיבנות, מתחזקת וחוזרת לצורתה ולחוזקה","הגבס מוסר והעצם נשארת כמו שהיא","נוצרת רקמת עצם חדשה לראשונה","הקריש מתמוסס"],
+ a:0,
+ why:"השלב האחרון הוא התחזקות: העצם ממשיכה להיבנות עד שהיא חוזרת לצורה ולחוזק המקוריים. לכן ההחלמה נמשכת גם אחרי שמסירים את הגבס.",
+ hint:"אם בשלב 3 כבר נוצרה עצם חדשה — מה עוד נשאר לעשות?"},
+
+{rd:4, t:"בתוך העצם", type:"tf", q:"הגבס הוא זה שמרפא את העצם השבורה.",
+ a:false,
+ why:"לא נכון, וזו הנקודה היפה: הגבס רק מקבע ומונע תזוזה. הגוף הוא שמרפא — קריש, סחוס, עצם חדשה, התחזקות. הגבס פשוט נותן לו תנאים לעבוד.",
+ hint:"מי עושה את ארבעת שלבי ההחלמה — הגבס או הגוף?"},
+
+{rd:4, t:"בתוך העצם", type:"multi", q:"מה מייצר מח העצם האדום?",
+ sub:"אפשר לסמן יותר מתשובה אחת.",
+ opts:["תאי דם אדומים","תאי דם לבנים","טסיות דם","סחוס","גידים"],
+ a:[0,1,2],
+ why:"שלושה: אדומים למעבר חמצן, לבנים להגנה מפני מחלות, וטסיות לעצירת דימומים. סחוס וגידים נוצרים אחרת לגמרי.",
+ hint:"תחשוב על שלושת הרכיבים שבדם."},
+
+{rd:4, t:"בתוך העצם", type:"mc", q:"איך ייתכן שהעצם גם קשה כמו אבן וגם חיה ומשתנה?",
+ opts:["הסידן נותן קשיחות, ובתוכה מח עצם חי שמייצר דם ובונה עצם חדשה","היא לא באמת חיה — היא רק נראית ככה","היא חיה רק בילדות ומתקשה לגמרי בבגרות","הקשיחות מגיעה מהשריר שעוטף אותה"],
+ a:0,
+ why:"בדיוק בגלל שתי השכבות: החומר הקשה עם הסידן מבחוץ, ומח העצם החי מבפנים. זה גם מסביר למה שבר מחלים לבד — רקמה מתה לא היתה מסוגלת לזה.",
+ hint:"חבר שתי עובדות: מה נותן קשיחות, ומה קורה בתוך העצם.",
+ xtra:1},
+
+{rd:4, t:"בתוך העצם", type:"open", q:"הסבר במילים שלך: למה אפשר לומר שהעצמות הן גם מחסן וגם מפעל?",
+ model:"מחסן — העצמות אוגרות מינרלים, בעיקר סידן וזרחן. כשהגוף זקוק לסידן, הוא משחרר חלק ממנו מהעצמות אל הדם.\nמפעל — בתוך העצם נמצא מח העצם האדום, והוא מייצר תאי דם אדומים, תאי דם לבנים וטסיות.\nוחוץ משני אלה הן גם מגינות, תומכות ומאפשרות תנועה — חמישה תפקידים בעצם אחת."}
+
+];
+
 /* ============================================================ */
 const $ = id => document.getElementById(id);
 const KEY = "mada-sheled-v1";
@@ -965,9 +1220,36 @@ const curPhase = () => PHASES.find(p => !phDone(p)) || PHASES[PHASES.length - 1]
 const phasesDone  = () => PHASES.filter(phDone).length;
 const corrCount   = () => safeGet("corr") || 0;
 const bonusSpins  = () => (allDone() ? Math.floor(corrCount() / QUEST.perCorrect) : 0);
-const spinsEarned = () => phasesDone() + bonusSpins();
+const spinsEarned = () => phasesDone() + roundsDone() + bonusSpins();
 const spinsLeft   = () => Math.max(0, spinsEarned() - (safeGet("spins")||0));
 const toNextSpin  = () => QUEST.perCorrect - (corrCount() % QUEST.perCorrect);
+
+/* ============================================================
+   חמשת סבבי הבונוס — אחרי שהשלד נגמר.
+   כל סבב הוא תקריב לחלק אחר בגוף: האיור הופך לרקע, ועליו
+   שבע תחנות. כשכולן דולקות הגלגל נפתח, ועוברים לחלק הבא.
+   מי שמסיים את החמישה הוא מאסטר בשלד, מפרקים ושרירים.
+   ============================================================ */
+const ROUNDS = [
+  {id:"skull",  em:"💀", nm:"הגולגולת",   art:"skull.jpg",
+   sub:"הקסדה — והמפרק שבחר לא לזוז"},
+  {id:"spine",  em:"🦴", nm:"עמוד השדרה", art:"spine.jpg",
+   sub:"העצם היחידה שעושה את שלושת התפקידים"},
+  {id:"chest",  em:"🫁", nm:"בית החזה",   art:"chest.jpg",
+   sub:"כלוב שמגן, ושרירים שלא מחכים לך"},
+  {id:"muscle", em:"💪", nm:"השריר",      art:"muscle.jpg",
+   sub:"למה שריר אחד לבדו לא מספיק"},
+  {id:"marrow", em:"🩸", nm:"בתוך העצם",  art:"marrow.jpg",
+   sub:"מחסן, מפעל, ועצם שמרפאת את עצמה"}
+];
+const rdQs       = r  => BONUS.map((_,i)=>i).filter(i => BONUS[i].rd === r);
+const rdSeen     = () => safeGet("bseen") || [];
+const rdAt       = r  => { const b = rdSeen(); return rdQs(r).filter(i => b.includes(i)).length; };
+const rdDone     = r  => rdAt(r) >= rdQs(r).length;
+const rdOpen     = r  => allDone() && (r === 0 || rdDone(r - 1));
+const roundsDone = () => ROUNDS.filter((_, r) => rdDone(r)).length;
+const masterDone = () => roundsDone() >= ROUNDS.length;
+const nextRound  = () => ROUNDS.findIndex((_, r) => !rdDone(r));
 
 /* תשובה נכונה, אחרי ששלושת השלבים כבר נגמרו */
 function addCorrect(){
@@ -1160,6 +1442,99 @@ function renderWorld(){
 /* ===================== EXAM — השלב השלישי =====================
    לא נופלים ישר לתוך עשרים שאלות. מסך קצר שאומר מה עומד לקרות,
    כי מבחן ניסיון בלי הכנה מרגיש כמו מארב. */
+/* האיורים של יעל יושבים ב-art/. עד שהם שם, הקופסה מציגה
+   חלופה מצוירת במקום ריבוע שבור — והדף עובד בשני המצבים. */
+function artBox(R, dots){
+  return `<div class="artbox">
+    <img src="art/${R.art}" alt="${R.nm}" loading="lazy"
+         onerror="this.parentElement.classList.add('noart');this.remove()">
+    <div class="artfall"><span class="e">${R.em}</span>
+      <b>${R.nm}</b><span>${R.sub}</span></div>
+    ${dots || ""}</div>`;
+}
+function rdDots(r){
+  const n = rdQs(r).length, at = rdAt(r);
+  return `<div class="dots">${Array.from({length:n},(_,k)=>
+    `<i class="${k<at?"on":""}"></i>`).join("")}</div>`;
+}
+
+/* מסך הבונוס: חמשת התקריבים, נפתחים אחד אחרי השני */
+function renderBonus(){
+  $("bartitle").textContent = "סבבי הבונוס";
+  const done = roundsDone();
+  $("bonus").innerHTML = `
+    <div class="hero" style="padding:12px 0 14px">
+      <h1 style="font-size:26px">🔍 תקריבים</h1>
+      <p>חמישה חלקים בגוף · גלגל בסוף כל אחד</p>
+    </div>
+    <p class="note" style="margin-bottom:16px">${
+      masterDone()
+        ? "<b>עברת את כל החמישה.</b><br>אתה מאסטר בשלד, מפרקים ושרירים."
+        : `סיימת <b>${done}</b> מתוך ${ROUNDS.length}.<br>כל סבב שנסגר פותח עוד סיבוב בגלגל.`}</p>
+    ${ROUNDS.map((R,r) => {
+      const open = rdOpen(r), fin = rdDone(r);
+      return `<div class="card rdcard${open?"":" lock"}"${open?` data-r="${r}"`:""}
+        ${open?'style="cursor:pointer"':""}>
+        <div class="rdhead">
+          <span class="e">${open?R.em:"🔒"}</span>
+          <span><b>${R.nm}</b><span>${open?R.sub:"נפתח כשהסבב שלפניו נסגר"}</span></span>
+          <span class="n">${fin?"✓":rdAt(r)+"/"+rdQs(r).length}</span>
+        </div>
+        ${artBox(R, rdDots(r))}
+      </div>`;
+    }).join("")}
+    ${masterDone() ? `<div class="row"><button class="btn pri" id="tomaster">🏅 למסך המאסטר</button></div>` : ""}
+    <div class="row"><button class="btn" id="bmap">🗺️ למפת המסע</button></div>`;
+  $("bonus").querySelectorAll("[data-r]").forEach(c =>
+    c.onclick = () => start("bonus", +c.dataset.r));
+  const m = $("tomaster"); if (m) m.onclick = () => showTab("master");
+  $("bmap").onclick = () => showTab("map");
+}
+
+/* הרגע שבו הגענו לרגליים */
+function renderReady(){
+  $("bartitle").textContent = "מוכן למבחן";
+  const R = {em:"🦴", nm:"השלד כולו", sub:"מהגולגולת עד כפות הרגליים", art:"skeleton.jpg"};
+  $("ready").innerHTML = `
+    <div class="card crown">
+      <div class="big">🎉</div>
+      <h2>גור מוכן למבחן.</h2>
+      <p>ירדת על השלד מהגולגולת ועד כפות הרגליים,
+         ראית את הסרטון, עברת את הסיכום, ענית על כל ${BANK.length} השאלות
+         ועשית את המבדק בלי רמזים.<br>זה כל החומר של עמודים 22–27.</p>
+      ${artBox(R)}
+    </div>
+    <div class="card">
+      <h3 style="font-family:var(--f-display);font-size:18px;margin-bottom:8px">ומכאן?</h3>
+      <p style="font-size:14.5px;line-height:1.65">
+        מחכים לך חמישה <b>תקריבים</b> — נכנסים לתוך חלק אחד בגוף,
+        והוא הופך לרקע. שבע שאלות בכל אחד, קצת יותר קשות,
+        וכל סבב שנסגר פותח עוד סיבוב בגלגל.</p>
+      <div class="row"><button class="btn pri" id="tobonus">🔍 לסבב הראשון</button></div>
+      <div class="row"><button class="btn" id="rmap">🗺️ למפת המסע</button></div>
+    </div>`;
+  $("tobonus").onclick = () => showTab("bonus");
+  $("rmap").onclick    = () => showTab("map");
+}
+
+/* ואחרי חמשת הסבבים */
+function renderMaster(){
+  $("bartitle").textContent = "מאסטר";
+  const R = {em:"🦴", nm:"שלד מבסוט", sub:"כי הוא סיים הכול", art:"master.jpg"};
+  $("master").innerHTML = `
+    <div class="card crown">
+      <div class="big">🏅</div>
+      <h2>אתה מאסטר בשלד,<br>מפרקים ושרירים 😉</h2>
+      <p>חמישה תקריבים, ${BONUS.length} שאלות נוספות, ואף אחת מהן לא היתה קלה.
+         עכשיו אתה יודע לא רק <i>מה</i> יש בגוף — אלא <i>למה</i> דווקא ככה.</p>
+      ${artBox(R)}
+    </div>
+    <div class="row"><button class="btn pri" id="mprize">🎡 לגלגל</button></div>
+    <div class="row"><button class="btn" id="mmap">🗺️ למפת המסע</button></div>`;
+  $("mprize").onclick = () => showTab("prize");
+  $("mmap").onclick   = () => showTab("map");
+}
+
 function renderExam(){
   $("bartitle").textContent = "שלב השאלות";
   const n = safeGet("mock")||0, last = safeGet("last");
@@ -1190,9 +1565,16 @@ function renderMap(){
   renderWorld();
   const left = PHASES.filter(p => !phDone(p)).length;
   $("mapnote").innerHTML = allDone()
-    ? `<b>✓ עברת את כל שלושת השלבים.</b><br>מכאן כל ${QUEST.perCorrect} תשובות נכונות פותחות עוד סיבוב.`
+    ? (masterDone()
+        ? `<b>🏅 מאסטר בשלד, מפרקים ושרירים.</b><br>כל חמשת התקריבים נסגרו.`
+        : `<b>✓ ירדת עד כפות הרגליים — אתה מוכן למבחן.</b><br>סיימת ${roundsDone()} מתוך ${ROUNDS.length} תקריבים.`)
     : `נשארו <b>${left}</b> ${left === 1 ? "שלב" : "שלבים"} עד סוף המסע.<br>בסוף כל שלב מחכה סיבוב בגלגל.`;
-  $("mapnext").innerHTML = nextCTA(null);
+  $("mapnext").innerHTML = (allDone() ? `<div class="row">
+      <button class="btn${spinsLeft()?"":" pri"}" id="mapbon">${
+        masterDone() ? "🏅 למסך המאסטר" : "🔍 לסבבי הבונוס"}</button></div>` : "")
+    + nextCTA(null);
+  const mb = $("mapbon");
+  if (mb) mb.onclick = () => showTab(masterDone() ? "master" : "bonus");
   wireNext();
 }
 
@@ -1214,6 +1596,10 @@ function writeSummary(){
                                 at:phStages(p).filter(stDone).length,
                                 of:phStages(p).length, done:phDone(p)})),
       phase: curPhase().nm,
+    rounds: ROUNDS.map((R,r) => ({id:R.id, em:R.em, nm:R.nm,
+                                  at:rdAt(r), of:rdQs(r).length, done:rdDone(r)})),
+    ready: allDone(),
+    master: masterDone(),
       done:  allDone(),
       next:  nx ? nx.id : (spinsLeft() > 0 ? "prize" : null),
       spins: spinsLeft(),
@@ -1456,6 +1842,12 @@ function start(mode, topic){
        ואי אפשר לתת לילד לתת לעצמו ציון במבחן. */
     list = shuffle(BANK.map((_,i)=>i).filter(i => BANK[i].type !== "open")).slice(0, MOCK_N);
   }
+  else if (mode==="bonus"){
+    /* כמו אזור: קודם מה שעוד לא נענה, כדי שחזרה לסבב תמשיך ולא תתחיל מחדש */
+    const b = rdSeen(), all = rdQs(topic);
+    const fresh = all.filter(i => !b.includes(i));
+    list = shuffle(fresh.length ? fresh : all);
+  }
   else if (mode==="region"){
     /* באזור — קודם מה שעוד לא נענה, כדי שחזרה לאזור תמשיך ולא תתחיל מחדש */
     const seen = safeGet("qseen")||[], all = regionQs(topic);
@@ -1468,7 +1860,7 @@ function start(mode, topic){
   if(!list.length){ renderHome(); return; }
   const reg = (mode==="region") ? topic : null;
   state = {mode, topic, region:reg, list, i:0, answers:[], sel:null, checked:false, tries:0,
-           exam: mode === "mock"};
+           exam: mode === "mock", bonus: mode === "bonus", round: mode === "bonus" ? topic : null};
   hideAll(); $("quiz").hidden=false; $("back").hidden=false;
   renderQ();
 }
@@ -1484,7 +1876,7 @@ function confirmLeave(){ return true; }
 
 /* ===================== QUESTION ===================== */
 function renderQ(){
-  const q = BANK[state.list[state.i]];
+  const q = QB()[state.list[state.i]];
   state.sel = (q.type==="multi") ? [] : (q.type==="match" ? {} : (q.type==="order" ? [] : null));
   state.checked=false; state.tries=0;
   $("bartitle").textContent = q.t;
@@ -1609,6 +2001,7 @@ function buttons(q){
 /* ===================== CHECK =====================
    judge בודק נכון/לא נכון בלי לגעת במסך. זה מה שמאפשר לשלב
    "שאלות" לרוץ בלי לחשוף כלום: אותה שאלה, בלי צביעה ובלי הסבר. */
+const QB = () => state.bonus ? BONUS : BANK;
 function judge(q){
   if (q.type==="mc")    return state.sel === q.a;
   if (q.type==="tf")    return state.sel === (q.a ? 1 : 0);
@@ -1618,6 +2011,7 @@ function judge(q){
   return false;
 }
 function noteWrong(correct){
+  if (state.bonus) return;     /* ״לתרגל שוב מה שטעיתי״ רץ על הבנק הראשי בלבד */
   const id = state.list[state.i];
   let w = safeGet("wrong")||[];
   if (correct) w = w.filter(x => x !== id);
@@ -1711,8 +2105,11 @@ function openAnswer(q){
     `<div class="ans"><b>תשובה מלאה:</b>${q.model.split("\n").map(l=>`<div>• ${l}</div>`).join("")}</div>
      <div class="qsub" style="margin-top:14px;margin-bottom:0">השווה למה שכתבת — ואז תסמן אם ידעת.</div>`);
   $("qrow").innerHTML = `<button class="btn pri" id="knew">ידעתי</button><button class="btn" id="didnt">לא ידעתי</button>`;
-  $("knew").onclick  = ()=>{ state.answers.push(true);  const w=(safeGet("wrong")||[]).filter(x=>x!==state.list[state.i]); safeSet("wrong",w); addCorrect(); advance(); };
-  $("didnt").onclick = ()=>{ state.answers.push(false); const w=safeGet("wrong")||[]; const id=state.list[state.i]; if(!w.includes(id)) w.push(id); safeSet("wrong",w); advance(); };
+  /* שתי השורות האלה כותבות ל-wrong ישירות, ולכן הן חייבות את אותו
+     שומר כמו noteWrong: אינדקס של שאלת בונוס בתוך wrong היה מצביע
+     על שאלה אחרת לגמרי ב-BANK כש״לתרגל שוב מה שטעיתי״ רץ. */
+  $("knew").onclick  = ()=>{ state.answers.push(true);  noteWrong(true);  addCorrect(); advance(); };
+  $("didnt").onclick = ()=>{ state.answers.push(false); noteWrong(false); advance(); };
 }
 
 function next(){
@@ -1742,9 +2139,12 @@ function renderResult(){
 
   /* פילוח לפי נושא */
   const per={};
-  state.list.forEach((qi,k)=>{ const t=BANK[qi].t; per[t]=per[t]||{n:0,ok:0}; per[t].n++; if(state.answers[k]) per[t].ok++; });
+  state.list.forEach((qi,k)=>{ const t=QB()[qi].t; per[t]=per[t]||{n:0,ok:0}; per[t].n++; if(state.answers[k]) per[t].ok++; });
   const weak = Object.entries(per).filter(([,v])=> v.ok < v.n).map(([t])=>t);
 
+  /* הרגע שבו השלד נגמר — פעם אחת בלבד, ולא בכל חזרה למסך */
+  const ready1st = state.exam && allDone() && !safeGet("rdy");
+  if (ready1st) safeSet("rdy", 1);
   const head = pct===100 ? "הכול נכון." : pct>=80 ? "כמעט הכול." : pct>=60 ? "חצי הדרך." : "יש על מה לעבוד.";
 
   $("result").innerHTML = `
@@ -1761,7 +2161,11 @@ function renderResult(){
 
       ${weak.length ? `<div class="fb hint" style="margin-top:20px"><b>מה לחזור עליו:</b> ${weak.join(" · ")}.</div>` : ""}
 
-      ${nextCTA(state.exam ? "mock" : "practice")}
+      ${ready1st ? `<div class="fb good" style="margin-top:20px">
+         <b>🎉 הגעת לכפות הרגליים.</b><br>
+         עברת את כל השלד — כל החומר של עמודים 22–27.</div>
+         <div class="row"><button class="btn pri" id="declare">🎉 להכרזה</button></div>` : ""}
+      ${nextCTA(state.exam ? "mock" : state.bonus ? "bonus" : "practice")}
 
       <div class="row">
         ${weak.length ? `<button class="btn" id="ragain">לתרגל שוב מה שטעיתי</button>` : ""}
@@ -1770,6 +2174,7 @@ function renderResult(){
     </div>
     <p class="note">התרגול הזה בנוי מהסיכום של המורה, עמודים 22–27.<br>הוא לא מחליף את החוברת והמחברת — הוא בודק מה כבר יושב.</p>`;
 
+  const dc=$("declare"); if(dc) dc.onclick=()=>showTab("ready");
   const ag=$("ragain"); if(ag) ag.onclick=()=>start("wrong");
   $("home2").onclick=()=>showTab("map");
   wireNext();
@@ -2042,7 +2447,15 @@ function nextCTA(from){
       <div class="row"><button class="btn pri ncta">🎡 לסובב את הגלגל</button></div>`;
   }
   const nx = STAGES.find(s => !stDone(s) && s.id !== from);
-  if (!nx) return "";
+  if (!nx){
+    /* השלד נגמר. מכאן הבונוס הוא מה שנשאר. */
+    if (masterDone()) return "";
+    const r = nextRound();
+    const R = ROUNDS[r];
+    return `<div class="fb hint" style="margin-top:20px"><b>התקריב הבא:</b>
+        ${R.em} ${R.nm} — ${rdAt(r)} מתוך ${rdQs(r).length} שאלות.</div>
+      <div class="row"><button class="btn pri" id="gord">${R.em} להמשיך ל${R.nm}</button></div>`;
+  }
   return `<div class="fb hint" style="margin-top:20px"><b>מה נשאר בשלב ${phOf(nx.ph).nm}:</b>
       ${nx.em} ${nx.name} — ${nx.at()}${nx.pc?"%":""} מתוך ${nx.of()}${nx.pc?"%":""}.</div>
     <div class="row"><button class="btn pri ncta">${nx.em} ${nx.note}</button></div>`;
@@ -2050,6 +2463,7 @@ function nextCTA(from){
 /* מחלקה ולא מזהה: הכפתור הזה מופיע בכמה מסכים בו-זמנית, והמסכים המוסתרים
    נשארים ב-DOM. getElementById היה מחזיר תמיד את הראשון — זה שלא על המסך. */
 function wireNext(){
+  const g = $("gord"); if (g) g.onclick = () => start("bonus", nextRound());
   document.querySelectorAll(".ncta").forEach(b => b.onclick = () => {
     if (spinsLeft() > 0) return showTab("prize");
     const nx = STAGES.find(s => !stDone(s));
@@ -2058,7 +2472,16 @@ function wireNext(){
 }
 
 /* כל שאלה שנענתה נספרת פעם אחת, בכל מצב תרגול */
+function sawB(id){
+  const b = rdSeen();
+  if (b.includes(id)) return;
+  b.push(id); safeSet("bseen", b);
+  const r = BONUS[id].rd;
+  bump();
+  if (rdDone(r)) toast(`${ROUNDS[r].em} סיימת את ${ROUNDS[r].nm} — הגלגל נפתח!`);
+}
 function sawQ(id){
+  if (state.bonus) return sawB(id);
   const q = safeGet("qseen")||[];
   if (q.includes(id)) return;
   q.push(id); safeSet("qseen", q);
@@ -2646,7 +3069,7 @@ function drawSkip(tab){
 }
 
 /* ===================== NAVIGATION ===================== */
-const SECTIONS = ["video","map","exam","home","quiz","result","study","game","prize"];
+const SECTIONS = ["video","map","exam","home","quiz","result","study","game","prize","bonus","ready","master"];
 function hideAll(){ SECTIONS.forEach(id => { const e = $(id); if (e) e.hidden = true; }); $("back").hidden = true; }
 
 function showTab(t){
@@ -2678,6 +3101,9 @@ function showTab(t){
   else if (t === "study"){ $("study").hidden = false; $("back").hidden = false; renderStudy(); $("bartitle").textContent = "סיכום החומר · עמ׳ 22–27"; }
   else if (t === "game"){ $("game").hidden = false; $("back").hidden = false; renderGameHome(); }
   else if (t === "prize"){ $("prize").hidden = false; $("back").hidden = false; renderPrize(); }
+  else if (t === "bonus"){ $("bonus").hidden = false; $("back").hidden = false; renderBonus(); }
+  else if (t === "ready"){ $("ready").hidden = false; $("back").hidden = false; renderReady(); }
+  else if (t === "master"){ $("master").hidden = false; $("back").hidden = false; renderMaster(); }
 
   drawJourney(); drawSkip(t);
   window.scrollTo({top:0, behavior:"smooth"});
