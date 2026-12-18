@@ -341,7 +341,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wp-n{font-size:17px;color:var(--good);font-weight:700;flex:none}
 
 /* --- השלד: האיור הוא המפה, ועוברים עליו מלמעלה למטה --- */
-.wbody{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:200/430}
+.wbody{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:2/3;
+  border-radius:22px;overflow:hidden;box-shadow:0 4px 0 var(--shadow)}
+.wskelimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .wskel{position:absolute;inset:0;width:100%;height:100%;z-index:0;
   filter:drop-shadow(0 3px 5px rgba(80,40,30,.18))}
 .wskel .bn{fill:var(--bone);stroke:var(--boneline);stroke-width:2.2;
@@ -353,6 +355,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wdot{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;font-size:24px;
   background:var(--surface);border:3px solid var(--line);box-shadow:0 4px 0 var(--shadow);
   transition:.18s var(--ease)}
+.wdot.art{width:60px;height:60px;padding:0;overflow:hidden;font-size:26px}
+.wdot.art img{width:100%;height:100%;object-fit:cover;display:block}
 .wnode.done .wdot{background:var(--goodbg);border-color:var(--good)}
 .wnode.open .wdot{border-color:var(--c2);box-shadow:0 4px 0 var(--shadow),0 0 0 4px var(--t2)}
 .wnode.open .wdot{animation:pulse 2.4s ease-in-out infinite}
@@ -1409,7 +1413,7 @@ function worldNodes(){
       if (s.id === "practice"){
         const can = ok;
         REGIONS.forEach((R,r) => out.push({kind:"node", region:r,
-          em:R.em, nm:R.nm, done:regionDone(r), open:can && regionOpen(r),
+          em:R.em, art:R.art, nm:R.nm, done:regionDone(r), open:can && regionOpen(r),
           at:regionAt(r), of:regionQs(r).length,
           go:() => { CURTAB = "practice"; start("region", r); }}));
       } else {
@@ -1485,7 +1489,8 @@ const bloodArt = () => CELLS.map(([x,y,k,sz,dur],i) =>
      animation-duration:${dur}s;animation-delay:-${(i*2.9).toFixed(1)}s"></i>`).join("");
 
 /* ---- מיקומי הצמתים על השלד, באחוזים: מהראש למטה ---- */
-const SPOT = [[74,7],[25,23],[76,33],[19,46],[76,57],[22,77]];
+/* מיקומי הצמתים על האיור art/skeleton.jpg (אחוזים מהתמונה), לא על השרטוט הישן */
+const SPOT = [[77,9],[25,40],[77,28],[14,59],[76,68],[24,82]];
 
 function nodeHTML(it, idx, style){
   const st = it.done ? "done" : it.open ? "open" : "lock";
@@ -1494,7 +1499,7 @@ function nodeHTML(it, idx, style){
     ? `<span class="wat">${it.pc ? it.at + "%" : it.at + "/" + it.of}</span>` : "";
   return `<button class="wnode ${st}${it.wheel?" wheel":""}" data-i="${idx}" style="${style||""}"
       ${show?"":"disabled"} aria-label="${it.nm}${it.done?" — הושלם":it.open?"":" — נעול"}">
-      <span class="wdot">${show?it.em:"🔒"}</span>
+      <span class="wdot${show&&it.art?" art":""}">${show?(it.art?`<img src="art/${it.art}" alt="" onerror="this.replaceWith(document.createTextNode('${it.em}'))">`:it.em):"🔒"}</span>
       ${it.done?'<span class="wtick">✓</span>':""}
       <span class="wnm">${it.nm}</span>${prog}</button>`;
 }
@@ -1520,7 +1525,7 @@ function renderWorld(){
         <span class="wp-em">${h.open?h.em:"🔒"}</span>
         <span class="wp-tx"><b>${h.nm}</b><span>${h.sub}</span></span>
         <span class="wp-n">${h.done?"✓":""}</span></div>
-      ${p.body.length ? `<div class="wbody">${bodyArt()}
+      ${p.body.length ? `<div class="wbody"><img class="wskelimg" src="art/skeleton.jpg" alt="" aria-hidden="true">
          ${p.body.map(([it,i]) => nodeHTML(it, i,
             `left:${SPOT[it.region][0]}%;top:${SPOT[it.region][1]}%`)).join("")}</div>` : ""}
       <div class="wrow">${p.row.map(([it,i]) => nodeHTML(it, i)).join("")}</div>
