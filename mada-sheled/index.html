@@ -383,6 +383,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .wpan{animation:none}
 }
 
+/* התקריב מאחורי השאלות — מועם, לא מפריע, וזה מה שיעל ביקשה
+   כשבחרה ״רק רקע״. z-index 0 מתחת לכל מה שבתוך הסעיף. */
+#quiz{position:relative}
+#quiz > *:not(.qart){position:relative;z-index:1}
+.qart{position:absolute;inset:-6px -4px 0;z-index:0;border-radius:24px;
+  background-size:cover;background-position:center top;opacity:.18;
+  pointer-events:none}
+:root[data-theme="dark"] .qart{opacity:.26}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qart{opacity:.26}}
+
 /* ---------- bonus rounds: the close-up becomes the background ---------- */
 .artbox{position:relative;border-radius:20px;overflow:hidden;background:var(--plasma);
   border:1.5px solid var(--boneline);aspect-ratio:3/4;max-width:360px;margin:0 auto}
@@ -414,6 +424,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .crown h2{font-family:var(--f-display);font-size:27px;line-height:1.25;margin-bottom:9px}
 .crown p{font-size:15px;line-height:1.6;opacity:.88;max-width:330px;margin:0 auto}
 .crown .artbox{margin:20px auto 4px;max-width:300px}
+.mtitle{display:block;width:100%;max-width:330px;margin:0 auto 12px;height:auto}
 @keyframes pop{from{opacity:0;transform:scale(.55) rotate(-14deg)}}
 @media (prefers-reduced-motion:reduce){.crown .big,.artfall .e{animation:none}}
 
@@ -1237,7 +1248,7 @@ const ROUNDS = [
    sub:"העצם היחידה שעושה את שלושת התפקידים"},
   {id:"chest",  em:"🫁", nm:"בית החזה",   art:"chest.jpg",
    sub:"כלוב שמגן, ושרירים שלא מחכים לך"},
-  {id:"muscle", em:"💪", nm:"השריר",      art:"muscle.jpg",
+  {id:"muscle", em:"💪", nm:"השריר",      art:"knee.jpg",
    sub:"למה שריר אחד לבדו לא מספיק"},
   {id:"marrow", em:"🩸", nm:"בתוך העצם",  art:"marrow.jpg",
    sub:"מחסן, מפעל, ועצם שמרפאת את עצמה"}
@@ -1523,8 +1534,8 @@ function renderMaster(){
   const R = {em:"🦴", nm:"שלד מבסוט", sub:"כי הוא סיים הכול", art:"master.jpg"};
   $("master").innerHTML = `
     <div class="card crown">
-      <div class="big">🏅</div>
-      <h2>אתה מאסטר בשלד,<br>מפרקים ושרירים 😉</h2>
+      <img class="mtitle" src="art/mastertitle.png" alt="גור, אתה מאסטר! בשלד, במפרקים ובשרירים!"
+           onerror="this.insertAdjacentHTML('afterend','<h2>אתה מאסטר בשלד,<br>מפרקים ושרירים 😉</h2>');this.remove()">
       <p>חמישה תקריבים, ${BONUS.length} שאלות נוספות, ואף אחת מהן לא היתה קלה.
          עכשיו אתה יודע לא רק <i>מה</i> יש בגוף — אלא <i>למה</i> דווקא ככה.</p>
       ${artBox(R)}
@@ -1885,6 +1896,13 @@ function renderQ(){
   const right = state.answers.filter(a=>a).length;
   $("pscore").textContent = state.answers.length ? `${right} נכונות` : "";
   paint(q);
+  /* בסבב בונוס התקריב יושב מאחורי השאלות לכל אורך הסבב */
+  const oldArt = $("quiz").querySelector(".qart");
+  if (oldArt) oldArt.remove();
+  if (state.bonus && ROUNDS[state.round])
+    $("quiz").insertAdjacentHTML("afterbegin",
+      `<div class="qart" style="background-image:url(art/${ROUNDS[state.round].art})"></div>`);
+
   /* נכנסים לאזור חדש בגוף — קודם קורה משהו, ורק אז נשאלת השאלה */
   if (state.mode === "region" && state.i === 0 && !state.exam){
     const R = REGIONS[state.region];
