@@ -341,9 +341,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wp-n{font-size:17px;color:var(--good);font-weight:700;flex:none}
 
 /* --- השלד: האיור הוא המפה, ועוברים עליו מלמעלה למטה --- */
-.wbody{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:2/3;
+.wbody{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1/1.9;
   border-radius:22px;overflow:hidden;box-shadow:0 4px 0 var(--shadow)}
-.wskelimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.wskelimg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0}
 .wskel{position:absolute;inset:0;width:100%;height:100%;z-index:0;
   filter:drop-shadow(0 3px 5px rgba(80,40,30,.18))}
 .wskel .bn{fill:var(--bone);stroke:var(--boneline);stroke-width:2.2;
@@ -1490,7 +1490,7 @@ const bloodArt = () => CELLS.map(([x,y,k,sz,dur],i) =>
 
 /* ---- מיקומי הצמתים על השלד, באחוזים: מהראש למטה ---- */
 /* מיקומי הצמתים על האיור art/skeleton.jpg (אחוזים מהתמונה), לא על השרטוט הישן */
-const SPOT = [[77,9],[25,40],[77,28],[14,59],[76,68],[24,82]];
+const SPOT = [[77,9],[25,40],[77,31],[14,59],[76,68],[24,82]];
 
 function nodeHTML(it, idx, style){
   const st = it.done ? "done" : it.open ? "open" : "lock";
