@@ -1271,6 +1271,15 @@ html.noscroll{overflow:hidden}
 .kin{font:500 16px var(--f-body);width:100%;min-height:40px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);resize:vertical}
 .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kgrid label,.kfield{display:grid;gap:4px;font-weight:600;font-size:14px}
+/* the material the parent deposited */
+.matlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.matit{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.matmain{grid-column:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px}
+.mathint{grid-column:1;font-size:13px;color:var(--muted);word-break:break-word}
+.mattag{font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--chip,rgba(0,0,0,.06))}
+.matdel{grid-column:2;grid-row:1/3;font-size:13px;padding:4px 10px}
+.matit a{color:inherit}
+.matwarn{color:#9a3412;background:rgba(234,88,12,.14)}
 .mypz{justify-self:center}
 .mypsheet{max-height:min(86dvh,640px)}
 .sheet .packs{gap:6px}
@@ -2346,6 +2355,13 @@ async function api() {
     // key under `subjects` — never `progress`, and never another subject's key.
     saveSubject: (id, key, snap) => kids.doc(id).update({ ['subjects.' + key]: snap, updatedAt: Date.now() }),
     saveProfile: (id, profile) => kids.doc(id).update({ profile }),
+    /* The material the parent deposited, and the question bank built from it.
+       Top level on purpose, NOT under `subjects`: the rules let an unidentified
+       holder of the kid's link write anything under `subjects`, so an approval
+       flag kept there could be flipped from the child's own browser. At the top
+       level only the signed-in owner's lane reaches it. Checked against
+       firestore.rules, 18.12. */
+    saveMaterial: (id, material) => kids.doc(id).update({ material, updatedAt: Date.now() }),
     clearMyPrize: id => kids.doc(id).update({ 'progress.myPrize': firebase.firestore.FieldValue.delete(), 'progress.updatedAt': Date.now(), updatedAt: Date.now() }),
     deleteKid: id => kids.doc(id).delete(),
   };
@@ -2368,6 +2384,7 @@ function demoApi() { // local stand-in for Firebase (only with ?demo on this com
     saveProgress: async (id, progress) => { const o = db(); if (o[id]) { o[id].progress = progress; put(o); } },
     saveSubject: async (id, key, snap) => { const o = db(); if (o[id]) { (o[id].subjects = o[id].subjects || {})[key] = snap; put(o); } },
     saveProfile: async (id, profile) => { const o = db(); if (o[id]) { o[id].profile = profile; put(o); } },
+    saveMaterial: async (id, material) => { const o = db(); if (o[id]) { o[id].material = material; put(o); } },
     clearMyPrize: async id => { const o = db(); if (o[id] && o[id].progress) { delete o[id].progress.myPrize; o[id].progress.updatedAt = Date.now(); put(o); } },
     deleteKid: async id => { const o = db(); delete o[id]; put(o); },
   };
@@ -2858,7 +2875,7 @@ const winRowsHTML = wins => wins.length ? `<ul class="winrows">${wins.map(w => {
 /* The tabs, grouped. `פרטים` and `קישור` belong to the child; the other four are English's
    own settings and say so once a second subject exists. Every cloud subject adds one tab of
    its own, read from the kid's document — so a third and fourth subject need nothing here. */
-const SHEET_TABS = [['kid', 'פרטים'], ['learn', 'לימוד'], ['time', 'זמן ואנרגיה'], ['goal', 'הפתעות'], ['prog', 'התקדמות'], ['link', 'קישור']];
+const SHEET_TABS = [['kid', 'פרטים'], ['learn', 'לימוד'], ['time', 'זמן ואנרגיה'], ['goal', 'הפתעות'], ['prog', 'התקדמות'], ['mat', '📎 חומר'], ['link', 'קישור']];
 const ENG_TABS = ['learn', 'time', 'goal', 'prog'];
 function sheetTabs(kid) {
   const subs = kid ? kidSubjects(kid).filter(s => !s.eng) : [];
@@ -2866,6 +2883,7 @@ function sheetTabs(kid) {
   const out = [['kid', lab('kid')]];                      // the child
   ENG_TABS.forEach(id => out.push([id, lab(id)]));        // English's own settings
   subs.forEach(s => out.push([`s:${s.id}`, `${s.em} ${s.title}`])); // one per other subject
+  out.push(['mat', lab('mat')]);                          // material the parent deposited
   out.push(['link', lab('link')]);                        // the child again: his link
   return out;
 }
@@ -2931,7 +2949,8 @@ function settingsSheet(kidId, tab) {
     ov.dataset.confirm = '1'; $s('#shok').textContent = 'יש שינויים שלא נשמרו. לחיצה נוספת תמשיך בלי לשמור.'; return false;
   }
   function tabs() {
-    const show = kid && cur !== 'add' && !cur.startsWith('s:'); // another subject's tab is read-only
+    // another subject's tab is read-only, and the material tab saves on its own as you deposit
+    const show = kid && cur !== 'add' && cur !== 'mat' && !cur.startsWith('s:');
     $s('#shtabs').hidden = !kid || cur === 'add';
     $s('#shtabs').innerHTML = sheetTabs(kid).map(([id, t]) => `<button role="tab" class="shtab ${cur === id ? 'on' : ''}" aria-selected="${cur === id}" data-tab="${id}">${t}</button>`).join('');
     $$s('[data-tab]').forEach(b => b.onclick = () => { cur = b.dataset.tab; tabs(); body(); });
@@ -3119,6 +3138,107 @@ function settingsSheet(kidId, tab) {
           'להגדרות של המקצוע עצמו — פרסים, איפוס — נכנסים מתוך התרגול.',
           'האיפוס עובד רק מהמכשיר שלו, כי ההתקדמות יושבת בדפדפן שלו.'], 'hint')}</div>`
         : '<p class="hint">המקצוע הזה כבר לא מדווח.</p>';
+    } else if (cur === 'mat') {
+      /* Where the parent deposits what the teacher sent. A static page cannot turn a
+         worksheet into questions — no server, no API key — so this is the deposit box
+         and the record, not the generator. The questions are written against what
+         lands here, and none of them reaches the child before the parent approves. */
+      const MAT_MAX = 40000;                       // per item, well inside Firestore's 1MB document
+      /* 🔴 Text pulled out of a Hebrew PDF reverses its LTR runs. Verified 18.12 on the
+         school's own worksheet: "5,347 – 4,879 =" came out as "= 4,879 – 5,347", a
+         different exercise with a negative answer, and "50 – 20 : 5 + 5" came out fully
+         backwards. Hebrew prose is fine; arithmetic is not, and nothing on screen shows it.
+         So a deposit that looks like arithmetic is flagged, never silently trusted. */
+      const flipRisk = t => (String(t).match(/\d[\d,.]*\s*[+\-–−×xX*:/÷]\s*\d/g) || []).length >= 3;
+      const mat = Array.isArray(kid.material) ? kid.material : [];
+      const kindLab = { link: '🔗 קישור', text: '📄 טקסט', pdf: '📕 PDF' };
+      const row = m => `<li class="matit" data-id="${esc(m.id)}">
+        <div class="matmain"><b>${esc(m.title || 'בלי שם')}</b>
+          <span class="mattag">${kindLab[m.kind] || m.kind}</span>
+          ${m.subj ? `<span class="mattag">${esc(m.subj)}</span>` : ''}
+          ${m.check === 'numbers' ? '<span class="mattag matwarn">⚠ המספרים נבדקים מול הדף</span>' : ''}</div>
+        <div class="mathint">${m.kind === 'link'
+          ? `<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(m.url)}</a>`
+          : `${(m.n || 0).toLocaleString('he-IL')} תווים נשמרו`} · הופקד ${new Date(m.at || 0).toLocaleDateString('he-IL')}</div>
+        <button class="btn matdel" data-del="${esc(m.id)}" aria-label="להסיר">הסרה</button></li>`;
+      B.innerHTML = `
+        <div class="shgrp"><h3>מה הפקדת</h3>
+          ${mat.length ? `<ul class="matlist">${mat.map(row).join('')}</ul>`
+            : '<p class="hint">עוד כלום. מה שתפקידי כאן ייכנס לתרגול כלשונו.</p>'}</div>
+        <div class="shgrp"><h3>להפקיד חומר חדש</h3>
+          <div class="seg" role="group" aria-label="סוג החומר">${segs('mk', 'link', [['link', '🔗 קישור'], ['text', '📄 טקסט'], ['pdf', '📕 קובץ PDF']])}</div>
+          <div class="kgrid">
+            <label>מקצוע <input id="mtsubj" class="kin" maxlength="20" placeholder="מתמטיקה"></label>
+            <label>מה זה <input id="mttitle" class="kin" maxlength="60" placeholder="דף תרגול למבחן"></label>
+          </div>
+          <div id="mtlink"><label class="kfield">הכתובת<input id="mturl" class="kin" dir="ltr" placeholder="https://..."></label></div>
+          <div id="mttextw" hidden><label class="kfield">להדביק כאן את החומר<textarea id="mttext" class="kin" rows="7"></textarea></label></div>
+          <div id="mtpdfw" hidden><label class="kfield">לבחור קובץ PDF מהמחשב<input type="file" id="mtfile" class="kin" accept="application/pdf,text/plain"></label>
+            <p class="hint" id="mtfst">הקובץ נקרא כאן בדפדפן ונשמר כטקסט בלבד. הקובץ עצמו לא עולה לשום מקום.</p></div>
+          <div class="row"><button class="btn primary" id="mtadd">להפקיד</button><span id="mtmsg" class="shdone" hidden></span></div>
+        </div>
+        <div class="shgrp"><h3>מה קורה אחר כך</h3>
+          ${blt(['מה שהמורה שלחה נכנס לתרגול כלשונו. אם הוא לא מספיק, נבנות סביבו עוד שאלות באותה רמה ולפי הכיתה.',
+            'שאלה שלא באה מהמורה לא מגיעה לילד לפני שאישרת אותה, אחת-אחת.',
+            'צילום של דף מהמחברת לא נשמר כאן — אפשר לצרף אותו בשיחה, ואני רואה אותו.'], 'hint')}</div>`;
+      let kind = 'link';
+      const show = () => { $s('#mtlink').hidden = kind !== 'link'; $s('#mttextw').hidden = kind !== 'text'; $s('#mtpdfw').hidden = kind !== 'pdf'; };
+      // deliberately not bindSeg: that one calls touch(), which would mark the English
+      // settings unsaved just because the parent switched between link and file here
+      $$s('[data-mk]').forEach(b => b.onclick = () => {
+        kind = b.dataset.mk; $$s('[data-mk]').forEach(x => x.classList.toggle('on', x === b)); show();
+      });
+      show();
+      let pdfText = '', pdfName = '';
+      $s('#mtfile').onchange = async e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const note = $s('#mtfst'); note.textContent = 'קורא את הקובץ…'; pdfText = ''; pdfName = f.name;
+        try {
+          if (/\.txt$/i.test(f.name) || f.type === 'text/plain') pdfText = await f.text();
+          else {
+            // pdf.js, fetched only once a PDF is actually chosen
+            if (!window.pdfjsLib) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            const doc = await window.pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+            const parts = [];
+            for (let i = 1; i <= doc.numPages; i++) parts.push((await (await doc.getPage(i)).getTextContent()).items.map(x => x.str).join(' '));
+            pdfText = parts.join('\n\n');
+          }
+          if (!pdfText.trim()) { note.textContent = 'לא נמצא טקסט בקובץ. אם הוא סרוק כתמונה — אין מה לחלץ ממנו, ועדיף להדביק את החומר כטקסט.'; return; }
+          if (pdfText.length > MAT_MAX) pdfText = pdfText.slice(0, MAT_MAX);
+          note.innerHTML = `נקראו ${pdfText.length.toLocaleString('he-IL')} תווים מתוך ${esc(f.name)}.`
+            + (flipRisk(pdfText) ? `<br><b class="matwarn">⚠ יש כאן תרגילי חשבון, והם עלולים להיקרא הפוך.</b>
+               בדף עברי תרגיל כמו <span dir="ltr">5,347 – 4,879</span> נקרא מהקובץ כ-<span dir="ltr">4,879 – 5,347</span> — תרגיל אחר לגמרי.
+               החומר נשמר, ומסומן כ״דורש אימות מול הדף המקורי״ כדי שאף שאלה לא תיבנה ממספר הפוך.` : '');
+          if (!$s('#mttitle').value.trim()) $s('#mttitle').value = f.name.replace(/\.[^.]+$/, '');
+        } catch (er) { note.textContent = 'לא הצלחתי לקרוא את הקובץ. אפשר להדביק את החומר כטקסט במקום.'; }
+      };
+      const redraw = async list => { await PAPI.saveMaterial(kid.id, list); kid.material = list; body(); };
+      $s('#mtadd').onclick = async e => {
+        const subj = $s('#mtsubj').value.trim(), title = $s('#mttitle').value.trim(), msg = $s('#mtmsg');
+        const it = { id: 'm' + Date.now().toString(36), at: Date.now(), subj, title, kind };
+        if (kind === 'link') {
+          const u = $s('#mturl').value.trim();
+          if (!/^https?:\/\/\S+$/i.test(u)) { msg.hidden = false; msg.textContent = 'צריך כתובת שמתחילה ב-http.'; return; }
+          it.url = u;
+        } else if (kind === 'text') {
+          const t = $s('#mttext').value.trim();
+          if (t.length < 20) { msg.hidden = false; msg.textContent = 'קצר מדי — צריך את החומר עצמו.'; return; }
+          it.text = t.slice(0, MAT_MAX); it.n = it.text.length;
+        } else {
+          if (!pdfText) { msg.hidden = false; msg.textContent = 'עוד לא נבחר קובץ שאפשר לקרוא ממנו.'; return; }
+          it.text = pdfText; it.n = pdfText.length; it.file = pdfName;
+          if (flipRisk(pdfText)) it.check = 'numbers'; // see flipRisk: verify every figure against the original
+        }
+        if (!it.title) it.title = title || (kind === 'link' ? it.url : 'חומר ללא שם');
+        e.target.disabled = true;
+        try { await redraw(mat.concat([it])); }
+        catch (er) { e.target.disabled = false; msg.hidden = false; msg.textContent = 'השמירה נכשלה. אם לא נכנסת לחשבון — זה הסיבה.'; }
+      };
+      $$s('[data-del]').forEach(b => b.onclick = async () => {
+        if (!confirm('להסיר את החומר הזה? שאלות שכבר נבנו ממנו נשארות.')) return;
+        try { await redraw(mat.filter(m => m.id !== b.dataset.del)); } catch (er) {}
+      });
     } else if (cur === 'link') {
       const url = kidLink(kid.id, st.linkMode);
       B.innerHTML = `
