@@ -393,6 +393,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 :root[data-theme="dark"] .qart{opacity:.26}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qart{opacity:.26}}
 
+/* ---------- the extra fact behind the picture ---------- */
+.factbtn{display:block;margin:4px auto 14px;padding:8px 15px;border-radius:999px;
+  border:1.5px dashed var(--boneline);background:var(--surface);color:var(--ink);
+  font-family:var(--f-display);font-size:13.5px;font-weight:600;cursor:pointer;
+  box-shadow:0 1px 0 var(--shadow)}
+.factbtn:hover{background:var(--plasma)}
+.factbox{display:flex;align-items:flex-start;gap:11px;margin:0 0 16px;padding:14px 15px;
+  border-radius:18px;background:var(--surface);border:1.5px solid var(--boneline);
+  box-shadow:0 2px 0 var(--shadow);animation:evin .4s var(--ease)}
+.fx-em{font-size:26px;line-height:1.1;flex:none}
+.fx-tx{flex:1;min-width:0}
+.fx-tx b{display:block;font-family:var(--f-display);font-size:15.5px;line-height:1.35;margin-bottom:7px}
+.fx-tx p{font-size:13.5px;line-height:1.6;margin-bottom:7px}
+.fx-src{display:block;font-size:11.5px;opacity:.72;margin-top:9px}
+.fx-src a{color:inherit}
+@media (prefers-reduced-motion:reduce){.factbox{animation:none}}
+
 /* ---------- bonus rounds: the close-up becomes the background ---------- */
 .artbox{position:relative;border-radius:20px;overflow:hidden;background:var(--plasma);
   border:1.5px solid var(--boneline);aspect-ratio:3/4;max-width:360px;margin:0 auto}
@@ -1133,21 +1150,27 @@ const QUEST = {
    כל אירוע נשען רק על מה שכתוב בסיכום של המורה — שום עובדה חדשה. */
 const REGIONS = [
   {em:"💀", nm:"הגולגולת",       sub:"הקסדה של המוח · עצם שטוחה ומפרק תפר",
+   art:"skull.jpg",
    evEm:"⚽", ev:"כדור עף ופגע לך בראש.",
    evWhy:"כאב — אבל המוח בפנים לא זז. נבדוק איזו עצם עשתה את העבודה, ולמה דווקא היא."},
   {em:"🧍", nm:"עמוד השדרה",     sub:"חוליות, סחוסים וחוט השדרה",
+   art:"spine.jpg",
    evEm:"🎒", ev:"התיק כבד היום, והגב מרגיש כל מדרגה.",
    evWhy:"הגב שלך הוא לא עצם אחת אלא שרשרת — ובין כל שתי חוליות יש בולם זעזועים."},
   {em:"🫁", nm:"בית החזה",       sub:"הצלעות, ושרירים שלא שולטים בהם",
+   art:"chest.jpg",
    evEm:"🏃", ev:"רצת מהר, והלב דופק חזק.",
    evWhy:"לא ביקשת ממנו לדפוק. יש שרירים שעובדים בלעדיך — ויש עצמות ששומרות עליהם."},
   {em:"💪", nm:"הזרועות",        sub:"מפרק כדורי, גידים והתכווצות",
+   art:"muscle.jpg",
    evEm:"🪣", ev:"הרמת דלי מים כבד.",
    evWhy:"היד התכופפה, שריר אחד התקצר והשני נמתח. נראה איך הם עושים את זה בזוג."},
   {em:"🦿", nm:"האגן והרגליים",  sub:"מפרק ציר ונשיאת משקל",
+   art:"knee.jpg",
    evEm:"🧗", ev:"קפצת מהסלע ונחתת על שתי הרגליים.",
    evWhy:"כל המשקל שלך עבר דרך האגן והירכיים — והברך נכפפה לכיוון אחד בלבד."},
   {em:"🩸", nm:"בתוך העצם",      sub:"מח עצם, סידן והחלמת שבר",
+   art:"marrow.jpg",
    evEm:"🦠", ev:"וירוס נכנס לדם — ומח העצם שולח את הצבא הלבן.",
    evWhy:"בתוך העצם יש מפעל. הוא מייצר את תאי הדם, שומר את הסידן, ובונה מחדש עצם שנשברה."}
 ];
@@ -1248,7 +1271,7 @@ const ROUNDS = [
    sub:"העצם היחידה שעושה את שלושת התפקידים"},
   {id:"chest",  em:"🫁", nm:"בית החזה",   art:"chest.jpg",
    sub:"כלוב שמגן, ושרירים שלא מחכים לך"},
-  {id:"muscle", em:"💪", nm:"השריר",      art:"knee.jpg",
+  {id:"muscle", em:"💪", nm:"השריר",      art:"muscle.jpg",
    sub:"למה שריר אחד לבדו לא מספיק"},
   {id:"marrow", em:"🩸", nm:"בתוך העצם",  art:"marrow.jpg",
    sub:"מחסן, מפעל, ועצם שמרפאת את עצמה"}
@@ -1453,6 +1476,46 @@ function renderWorld(){
 /* ===================== EXAM — השלב השלישי =====================
    לא נופלים ישר לתוך עשרים שאלות. מסך קצר שאומר מה עומד לקרות,
    כי מבחן ניסיון בלי הכנה מרגיש כמו מארב. */
+
+/* ============================================================
+   עובדה נוספת מאחורי כל איור — "משהו שלא ידענו".
+   🔴 כלל של יעל, 18.12: כל עובדה רפואית מאומתת מול מקור מוסמך
+   שנבדק בפועל. לא ניחוש ולא ניסוח ש"נשמע נכון".
+   לכן לכל עובדה כאן יש src ו-url, והם נבדקו ב-18.12.2026.
+   עובדה שלא נמצא לה אימות — לא נכנסה.
+   ⚠️ זה מעבר לחומר למבחן, ומסומן ככה גם על המסך.
+   ============================================================ */
+const FACTS = {
+  "skull.jpg": {
+    em:"💀", t:"בגולגולת שלך 22 עצמות — לא אחת.",
+    d:"שמונה עוטפות את המוח וארבע־עשרה בונות את הפנים.\nמפרקי התפר נועלים ביניהן כמו פאזל.\n\nתינוק נולד עם שישה רווחים רכים בין העצמות, כדי שהראש יוכל לעבור בלידה והמוח יוכל לגדול. הגדול שבהם, בקודקוד, נסגר בערך בגיל שנה.",
+    src:"StatPearls · NIH", url:"https://www.ncbi.nlm.nih.gov/sites/books/NBK535424/"},
+  "spine.jpg": {
+    em:"🧍", t:"בערב אתה נמוך יותר מאשר בבוקר.",
+    d:"בערך אחוז אחד מהגובה שלך — כסנטימטר לילד.\n\nזה בדיוק בגלל הדיסקים שלמדת עליהם: כל היום הם נושאים את המשקל שלך ומאבדים מים, ובלילה, כשאתה שוכב, הם סופגים מים בחזרה ואתה חוזר לגובה המלא.",
+    src:"NIH · PMC", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4296262/"},
+  "chest.jpg": {
+    em:"🫁", t:"12 זוגות צלעות — ושתיים מהן לא מחוברות מלפנים.",
+    d:"24 צלעות בסך הכל.\n\nצלעות 1 עד 7 מחוברות ישירות לעצם החזה.\n8 עד 10 מחוברות אליה דרך הצלע שמעליהן.\n11 ו-12 מחוברות רק לעמוד השדרה מאחור, ומלפנים הן חופשיות — קוראים להן ״צלעות מרחפות״.",
+    src:"StatPearls · NIH", url:"https://www.ncbi.nlm.nih.gov/books/NBK538328/"},
+  "muscle.jpg": {
+    em:"💪", t:"יש בך יותר מ-600 שרירים.",
+    d:"ושרירי השלד לבדם הם בין 30% ל-40% ממשקל הגוף שלך.\n\nכלומר יותר מכל איבר אחר. כשאתה מרים דלי, הזוג שבזרוע הוא שניים מתוך שש מאות.",
+    src:"Cleveland Clinic", url:"https://my.clevelandclinic.org/health/body/21787-skeletal-muscle"},
+  "knee.jpg": {
+    em:"🦵", t:"הברך היא המפרק הגדול בגוף.",
+    d:"והפיקה שמעליה היא העצם השומשומית הגדולה בגוף — עצם שגדלה בתוך גיד.\n\nהיא לא מחוברת לעצם אחרת כמו עצם רגילה. היא יושבת בתוך הגיד של שריר הירך, ומגינה על המפרק בכל פעם שאתה כורע או קופץ.",
+    src:"StatPearls · NIH", url:"https://www.ncbi.nlm.nih.gov/books/NBK500017/"},
+  "marrow.jpg": {
+    em:"🩸", t:"מח העצם מייצר כ-2 מיליון תאי דם אדומים בכל שנייה.",
+    d:"בכל שנייה. גם עכשיו.\n\nכל תא כזה חי בערך 120 יום ואז מוחלף, ולכן המפעל שבתוך העצמות שלך לא נעצר אף פעם.",
+    src:"NIH · NCBI", url:"https://www.ncbi.nlm.nih.gov/books/NBK613075/"},
+  "skeleton.jpg": {
+    em:"🦴", t:"נולדת עם יותר עצמות משיש לך היום.",
+    d:"תינוק נולד עם כ-270 עצמות, ולמבוגר יש כ-206.\n\nהן לא נעלמו — הן התאחו זו לזו. הרבה מהן מתחילות כסחוס רך שמתקשה לעצם, והתהליך נמשך עד גיל 25 בערך.",
+    src:"KidsHealth · Nemours", url:"https://kidshealth.org/en/kids/bones.html"}
+};
+
 /* האיורים של יעל יושבים ב-art/. עד שהם שם, הקופסה מציגה
    חלופה מצוירת במקום ריבוע שבור — והדף עובד בשני המצבים. */
 function artBox(R, dots){
@@ -1544,6 +1607,22 @@ function renderMaster(){
     <div class="row"><button class="btn" id="mmap">🗺️ למפת המסע</button></div>`;
   $("mprize").onclick = () => showTab("prize");
   $("mmap").onclick   = () => showTab("map");
+}
+
+/* ״אם לוחצים על הברך זה מגלה לנו עוד משהו שלא ידענו.״
+   נפתח רק בלחיצה, ומסומן במפורש כלא־למבחן. */
+function showFact(key){
+  const F = FACTS[key];
+  if (!F || $("factbox")) return;
+  $("factb").insertAdjacentHTML("beforebegin", `<div class="factbox" id="factbox">
+      <span class="fx-em">${F.em}</span>
+      <div class="fx-tx">
+        <b>${F.t}</b>
+        ${F.d.split("\n").map(l => l ? `<p>${l}</p>` : "").join("")}
+        <span class="fx-src">לא בחומר למבחן · המקור:
+          <a href="${F.url}" target="_blank" rel="noopener">${F.src}</a></span>
+      </div></div>`);
+  $("factb").hidden = true;
 }
 
 function renderExam(){
@@ -1897,11 +1976,22 @@ function renderQ(){
   $("pscore").textContent = state.answers.length ? `${right} נכונות` : "";
   paint(q);
   /* בסבב בונוס התקריב יושב מאחורי השאלות לכל אורך הסבב */
-  const oldArt = $("quiz").querySelector(".qart");
-  if (oldArt) oldArt.remove();
-  if (state.bonus && ROUNDS[state.round])
+  $("quiz").querySelectorAll(".qart,.factbtn,.factbox").forEach(e => e.remove());
+  /* הרקע הוא של החלק בגוף שלומדים עכשיו — אזור בשלד או תקריב בונוס.
+     ״כשמגיעים לאיזור של הברך הגיוני שיופיעו איורים של ברכיים ומפרקים.״ */
+  const src = state.bonus ? (ROUNDS[state.round] || {}).art
+            : state.mode === "region" ? (REGIONS[state.region] || {}).art : null;
+  if (src){
     $("quiz").insertAdjacentHTML("afterbegin",
-      `<div class="qart" style="background-image:url(art/${ROUNDS[state.round].art})"></div>`);
+      `<div class="qart" style="background-image:url(art/${src})"></div>`);
+    /* הכפתור יושב אחרי השאלה, לא לפניה — קודם לומדים, ואז מגלים */
+    if (FACTS[src]){
+      $("quiz").insertAdjacentHTML("beforeend",
+        `<button class="factbtn" id="factb">💡 משהו שאולי לא ידעת על ${
+          (state.bonus ? ROUNDS[state.round] : REGIONS[state.region]).nm}</button>`);
+      $("factb").onclick = () => showFact(src);
+    }
+  }
 
   /* נכנסים לאזור חדש בגוף — קודם קורה משהו, ורק אז נשאלת השאלה */
   if (state.mode === "region" && state.i === 0 && !state.exam){
