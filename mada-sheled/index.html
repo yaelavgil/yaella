@@ -3506,7 +3506,11 @@ function showTab(t){
       fails = 0;
       const now = safeGet("sum");
       if (!now || now.at === stamp) dirty = false;   /* משהו התקדם בינתיים? לשלוח שוב */
-    }catch(e){ fails++; }
+    }catch(e){
+      fails++;
+      /* כישלון סנכרון לא נבלע בשקט: הקוד נראה בקונסולה (permission-denied = הכלל לא פורסם) */
+      console.warn("mada-sheled sync failed:", (e && e.code) || e, "· attempt", fails);
+    }
     busy = false;
     if (dirty) timer = setTimeout(flush, fails ? Math.min(60000, 2000 * 2 ** Math.min(fails, 5)) : 800);
   }
