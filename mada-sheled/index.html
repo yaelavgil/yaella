@@ -2138,6 +2138,13 @@ function renderQ(){
     }
   }
 
+  if (state.mode === "wrong"){
+    const n = wrongOpen();
+    $("qcard").insertAdjacentHTML("afterbegin",
+      `<div class="fb hint" style="margin:0 0 12px"><b>קודם מתקנים ${n} ${n === 1 ? "שאלה" : "שאלות"}${
+        STAGES.every(stDone) ? ", ואז הגלגל שלך" : ""}.</b></div>`);
+  }
+
   /* נכנסים לאזור חדש בגוף — קודם קורה משהו, ורק אז נשאלת השאלה */
   if (state.mode === "region" && state.i === 0 && !state.exam){
     const R = REGIONS[state.region];
@@ -2267,9 +2274,28 @@ function noteWrong(correct){
   if (state.bonus) return;     /* ״לתרגל שוב מה שטעיתי״ רץ על הבנק הראשי בלבד */
   const id = state.list[state.i];
   let w = safeGet("wrong")||[];
+  const hadOpen = w.length > 0;
   if (correct) w = w.filter(x => x !== id);
   else if (!w.includes(id)) w.push(id);
   safeSet("wrong", w);
+
+  /* 🔴 יעל, 20.12: ״תפתח לו את הגלגל ברגע שהוא עונה נכון על השאלות
+     שטעה בהן.״ הפעם הראשונה שהרשימה מתרוקנת בתיקון של הילד מזכה
+     בסיבוב — אם הגלגל לא היה נפתח בלעדיו. פעם אחת בלבד (fixspin),
+     כדי שטעות מכוונת לא תהפוך לדרך להרוויח סיבובים. הכלל עצמו לא
+     משתנה: זו הטבה על התיקון, לא עקיפה שלו. התוצאה בגלגל נשארת אקראית. */
+  if (correct && hadOpen && w.length === 0 && !safeGet("fixspin")){
+    safeSet("fixspin", true);
+    if (spinsLeft() === 0){
+      safeSet("gift", (safeGet("gift")||0) + 1);
+      state.fixedNow = true;
+      toast("🎡 תיקנת הכול — נפתח לך סיבוב בגלגל!");
+    }
+  }
+  if (correct && w.length === 0 && hadOpen){
+    state.fixedNow = state.fixedNow || spinsLeft() > 0;
+    try{ drawJourney(); }catch(e){}   /* שהפס האדום ייעלם ברגע שהכול תוקן */
+  }
 }
 
 function check(q){
@@ -2343,8 +2369,7 @@ function check(q){
   state.answers.push(correct && state.tries===0);
   sawQ(state.list[state.i]);
   if (correct) addCorrect();
-  if(!correct){ const w=safeGet("wrong")||[]; const id=state.list[state.i]; if(!w.includes(id)) w.push(id); safeSet("wrong",w); }
-  else { const w=(safeGet("wrong")||[]).filter(x=>x!==state.list[state.i]); safeSet("wrong",w); }
+  noteWrong(correct);   /* מקום אחד שמנהל את רשימת הטעויות (וגם את סיבוב התיקון) */
 
   $("qcard").insertAdjacentHTML("beforeend",
     `<div class="fb ${correct?"good":"bad"}"><b>${correct?(state.tries?"נכון, אחרי הרמז.":"נכון!"):"לא נכון."}</b> ${q.why}</div>`);
@@ -3461,7 +3486,12 @@ function showTab(t){
   else if (t === "mock"){ $("exam").hidden = false; renderExam(); $("back").hidden = false; }
   else if (t === "study"){ $("study").hidden = false; $("back").hidden = false; renderStudy(); $("bartitle").textContent = "סיכום החומר · עמ׳ 22–27"; }
   else if (t === "game"){ $("game").hidden = false; $("back").hidden = false; renderGameHome(); }
-  else if (t === "prize"){ $("prize").hidden = false; $("back").hidden = false; renderPrize(); }
+  else if (t === "prize"){
+    /* 🔴 יעל, 20.12: ״אם הוא לא ניגש אליהן לבד, זה מכריח אותו לפתור אותן
+       כשהוא לוחץ על הגלגל.״ במקום מסך נעילה — ישר לתיקון. */
+    if (wrongOpen() > 0 && STAGES.every(stDone)){ showTab("practice"); start("wrong"); return; }
+    $("prize").hidden = false; $("back").hidden = false; renderPrize();
+  }
   else if (t === "bonus"){ $("bonus").hidden = false; $("back").hidden = false; renderBonus(); }
   else if (t === "ready"){ $("ready").hidden = false; $("back").hidden = false; renderReady(); }
   else if (t === "master"){ $("master").hidden = false; $("back").hidden = false; renderMaster(); }
