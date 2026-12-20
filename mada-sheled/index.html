@@ -415,6 +415,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   background:color-mix(in srgb,var(--bad) 9%,var(--surface));border:1.5px solid var(--bad)}
 .jnote[hidden]{display:none}
 .kq b{font-weight:700}
+.wincardimg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 14px;border-radius:18px;
+  box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.weimg{width:30px;height:30px;object-fit:contain;vertical-align:middle}
+.wfallback{display:contents}
 .kq{padding:7px 12px 9px 12px;background:color-mix(in srgb,var(--bad) 7%,var(--surface));
   font-size:13px;line-height:1.5;border-top:1px dashed var(--line)}
 
@@ -1155,15 +1159,13 @@ const QUEST = {
      אחר כך: סיבוב נוסף על כל perCorrect תשובות נכונות בתרגול. */
   perCorrect : 10,
   prizes  : [
-    "🍿 חטיף לבחירתך",
-    "📱 עוד 30 דקות מסך",
-    "🃏 משחק קלפים עם אמא או אבא",
-    "🍦 גלידה",
     "🚌 נסיעה באוטובוס עם אמא",
-    "🔬 ניסוי מדעי בבית עם אמא או אבא",
-    "🎬 עוד פרק בערב",
-    "🏓 פינג פונג עם אמא או אבא",
-    "🌙 חצי שעה יותר מאוחר לישון, בסופ׳ש"
+    "🚲 טיול אופניים בשבת",
+    "🎲 משחק משפחתי לבחירתך",
+    "🍿 סרט עם פופקורן",
+    "📺 מותר לך לצפות בתוכנית של 21:30 היום!",
+    "🍬 שקית ממתקים בתנובות",
+    "🛒 רכישת סקווישי או נידו לבחירתך אונליין"
   ]
 };
 
@@ -1232,17 +1234,23 @@ function illImage(g){
 /* איור אמיתי לפרס, לפי מילת מפתח בטקסט — כי הרשימה שההורה עורכת היא טקסט חופשי
    בכל מכשיר. הקובץ נטען רק אם נרשם ב-PRIZE_ART_FILES, כדי לא לבקש קבצים שעוד אין.
    כשיגיעו: להוסיף את שם הקובץ ל-PRIZE_ART_FILES, והם יופיעו בגלגל ובחלון הזכייה. */
-const PRIZE_ART_KEYS  = [["גלידה","icecream"],["חטיף","snack"],["מסך","screen"],["קלפים","cards"],
-  ["ניסוי","experiment"],["פרק","episode"],["פינג","pingpong"],["לישון","sleep"],["אוטובוס","bus"]];
-const PRIZE_ART_FILES = [];     /* למשל: ["icecream.png","bus.png"] — art/prizes/ */
+const PRIZE_ART_KEYS  = [["אוטובוס","bus"],["אופניים","bike"],["משחק משפחתי","boardgame"],
+  ["פופקורן","popcorn"],["21:30","bedtime"],["ממתקים","candy"],["סקווישי","squishy"],["נידו","squishy"]];
+/* art/prizes/icon-<key>.png (סמל שקוף לפרוסה) ו-card-<key>.jpg (כרטיס עם הטקסט מצויר בו) */
+const PRIZE_ART_FILES = ["bus","bike","boardgame","popcorn","bedtime","candy","squishy"];
 const prizeArtCache = {};
-function prizeArt(pz){
+function prizeKey(pz){
   const hit = PRIZE_ART_KEYS.find(([w]) => String(pz).includes(w));
-  const f = hit && PRIZE_ART_FILES.find(x => x.replace(/\.\w+$/, "") === hit[1]);
-  if (!f) return null;
+  return hit && PRIZE_ART_FILES.includes(hit[1]) ? hit[1] : null;
+}
+function prizeImg(pz, kind){           /* kind: "icon" | "card" */
+  const k = prizeKey(pz); if (!k) return null;
+  const f = kind === "card" ? `card-${k}.jpg` : `icon-${k}.png`;
   if (!prizeArtCache[f]){ const im = new Image(); im.src = "art/prizes/" + f; prizeArtCache[f] = im; }
   return prizeArtCache[f];
 }
+const prizeArt = pz => prizeImg(pz, "icon");
+const imgOK = im => im && im.complete && im.naturalWidth > 0;
 const emOf = s => (String(s).match(EMRE) || [,"🎁"])[1];
 const txOf = s => String(s).replace(EMRE, "").trim() || String(s);
 /* 🚌 20.12: הפרס "נסיעה באוטובוס עם אמא" נוסף לגלגל. מי שכבר ערך את הרשימה
@@ -1257,6 +1265,17 @@ const txOf = s => String(s).replace(EMRE, "").trim() || String(s);
   }catch(e){}
 })();
 const prizeList = () => { const p = safeGet("prizes"); return (Array.isArray(p) && p.length >= 2) ? p : QUEST.prizes; };
+/* 🎯 20.12, יעל: הסיבוב הפתוח הבא של גור ייפול על ״נסיעה באוטובוס עם אמא״.
+   נזרע פעם אחת בלבד, ורק אם ההורה עוד לא קבע משהו; נראה ומשתנה בכלים להורים. */
+(function(){
+  try{
+    if (safeGet("npseed")) return;
+    safeSet("npseed", true);
+    if (safeGet("nextprize")) return;
+    const b = prizeList().find(x => String(x).includes("אוטובוס"));
+    if (b) safeSet("nextprize", b);
+  }catch(e){}
+})();
 
 /* ============================================================
    השלבים — נתונים, לא קוד.
@@ -3102,6 +3121,7 @@ function renderPrize(){
 
   /* פתוח — הגלגל */
   const prizes = prizeList(), n = prizes.length;
+  prizes.forEach(p => { prizeImg(p, "card"); });   /* שהכרטיס יופיע מיד אחרי הסיבוב */
   $("prize").innerHTML = `
     <section class="wstage">
       <p class="whead">🎡 הרווחת ${spinsLeft() > 1 ? spinsLeft()+" סיבובים!" : "סיבוב!"}</p>
@@ -3233,10 +3253,21 @@ function renderPrize(){
     ov.innerHTML = `<canvas class="winconf" aria-hidden="true"></canvas>
       <div class="wincard">
         <p class="wtitle">זכית!</p>
-        <div class="wemoji">${emOf(pz)}</div>
-        <p class="wtext">${txOf(pz)}</p>
+        <div class="wfallback"><div class="wemoji">${emOf(pz)}</div>
+          <p class="wtext">${txOf(pz)}</p></div>
         <button class="btn wclose" id="wclose">סגירה</button>
       </div>`;
+    /* הכרטיס כבר מכיל את הטקסט מצויר בתוכו, לכן לא מכפילים כותרת מתחתיו;
+       הטקסט נשמר ב-alt ובחלק ״במה זכית״. חסר או לא נטען — נשארים עם הגיבוי. */
+    const cardIm = prizeImg(pz, "card");
+    if (cardIm){
+      const show = () => {
+        const fb = ov.querySelector(".wfallback"); if (!fb || !imgOK(cardIm)) return;
+        const im = new Image(); im.src = cardIm.src; im.alt = txOf(pz); im.className = "wincardimg";
+        fb.replaceWith(im);
+      };
+      if (cardIm.complete) show(); else cardIm.addEventListener("load", show, {once:true});
+    }
     document.body.appendChild(ov);
     const card = ov.querySelector(".wincard"), r = cv.getBoundingClientRect();
     const sx = r.left + r.width/2, sy = r.top + r.height*0.18;
@@ -3313,7 +3344,8 @@ function wonHTML(wins){
     ${wins.map(w => {
       const d = new Date(w.at);
       const dd = isNaN(d) ? "" : `${d.getDate()}.${d.getMonth()+1}`;
-      return `<div class="wonitem"><span class="we">${emOf(w.p)}</span>
+      const ic = prizeArt(w.p), icon = imgOK(ic) ? `<img class="weimg" src="${ic.src}" alt="">` : emOf(w.p);
+      return `<div class="wonitem"><span class="we">${icon}</span>
         <span class="wn">${txOf(w.p)}</span><span class="wd">${dd}</span></div>`;
     }).join("")}
     <p class="note" style="margin-top:14px;text-align:start">תראה את זה לאמא או לאבא — זה מגיע לך.</p>
@@ -3490,6 +3522,11 @@ function drawSkip(tab){
     $("pskipx").innerHTML = `
       <div class="card" style="margin-top:4px">
         <h3 style="font-size:16px;margin-bottom:10px">⚙️ כלים להורים</h3>
+        ${(() => { const sv = safeGet("prizes");
+          return Array.isArray(sv) && JSON.stringify(sv) !== JSON.stringify(QUEST.prizes)
+            ? `<div class="fb hint" style="margin:0 0 12px"><b>📋 במכשיר הזה שמורה רשימת פרסים ישנה (${sv.length}).</b><br>
+               הרשימה החדשה כוללת איורים. החלפה לא נעשית לבד.
+               <div class="row" style="margin-top:8px"><button class="btn sm" id="newprizes">להחליף לרשימה החדשה</button></div></div>` : ""; })()}
         ${safeGet("nextprize") ? `<div class="fb good" style="margin:0 0 12px"><b>🎯 פרס קבוע ממתין:</b> ${safeGet("nextprize")}<br>הסיבוב הבא בגלגל ינחת עליו. משנים בעריכת הפרסים.</div>` : ""}
         ${knowBox()}
         ${wrongOpen() ? `<div class="row"><button class="btn sm" id="clrwrong">✓ חזרנו על הטעויות יחד — לסגור אותן (${wrongOpen()})</button></div>
@@ -3510,6 +3547,14 @@ function drawSkip(tab){
         <p class="note" style="margin-top:12px;text-align:start">הקוד נזכר עד שסוגרים את הלשונית.</p>
       </div>`;
     $("pskipx").querySelectorAll("[data-skip]").forEach(b => b.onclick = () => skipStage(b.dataset.skip));
+    const np = $("newprizes");
+    if (np) np.onclick = () => {
+      if (!confirm("להחליף את רשימת הפרסים השמורה ברשימה החדשה (7 פרסים עם איורים)?\n\nמה שערכת ידנית ברשימה הישנה יימחק.")) return;
+      safeSet("prizes", null);
+      const cur = safeGet("nextprize");
+      if (cur && !QUEST.prizes.includes(cur)) safeSet("nextprize", null);
+      toast("הרשימה הוחלפה."); showTab("prize");
+    };
     const cw = $("clrwrong");
     if (cw) cw.onclick = () => {
       const n = wrongOpen();
