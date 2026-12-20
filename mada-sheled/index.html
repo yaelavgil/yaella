@@ -1159,6 +1159,7 @@ const QUEST = {
     "📱 עוד 30 דקות מסך",
     "🃏 משחק קלפים עם אמא או אבא",
     "🍦 גלידה",
+    "🚌 נסיעה באוטובוס עם אמא",
     "🔬 ניסוי מדעי בבית עם אמא או אבא",
     "🎬 עוד פרק בערב",
     "🏓 פינג פונג עם אמא או אבא",
@@ -1213,6 +1214,17 @@ const VRATES = [1, 1.5, 2];                 /* מהירויות הצפייה. 5:
 const EMRE = /^(\p{Extended_Pictographic}[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]*)\s*/u;
 const emOf = s => (String(s).match(EMRE) || [,"🎁"])[1];
 const txOf = s => String(s).replace(EMRE, "").trim() || String(s);
+/* 🚌 20.12: הפרס "נסיעה באוטובוס עם אמא" נוסף לגלגל. מי שכבר ערך את הרשימה
+   (נשמרה אצלו prizes) לא מקבל רשימה חדשה במקומה — הפרס מצטרף אליה פעם אחת. */
+(function(){
+  try{
+    const bus = "🚌 נסיעה באוטובוס עם אמא", mine = safeGet("prizes");
+    if (Array.isArray(mine) && mine.length >= 2 && !safeGet("busadd")){
+      if (!mine.includes(bus)) safeSet("prizes", mine.concat(bus));
+      safeSet("busadd", true);
+    }
+  }catch(e){}
+})();
 const prizeList = () => { const p = safeGet("prizes"); return (Array.isArray(p) && p.length >= 2) ? p : QUEST.prizes; };
 
 /* ============================================================
@@ -3227,7 +3239,10 @@ function renderPrize(){
     if (spinning || spinsLeft() === 0) return;
     spinning = true; lastIdx = -1; winIdx = -1;
     label.textContent = "מסתובב…"; $("wspin").disabled = true;
-    const win = Math.floor(Math.random()*n);
+    /* פרס שההורה קבע מראש לסיבוב הבא (יעל, 20.12). נשמר כטקסט ולא כאינדקס,
+       כדי שעריכת הרשימה לא תעביר אותו לפרוסה אחרת. אם אינו ברשימה — אקראי. */
+    const forced = safeGet("nextprize"), fi = forced ? prizes.indexOf(forced) : -1;
+    const win = fi >= 0 ? fi : Math.floor(Math.random()*n);
     const start_ = rot, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const target = -(win*seg + seg/2 + (Math.random()-.5)*seg*.6);
     const total = reduce ? 1 : 5200, t0 = performance.now();
@@ -3238,6 +3253,7 @@ function renderPrize(){
       if (k < 1){ requestAnimationFrame(frame); return; }
       spinning = false;
       const pz = prizes[win];
+      if (safeGet("nextprize")) safeSet("nextprize", null);   /* פעם אחת, ואז חוזר לאקראי */
       safeSet("spins", (safeGet("spins")||0) + 1);
       const w = safeGet("wins")||[];
       w.unshift({p:pz, at:new Date().toISOString()});
@@ -3266,7 +3282,7 @@ function wonHTML(wins){
 
 /* ===================== להורים — עריכת הפרסים ===================== */
 function parentLink(){ return `<button class="parentlink" id="plink">⚙️ להורים — לשנות את הפרסים</button>`; }
-function wireParent(){ const b = $("plink"); if (b) b.onclick = prizeEditor; }
+function wireParent(){ const b = $("plink"); if (b) b.onclick = () => askCode(prizeEditor); }
 
 function prizeEditor(){
   if (wRaf){ cancelAnimationFrame(wRaf); wRaf = 0; }
@@ -3289,6 +3305,15 @@ function prizeEditor(){
           <button class="btn sm" id="pzadd">+ עוד פרס</button>
           <button class="btn sm" id="pzrst">לחזור לרשימה המקורית</button>
         </div>
+        <div class="fb ${safeGet("nextprize") ? "good" : "hint"}" style="margin-top:16px">
+          <b>🎯 הפרס הבא${safeGet("nextprize") ? " — קבוע וממתין" : ""}</b><br>
+          הסיבוב הבא בגלגל ינחת על הפרס שתבחרי. אחריו הגלגל חוזר להיות אקראי.
+          גור לא רואה את זה.
+          <select id="pznext" style="display:block;width:100%;margin-top:8px;padding:10px;font:inherit;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)">
+            <option value="">אקראי (בלי פרס קבוע)</option>
+            ${list.map(x => x.trim()).filter(Boolean).map(x => `<option value="${x.replace(/"/g,"&quot;")}"${safeGet("nextprize") === x ? " selected" : ""}>${x}</option>`).join("")}
+          </select>
+        </div>
         <div class="fb hint" style="margin-top:16px">
           <b>כמה סיבובים?</b> כרגע ${QUEST.spins === 1 ? "סיבוב אחד" : QUEST.spins + " סיבובים"},
           שנפתח רק אחרי שכל ארבעת השלבים הושלמו.
@@ -3308,10 +3333,17 @@ function prizeEditor(){
         list.splice(+b.dataset.d,1); paint(); });
     $("pzadd").onclick = () => { list.push("🎁 פרס חדש"); paint(); };
     $("pzrst").onclick = () => { list.length = 0; QUEST.prizes.forEach(p => list.push(p)); paint(); };
+    $("pznext").onchange = e => {
+      safeSet("nextprize", e.target.value || null);
+      toast(e.target.value ? "הפרס הבא נקבע." : "הגלגל חוזר להיות אקראי.");
+      paint();
+    };
     $("pzsave").onclick = () => {
       const clean = list.map(s => s.trim()).filter(Boolean);
       if (clean.length < 2){ toast("צריך לפחות שני פרסים בגלגל."); return; }
-      safeSet("prizes", clean); toast("נשמר. הגלגל מעודכן."); renderPrize();
+      safeSet("prizes", clean);
+      if (safeGet("nextprize") && !clean.includes(safeGet("nextprize"))) safeSet("nextprize", null);
+      toast("נשמר. הגלגל מעודכן."); renderPrize();
     };
     $("pzback").onclick = renderPrize;
     const m = $("pzmore");
@@ -3418,6 +3450,7 @@ function drawSkip(tab){
     $("pskipx").innerHTML = `
       <div class="card" style="margin-top:4px">
         <h3 style="font-size:16px;margin-bottom:10px">⚙️ כלים להורים</h3>
+        ${safeGet("nextprize") ? `<div class="fb good" style="margin:0 0 12px"><b>🎯 פרס קבוע ממתין:</b> ${safeGet("nextprize")}<br>הסיבוב הבא בגלגל ינחת עליו. משנים בעריכת הפרסים.</div>` : ""}
         ${knowBox()}
         ${wrongOpen() ? `<div class="row"><button class="btn sm" id="clrwrong">✓ חזרנו על הטעויות יחד — לסגור אותן (${wrongOpen()})</button></div>
           <p class="note" style="margin:6px 0 0;text-align:start">ברירת המחדל לילד נשארת: לענות נכון על כל טעות. זה רק למי שיושב איתו.</p>` : ""}
