@@ -410,6 +410,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .kw.bad .kmk{color:var(--bad)}
 .kw.bad{background:color-mix(in srgb,var(--bad) 7%,var(--surface))}
 .kw.none{opacity:.6}
+.jnote{display:block;width:100%;margin:8px 0 0;padding:8px 12px;border-radius:12px;font:inherit;
+  font-size:13px;font-weight:600;text-align:center;cursor:pointer;color:var(--ink);
+  background:color-mix(in srgb,var(--bad) 9%,var(--surface));border:1.5px solid var(--bad)}
+.jnote[hidden]{display:none}
+.kq b{font-weight:700}
 .kq{padding:7px 12px 9px 12px;background:color-mix(in srgb,var(--bad) 7%,var(--surface));
   font-size:13px;line-height:1.5;border-top:1px dashed var(--line)}
 
@@ -1304,7 +1309,7 @@ const curPhase = () => PHASES.find(p => !phDone(p)) || PHASES[PHASES.length - 1]
 const phasesDone  = () => PHASES.filter(phDone).length;
 const corrCount   = () => safeGet("corr") || 0;
 const bonusSpins  = () => (allDone() ? Math.floor(corrCount() / QUEST.perCorrect) : 0);
-const spinsEarned = () => phasesDone() + roundsDone() + bonusSpins();
+const spinsEarned = () => phasesDone() + roundsDone() + bonusSpins() + (safeGet("gift")||0);
 const spinsLeft   = () => Math.max(0, spinsEarned() - (safeGet("spins")||0));
 const toNextSpin  = () => QUEST.perCorrect - (corrCount() % QUEST.perCorrect);
 
@@ -1403,6 +1408,21 @@ function drawJourney(){
   });
 
   $("jrny").innerHTML = html;
+
+  /* 🔴 יעל, 20.12: ״🔒 מוזר, זה אמור להיפתח לפי הסדר״. שלב נעול שהחומר שלו
+     כבר נעשה חייב להסביר למה, ולא להראות ✓ ו-🔒 יחד. */
+  let jn = $("jnote");
+  if (!jn){
+    jn = document.createElement("button"); jn.id = "jnote"; jn.className = "jnote";
+    $("jrny").insertAdjacentElement("afterend", jn);
+  }
+  const wO = wrongOpen();
+  const held = wO && (PHASES.some(p => phFull(p) && !phDone(p)) || STAGES.every(stDone));
+  jn.hidden = !held;
+  if (held){
+    jn.textContent = `🔒 ממתין לתיקון ${wO} ${wO === 1 ? "שאלה" : "שאלות"} — ואז הכול נפתח. לחיצה ← לתקן`;
+    jn.onclick = () => { showTab("practice"); start("wrong"); };
+  }
   $("jrny").querySelectorAll("[data-go]").forEach(b => b.onclick = () => showTab(b.dataset.go));
 }
 
@@ -3253,7 +3273,7 @@ function prizeEditor(){
           <button class="btn pri" id="pzsave">לשמור</button>
           <button class="btn" id="pzback">חזרה</button>
         </div>
-        ${(safeGet("spins")||0) > 0 ? `<div class="row"><button class="btn sm" id="pzmore">🎡 לתת לו עוד סיבוב</button></div>` : ""}
+        <div class="row"><button class="btn sm" id="pzmore">🎡 לתת לו עוד סיבוב</button></div>
       </div>`;
 
     $("pzl").querySelectorAll("input").forEach(inp =>
@@ -3270,7 +3290,7 @@ function prizeEditor(){
     };
     $("pzback").onclick = renderPrize;
     const m = $("pzmore");
-    if (m) m.onclick = () => { safeSet("spins", Math.max(0,(safeGet("spins")||0)-1)); bump();
+    if (m) m.onclick = () => { safeSet("gift", (safeGet("gift")||0) + 1); bump();
       toast("נוסף לו עוד סיבוב."); renderPrize(); };
   };
   paint();
@@ -3318,6 +3338,17 @@ let CURTAB = "video";
 /* 🔴 18.12, יעל: ״הוא קיבל פרס וטוען שסיים ללמוד, אבל לא ידע
    לענות מה זה עצמות שטוחות.״ שלבים שהושלמו לא אומרים מה הוא יודע.
    זה מה שאומר: כמה שאלות ענה בכל נושא, ובמה הוא עדיין טועה. */
+function ansText(q){
+  try{
+    if (q.type === "mc")    return q.opts[q.a];
+    if (q.type === "tf")    return q.a ? "נכון" : "לא נכון";
+    if (q.type === "multi") return q.a.map(i => q.opts[i]).join(" · ");
+    if (q.type === "match") return q.pairs.map(x => x[0] + " ← " + x[1]).join(" · ");
+    if (q.type === "order") return q.items.map((x,i) => (i+1) + ". " + x).join(" · ");
+    if (q.type === "open")  return String(q.model || "").split("\n")[0];
+  }catch(e){}
+  return "";
+}
 function knowBox(){
   const seen = safeGet("qseen") || [], wrong = safeGet("wrong") || [];
   const per = {};
@@ -3333,7 +3364,7 @@ function knowBox(){
     const note  = v.at === 0 ? "עוד לא נשאל" : v.bad ? `${v.bad} עדיין לא נכון` : v.at < v.n ? "באמצע" : "יודע";
     /* השאלות עצמן — כדי שאפשר לשבת איתו על בדיוק מה שנשאר */
     const open = BANK.map((q,i)=>i).filter(i => BANK[i].t === t && wrong.includes(i))
-      .map(i => `<div class="kq">✗ ${BANK[i].q}</div>`).join("");
+      .map(i => `<div class="kq">✗ ${BANK[i].q}<br><b>התשובה הנכונה:</b> ${ansText(BANK[i])}</div>`).join("");
     return `<div class="kw ${state}"><span class="kmk">${mark}</span>
       <span class="knm">${t}</span>
       <span class="kat">${v.at}/${v.n}</span>
@@ -3363,6 +3394,9 @@ function drawSkip(tab){
       <div class="card" style="margin-top:4px">
         <h3 style="font-size:16px;margin-bottom:10px">⚙️ כלים להורים</h3>
         ${knowBox()}
+        ${wrongOpen() ? `<div class="row"><button class="btn sm" id="clrwrong">✓ חזרנו על הטעויות יחד — לסגור אותן (${wrongOpen()})</button></div>
+          <p class="note" style="margin:6px 0 0;text-align:start">ברירת המחדל לילד נשארת: לענות נכון על כל טעות. זה רק למי שיושב איתו.</p>` : ""}
+        <div class="row"><button class="btn sm" id="givespin">🎡 לתת לו עוד סיבוב</button></div>
         <h4 style="font-family:var(--f-display);font-size:14px;margin:18px 0 8px">איפה הוא בשלבים</h4>
         <div class="lockneed" style="margin-top:0">${STAGES.map(s => `
           <div class="lneed${stDone(s)?" ok":""}">
@@ -3378,6 +3412,18 @@ function drawSkip(tab){
         <p class="note" style="margin-top:12px;text-align:start">הקוד נזכר עד שסוגרים את הלשונית.</p>
       </div>`;
     $("pskipx").querySelectorAll("[data-skip]").forEach(b => b.onclick = () => skipStage(b.dataset.skip));
+    const cw = $("clrwrong");
+    if (cw) cw.onclick = () => {
+      const n = wrongOpen();
+      /* כותב, ולכן אישור מפורש במסך. נשמר גם תיעוד של מה נסגר ומתי. */
+      if (!confirm(`לסגור ${n} ${n === 1 ? "טעות פתוחה" : "טעויות פתוחות"}?\n\nזה אומר שחזרתם עליהן יחד.\nהגלגל והתקריבים ייפתחו לו.`)) return;
+      const log = safeGet("wclr") || [];
+      log.push({at:Date.now(), ids:(safeGet("wrong")||[]).slice()});
+      safeSet("wclr", log); safeSet("wrong", []); bump();
+      toast("הטעויות נסגרו."); showTab("map");
+    };
+    const gs = $("givespin");
+    if (gs) gs.onclick = () => { safeSet("gift", (safeGet("gift")||0) + 1); bump(); toast("נוסף לו עוד סיבוב."); showTab(spinsLeft() > 0 ? "prize" : "map"); };
     $("skipall").onclick = () => { STAGES.forEach(s => markStage(s.id)); bump(); showTab("prize"); toast("כל השלבים סומנו."); };
     $("rstall").onclick = resetAll;
   });
