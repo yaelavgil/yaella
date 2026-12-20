@@ -1212,6 +1212,37 @@ const regionOpen = r => r === 0 || regionDone(r-1) || (safeGet("qseen")||[]).len
 const STUDY_SECS = 8;                       /* כמה מקטעים יש בסיכום */
 const VRATES = [1, 1.5, 2];                 /* מהירויות הצפייה. 5:35 הופך ל-3:43 ול-2:48 */
 const EMRE = /^(\p{Extended_Pictographic}[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]*)\s*/u;
+/* ---------- איורים לגלגל ----------
+   🔴 20.12: בנייד של גור הגלגל הוצג בלי שום איור, רק צבעים (גם העצם במרכז
+   נעלמה). אימוג׳י שמצוייר בקנבס עם fillStyle של גרדיאנט לא מוצג ב-Safari של
+   iOS. האנגלית לא תלויה בזה: היא מציירת תמונות OpenMoji, ואימוג׳י רק כגיבוי.
+   אותו דבר כאן: קודם איור של ההורה אם יש, אחר כך OpenMoji, ורק בסוף אימוג׳י —
+   ובצבע אחיד, לא גרדיאנט.
+   OpenMoji (CC BY-SA 4.0, hfg-gmuend/openmoji), מוגש מ-jsDelivr בגרסה קבועה. */
+const ILL_BASE = "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@15.0.0/color/svg/";
+const illName = g => [...g].map(c => c.codePointAt(0)).filter(c => c !== 0xFE0F)
+  .map(c => c.toString(16).toUpperCase().padStart(4, "0")).join("-");
+const illCache = {};
+function illImage(g){
+  if (!/\p{Extended_Pictographic}/u.test(g)) return null;
+  const u = ILL_BASE + illName(g) + ".svg";
+  if (!illCache[u]){ const im = new Image(); im.crossOrigin = "anonymous"; im.src = u; illCache[u] = im; }
+  return illCache[u];
+}
+/* איור אמיתי לפרס, לפי מילת מפתח בטקסט — כי הרשימה שההורה עורכת היא טקסט חופשי
+   בכל מכשיר. הקובץ נטען רק אם נרשם ב-PRIZE_ART_FILES, כדי לא לבקש קבצים שעוד אין.
+   כשיגיעו: להוסיף את שם הקובץ ל-PRIZE_ART_FILES, והם יופיעו בגלגל ובחלון הזכייה. */
+const PRIZE_ART_KEYS  = [["גלידה","icecream"],["חטיף","snack"],["מסך","screen"],["קלפים","cards"],
+  ["ניסוי","experiment"],["פרק","episode"],["פינג","pingpong"],["לישון","sleep"],["אוטובוס","bus"]];
+const PRIZE_ART_FILES = [];     /* למשל: ["icecream.png","bus.png"] — art/prizes/ */
+const prizeArtCache = {};
+function prizeArt(pz){
+  const hit = PRIZE_ART_KEYS.find(([w]) => String(pz).includes(w));
+  const f = hit && PRIZE_ART_FILES.find(x => x.replace(/\.\w+$/, "") === hit[1]);
+  if (!f) return null;
+  if (!prizeArtCache[f]){ const im = new Image(); im.src = "art/prizes/" + f; prizeArtCache[f] = im; }
+  return prizeArtCache[f];
+}
 const emOf = s => (String(s).match(EMRE) || [,"🎁"])[1];
 const txOf = s => String(s).replace(EMRE, "").trim() || String(s);
 /* 🚌 20.12: הפרס "נסיעה באוטובוס עם אמא" נוסף לגלגל. מי שכבר ערך את הרשימה
@@ -3111,10 +3142,15 @@ function renderPrize(){
       ctx.lineWidth = Math.max(2,size*.008); ctx.strokeStyle = "#fff"; ctx.stroke();
       const mid = a0 + seg/2, er = R*.66;
       const fs = Math.min(R*.3, (2*Math.PI*er/n)*.62);
-      ctx.font = `${Math.round(fs)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const ex = C + Math.cos(mid)*er, ey = C + Math.sin(mid)*er;
+      const im = prizeArt(prizes[k]) || illImage(emOf(prizes[k])), ok = im && im.complete && im.naturalWidth;
       ctx.shadowColor = "rgba(0,0,0,.18)"; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2;
-      ctx.fillText(emOf(prizes[k]), C + Math.cos(mid)*er, C + Math.sin(mid)*er);
+      if (ok){ const d = fs*1.25; ctx.drawImage(im, ex - d/2, ey - d/2, d, d); }
+      else {   /* גיבוי: אימוג׳י, בצבע אחיד — גרדיאנט מעלים אותו ב-iOS */
+        ctx.font = `${Math.max(10, Math.round(fs))}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#2b2233";
+        ctx.fillText(emOf(prizes[k]), ex, ey);
+      }
       ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     }
 
@@ -3148,9 +3184,13 @@ function renderPrize(){
     hub.addColorStop(0,"#FBF2DC"); hub.addColorStop(1,"#CDA75E");
     ctx.beginPath(); ctx.arc(C,C,hr,0,Math.PI*2); ctx.fillStyle = hub; ctx.fill();
     ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.stroke();
-    ctx.font = `${Math.round(hr*1.05)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("🦴", C, C+1);
+    const bone = illImage("🦴");
+    if (bone && bone.complete && bone.naturalWidth){ const bd = hr*1.4; ctx.drawImage(bone, C - bd/2, C - bd/2, bd, bd); }
+    else {
+      ctx.font = `${Math.round(hr*1.05)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#2b2233";
+      ctx.fillText("🦴", C, C+1);
+    }
 
     ctx.save(); ctx.translate(C, size*.035); ctx.rotate(tilt);
     const pw = size*.065, ph = size*.11;
