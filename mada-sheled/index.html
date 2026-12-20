@@ -410,6 +410,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .kw.bad .kmk{color:var(--bad)}
 .kw.bad{background:color-mix(in srgb,var(--bad) 7%,var(--surface))}
 .kw.none{opacity:.6}
+.kq{padding:7px 12px 9px 12px;background:color-mix(in srgb,var(--bad) 7%,var(--surface));
+  font-size:13px;line-height:1.5;border-top:1px dashed var(--line)}
 
 /* ---------- the extra fact behind the picture ---------- */
 .factbtn{display:block;margin:4px auto 14px;padding:8px 15px;border-radius:999px;
@@ -3329,10 +3331,13 @@ function knowBox(){
     const state = v.at === 0 ? "none" : v.bad ? "bad" : v.at < v.n ? "part" : "ok";
     const mark  = {none:"·", bad:"✗", part:"◔", ok:"✓"}[state];
     const note  = v.at === 0 ? "עוד לא נשאל" : v.bad ? `${v.bad} עדיין לא נכון` : v.at < v.n ? "באמצע" : "יודע";
+    /* השאלות עצמן — כדי שאפשר לשבת איתו על בדיוק מה שנשאר */
+    const open = BANK.map((q,i)=>i).filter(i => BANK[i].t === t && wrong.includes(i))
+      .map(i => `<div class="kq">✗ ${BANK[i].q}</div>`).join("");
     return `<div class="kw ${state}"><span class="kmk">${mark}</span>
       <span class="knm">${t}</span>
       <span class="kat">${v.at}/${v.n}</span>
-      <span class="knote">${note}</span></div>`;
+      <span class="knote">${note}</span></div>${open}`;
   }).join("");
   const tot = seen.filter(i => i < BANK.length).length;
   return `<div class="fb ${tot ? "hint" : "bad"}" style="margin:0 0 12px">
