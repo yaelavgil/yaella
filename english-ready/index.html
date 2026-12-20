@@ -740,6 +740,10 @@ body.pdash #pbar .pbrow{padding:12px 18px}
 .kdbars{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .kdbars li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
 .kdbars li:last-child{border-bottom:0}
+.kwbad{color:var(--bad,#b3261e)}
+.kdbars.kwlist li.kwq{display:block}
+.kdbars.kwlist li.kwq b{display:block;margin-top:2px;font-weight:600;font-size:13px;color:var(--muted,#6b625a)}
+.kdbars.kwlist li.kwq b::before{content:'התשובה הנכונה: ';font-weight:700}
 .kdok{color:var(--good)}.kdno{color:#B3261E}
 .kddays{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;direction:ltr}
 .kddays span{aspect-ratio:1;border-radius:8px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted)}
@@ -2731,7 +2735,7 @@ function kidSubjects(k) {
   const S = k.subjects || {};
   Object.keys(S).forEach(key => { const s = S[key]; if (!s || !s.sum) return;
     out.push({ id: key, em: s.em || '📘', title: s.title || key, sub: s.sub || '', url: s.url || '',
-      exam: s.exam || null, examLabel: s.examLabel || 'מבחן', at: s.at || 0, sum: s.sum,
+      exam: s.exam || null, examLabel: s.examLabel || 'מבחן', at: s.at || 0, sum: s.sum, wrong: s.wrong || null,
       started: !!(s.at || (s.sum.phases || []).some(x => x.at > 0)) });
   });
   return out.sort((a, b) => { // the nearest exam first, then whatever was practised last
@@ -2751,6 +2755,19 @@ function subjectLine(k, s) { // the one line under the subject's name, closed
   const cur = ph.find(x => !x.done), i = ph.indexOf(cur) + 1;
   return `${cur ? `${cur.em || ''} ${esc(cur.nm || '')}${ph.length > 1 ? ` (${i} מתוך ${ph.length})` : ''}` : esc(s.sum.phase || '')} · ${at} מתוך ${of} משימות`;
 }
+/* A subject may attach `wrong`: a small digest of what is still answered incorrectly
+   (topics with counts, and the open questions with their right answers). Everything in
+   it comes from the teacher's own material, nothing the child typed. */
+function wrongPanel(s) {
+  const w = s.wrong; if (!w || !Array.isArray(w.topics)) return '';
+  const bad = w.topics.filter(t => t.bad), seen = w.topics.reduce((a, t) => a + (t.at || 0), 0), all = w.topics.reduce((a, t) => a + (t.n || 0), 0);
+  const rows = w.topics.map(t => `<li><span>${t.bad ? '✗' : t.at >= t.n ? '✓' : t.at ? '◔' : '·'} ${esc(t.t)}</span><b class="${t.bad ? 'kwbad' : t.at >= t.n ? 'kdok' : ''}">${t.at}/${t.n}${t.bad ? ` · ${t.bad} לתקן` : ''}</b></li>`).join('');
+  const open = (w.open || []).map(o => `<li class="kwq"><span>✗ ${esc(o.q)}</span><b>${esc(o.a)}</b></li>`).join('');
+  return `<h4>🎯 מה הוא יודע</h4>
+    <p class="kdnext">נשאלו ${seen} מתוך ${all} שאלות${bad.length ? ` · ${bad.reduce((a, t) => a + t.bad, 0)} עדיין לא נכון` : ' · אין טעויות פתוחות'}</p>
+    <ul class="kdbars">${rows}</ul>
+    ${open ? `<h4>✗ מה נשאר לתקן</h4><ul class="kdbars kwlist">${open}</ul>${w.more ? `<p class="kdnext">ועוד ${w.more}.</p>` : ''}` : ''}`;
+}
 function subjectDetail(k, s) { // drawn from the snapshot alone, so it fits any subject
   const m = s.sum || {}, ph = m.phases || [], st = m.stages || [], g = GIRL_K(k), nm = esc(k.name);
   const nx = m.next && m.next !== 'prize' ? st.find(x => x.id === m.next) : null;
@@ -2765,6 +2782,7 @@ function subjectDetail(k, s) { // drawn from the snapshot alone, so it fits any 
       <li><span>פרסים ש${g ? 'זכתה' : 'זכה'} בהם</span><b>${m.wins || 0}</b></li>
       <li><span>פעיל לאחרונה</span><b>${s.at ? agoTxt(s.at).replace('פעיל לאחרונה: ', '') : 'עוד לא'}</b></li>
     </ul>
+    ${wrongPanel(s)}
     ${s.url ? `<p class="kdnext kslink"><a href="${esc(s.url)}" target="_blank" rel="noopener">לפתוח את התרגול של ${nm} ↗</a></p>` : ''}`;
 }
 
