@@ -1271,6 +1271,15 @@ const phFull   = p => phStages(p).every(stDone);          /* השלבים עצמ
    טעות אחת בשלב 3 הייתה "פותחת" מחדש את שלב 1 וגור היה רואה את עצמו
    נזרק אחורה. הגדר חוסם רק את השלב שהוא עומד לסיים. */
 function phBank(){
+  /* 🔴 20.12: גור סיים שלבים לפני שהכלל פורסם, ועם הטעויות מהמבדק
+     הם ננעלו מחדש (תרגול ושאלות 🔒). אין מה "לנעול" למפרע על מה
+     שכבר נסגר — בפעם הראשונה שהכלל רץ על מכשיר, כל שלב שכבר מלא
+     נשמר כסגור. הכלל חל מכאן והלאה, על השלב שעדיין לא נסגר. */
+  if (safeGet("phbank") == null){
+    const n0 = PHASES.filter(phFull).length;
+    safeSet("phbank", n0);
+    return n0;
+  }
   const b = safeGet("phbank") || 0;
   if (wrongOpen() !== 0) return b;
   const n = PHASES.filter(phFull).length;
@@ -2706,6 +2715,12 @@ function nextCTA(from){
       <div class="row"><button class="btn pri ncta">🎡 לסובב את הגלגל</button></div>`;
   }
   const nx = STAGES.find(s => !stDone(s) && s.id !== from);
+  const w0 = wrongOpen();
+  if (!nx && w0)   /* כל השלבים נגמרו, אבל נשארו טעויות — זה מה שחוסם, לא הבונוס */
+    return `<div class="fb bad" style="margin-top:20px">
+        <b>נשאר${w0 === 1 ? "ה שאלה אחת" : "ו " + w0 + " שאלות"} שענית לא נכון.</b><br>
+        עונים עליהן נכון — ואז ממשיכים לתקריבים.</div>
+      <div class="row"><button class="btn pri" id="gfix">✗ לתקן ${w0 === 1 ? "אותה" : "אותן"}</button></div>`;
   if (!nx){
     /* השלד נגמר. מכאן הבונוס הוא מה שנשאר. */
     if (masterDone()) return "";
@@ -2715,12 +2730,6 @@ function nextCTA(from){
         ${R.em} ${R.nm} — ${rdAt(r)} מתוך ${rdQs(r).length} שאלות.</div>
       <div class="row"><button class="btn pri" id="gord">${R.em} להמשיך ל${R.nm}</button></div>`;
   }
-  const w0 = wrongOpen();
-  if (!nx && w0)   /* כל השלבים נגמרו, אבל נשארו טעויות — זה מה שחוסם */
-    return `<div class="fb bad" style="margin-top:20px">
-        <b>נשאר${w0 === 1 ? "ה שאלה אחת" : "ו " + w0 + " שאלות"} שענית לא נכון.</b><br>
-        עונים עליהן נכון, והשלב נסגר.</div>
-      <div class="row"><button class="btn pri" id="gfix">✗ לתקן ${w0 === 1 ? "אותה" : "אותן"}</button></div>`;
   return `<div class="fb hint" style="margin-top:20px"><b>מה נשאר בשלב ${phOf(nx.ph).nm}:</b><br>
       ${nx.em} ${nx.name} — ${nx.at()}${nx.pc?"%":""} מתוך ${nx.of()}${nx.pc?"%":""}.
       ${w0 ? `<br>✗ ועוד ${w0} ${w0 === 1 ? "שאלה שענית" : "שאלות שענית"} לא נכון — צריך לתקן לפני סוף השלב.` : ""}</div>
