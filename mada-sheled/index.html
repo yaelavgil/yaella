@@ -1115,6 +1115,14 @@ $("theme").onclick = () => {
 function safeGet(k){ try { return JSON.parse(localStorage.getItem(KEY)||"{}")[k]; } catch(e){ return undefined; } }
 function safeSet(k,v){ try { const o = JSON.parse(localStorage.getItem(KEY)||"{}"); o[k]=v; localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
 
+/* ---- המבחן האחרון לפני המבחן האמיתי (יעל, 22.12) ----
+   מי שנכנס רואה את כל השלבים כנעשו, ורק המבחן האחרון (משימת ההערכה של המשרד)
+   פתוח. הגלגל סגור עד שהוא נפתר, ונפתח לפי הציון. עד LAST_EXAM_UNTIL בלבד —
+   אחרי המבחן האמיתי האפליקציה חוזרת להתנהג כרגיל, והנעילה פוקעת. */
+const LAST_EXAM_UNTIL = Date.parse("2026-12-23T00:00:00+02:00");
+const gateOn = () => Date.now() < LAST_EXAM_UNTIL && !!safeGet("taskgate");
+const gateClosed = () => gateOn() && !safeGet("taskdone");
+
 /* ---- איפוס בקישור: ?reset=1 ----
    ההתקדמות יושבת ב-localStorage של המכשיר שעליו פתחו, ולכן אי אפשר לאפס
    אותה מרחוק. זה הקיצור: פותחים את הכתובת הזו על המכשיר עצמו, וזהו.
@@ -1816,12 +1824,15 @@ function renderMap(){
         ? `<b>🏅 מאסטר בשלד, מפרקים ושרירים.</b><br>כל חמשת התקריבים נסגרו.`
         : `<b>✓ ירדת עד כפות הרגליים — אתה מוכן למבחן.</b><br>סיימת ${roundsDone()} מתוך ${ROUNDS.length} תקריבים.`)
     : `נשארו <b>${left}</b> ${left === 1 ? "שלב" : "שלבים"} עד סוף המסע.<br>בסוף כל שלב מחכה סיבוב בגלגל.`;
-  $("mapnext").innerHTML = (allDone() ? megaPendingHTML() + `<div class="row">
+  $("mapnext").innerHTML = (allDone() && gateClosed() ? `<div class="row">
+      <button class="btn pri" id="mapfin">📄 המבחן האחרון לפני המבחן</button></div>
+      <p class="note" style="text-align:start">הגלגל נפתח אחריו, לפי הציון.</p>`
+    : allDone() ? megaPendingHTML() + `<div class="row">
       <button class="btn pri" id="mapfin">🎓 מבחן הסיכום${finalTries().length ? " (שוב)" : ""}</button>
       <button class="btn${spinsLeft()?"":" pri"}" id="mapbon">${
         masterDone() ? "🏅 למסך המאסטר" : "🔍 לסבבי הבונוס"}</button></div>` : "")
-    + nextCTA(null);
-  const mf = $("mapfin"); if (mf) mf.onclick = renderFinalIntro;
+    + (gateClosed() ? "" : nextCTA(null));
+  const mf = $("mapfin"); if (mf) mf.onclick = safeGet("taskdone") ? renderFinalIntro : () => start("task");
   const mb = $("mapbon");
   if (mb) mb.onclick = () => showTab(masterDone() ? "master" : "bonus");
   wireNext();
@@ -2144,6 +2155,9 @@ function start(mode, topic){
   else if (mode==="task"){          /* כל פריטי משימת ההערכה, לפי סדר הדף, בלי ערבוב */
     list = FQ.map((_,i)=>i).slice(FQ_B + FQ_R);
   }
+  else if (mode==="taskfix"){       /* התיקון: רק מה שעוד לא נכון במשימה */
+    list = (safeGet("taskmiss")||[]).filter(i => i >= FQ_B + FQ_R && i < FQ.length);
+  }
   else if (mode==="bonus"){
     /* כמו אזור: קודם מה שעוד לא נענה, כדי שחזרה לסבב תמשיך ולא תתחיל מחדש */
     const b = rdSeen(), all = rdQs(topic);
@@ -2162,8 +2176,9 @@ function start(mode, topic){
   if(!list.length){ renderHome(); return; }
   const reg = (mode==="region") ? topic : null;
   state = {mode, topic, region:reg, list, i:0, answers:[], sel:null, checked:false, tries:0,
-           exam: mode === "mock" || mode === "final" || mode === "task",
-           final: mode === "final" || mode === "task", task: mode === "task",
+           exam: mode === "mock" || mode === "final" || mode === "task" || mode === "taskfix",
+           final: mode === "final" || mode === "task" || mode === "taskfix",
+           task: mode === "task" || mode === "taskfix", fix: mode === "taskfix",
            bonus: mode === "bonus", round: mode === "bonus" ? topic : null,
            check: mode === "check"};
   hideAll(); $("quiz").hidden=false; $("back").hidden=false;
@@ -2624,7 +2639,7 @@ function renderFinalIntro(){
         ציון נמוך לא נורא — בסוף רואים בדיוק מה לחזור עליו.</p>
       <div class="row"><button class="btn pri" id="fgo">${t.length ? "לתרגל שוב" : "מתחילים"} ←</button></div>
       <div class="row"><button class="btn" id="ftask">📄 כל משימת ההערכה של המשרד (${TQ.length} שאלות)</button></div>
-      <p class="note" style="margin-top:4px;text-align:start">אותן שאלות כמו בדף של המורה, לפי הסדר. סיבוב בגלגל על הסיום הראשון.</p>
+      <p class="note" style="margin-top:4px;text-align:start">אותן שאלות כמו בדף של המורה, לפי הסדר. הגלגל לפי הציון בפעם הראשונה.</p>
       <div class="row"><button class="btn" id="fmap">🗺️ חזרה למפה</button></div>
     </div>`;
   $("ftask").onclick = () => start("task");
@@ -2634,19 +2649,27 @@ function renderFinalIntro(){
 
 function renderFinalResult(){
   $("quiz").hidden = true; $("result").hidden = false; $("back").hidden = false;
-  $("bartitle").textContent = state.task ? "תוצאות משימת ההערכה" : "תוצאות מבחן הסיכום";
+  $("bartitle").textContent = state.fix ? "תוצאות התיקון" : state.task ? "המבחן האחרון — תוצאות" : "תוצאות מבחן הסיכום";
   const total = state.answers.length, score = state.answers.filter(a => a).length;
   const pct = Math.round(score / total * 100);
   let counts = false, got = "";
   if (state.task && !state.scored){
     state.scored = true;
-    const first = !safeGet("taskdone");
-    state.counted = first;
-    if (first){
+    const miss = state.list.filter((qi,k) => !state.answers[k]);
+    if (state.fix){
+      /* תיקון: מה שעדיין שגוי נשאר ברשימה. כשהיא מתרוקנת — סיבוב נוסף, פעם אחת. */
+      safeSet("taskmiss", miss);
+      state.counted = false;
+      if (!miss.length && !safeGet("taskfixed")){ safeSet("taskfixed", 1); safeSet("gift", (safeGet("gift")||0) + 1); state.got = "fix"; state.counted = true; }
+    } else if (!safeGet("taskdone")){
+      /* הפעם הראשונה קובעת: הגלגל לפי הציון, באותם סיפים כמו מבחן הסיכום */
       safeSet("taskdone", {pct, score, total, at: new Date().toISOString()});
-      safeSet("gift", (safeGet("gift")||0) + 1);       /* סיבוב אחד על סיום המשימה, בפעם הראשונה */
-      state.got = "spin";
-    }
+      safeSet("taskmiss", miss);
+      state.counted = true;
+      /* גם הגלגל הרגיל וגם, מעל הסף, סיבוב מגה (שמחכה לאישור הפרסים). לא "או". */
+      if (pct > FINAL_SPIN){ safeSet("fspin", (safeGet("fspin")||0) + 1); state.got = "spin"; }
+      if (pct > FINAL_MEGA){ safeSet("megaE", (safeGet("megaE")||0) + 1); }
+    } else state.counted = false;
     bump();
   }
   if (!state.scored){
@@ -2668,8 +2691,11 @@ function renderFinalResult(){
   const head = pct > FINAL_MEGA ? "כמעט מושלם." : pct > FINAL_SPIN ? "מצוין." : pct >= 80 ? "טוב מאוד." : pct >= 60 ? "בדרך." : "יש מה לחזק, ויש זמן.";
   const reward = state.got === "mega"
     ? `<div class="fb good"><b>🌟 סיבוב מגה!</b><br>${MEGA_APPROVED ? "הוא מחכה בגלגל." : "הפרסים שלו עוד בהכנה, והוא שמור לך."}</div>`
-    : state.got === "spin" ? `<div class="fb good"><b>🎡 ${state.task ? "סיימת את משימת ההערכה — סיבוב בגלגל מחכה לך!" : "סיבוב נוסף בגלגל!"}</b></div>`
-    : state.task ? `<div class="fb hint">זה תרגול חוזר של משימת ההערכה — הסיבוב כבר נתן.</div>`
+    : state.got === "spin" ? `<div class="fb good"><b>🎡 סיבוב בגלגל מחכה לך!</b></div>`
+    : state.got === "fix" ? `<div class="fb good"><b>🎡 תיקנת הכול — סיבוב נוסף בגלגל!</b></div>`
+    : state.fix ? `<div class="fb hint">${(safeGet("taskmiss")||[]).length ? "עוד לא הכול נכון. אפשר לנסות שוב — מתקנים רק את מה שנשאר." : "תיקנת הכול."}</div>`
+    : state.task && state.counted ? `<div class="fb hint">הגלגל נפתח מעל ${FINAL_SPIN}. ${(safeGet("taskmiss")||[]).length ? "אבל אפשר לתקן את הטעויות — ואם תתקן את כולן, מחכה לך סיבוב." : ""}</div>`
+    : state.task ? `<div class="fb hint">זה תרגול חוזר — הציון הראשון כבר קבע את הגלגל.</div>`
     : !state.counted ? `<div class="fb hint">זה תרגול — הפרס נקבע לפי הפעם הראשונה.</div>`
     : `<div class="fb hint">הפרס מתחיל מעל ${FINAL_SPIN}. הפעם לא הגעת, ובכל זאת עשית חזרה מלאה לפני המבחן.</div>`;
   $("result").innerHTML = `
@@ -2682,15 +2708,19 @@ function renderFinalResult(){
           <span class="nm">${t}</span>
           <span class="sc" style="color:var(--${v.ok===v.n?"good":"bad"})">${v.ok}/${v.n}</span></div>`).join("")}</div>
       ${missed.length ? `<div class="fb hint" style="margin-top:20px"><b>כדאי לחזור על ${missed.length === 1 ? "שאלה אחת" : missed.length + " שאלות"}:</b>
-        ${missed.map(q => `<div class="kq">✗ ${q.q}<br><b>התשובה הנכונה:</b> ${ansText(q)}</div>`).join("")}</div>` : ""}
+        ${missed.map(q => state.task && !safeGet("taskfixed")
+          ? `<div class="kq">✗ ${q.q}</div>`          /* לפני התיקון לא מראים תשובות — שיחשוב שוב */
+          : `<div class="kq">✗ ${q.q}<br><b>התשובה הנכונה:</b> ${ansText(q)}</div>`).join("")}</div>` : ""}
       <div class="row">
         ${(state.got) ? `<button class="btn pri" id="fprize">🎡 לגלגל</button>` : ""}
-        <button class="btn" id="fagain">לתרגל שוב</button>
+        ${(state.task && (safeGet("taskmiss")||[]).length) ? `<button class="btn${state.got?"":" pri"}" id="ffix">✏️ לתקן את הטעויות (${(safeGet("taskmiss")||[]).length})</button>` : ""}
+        ${state.task ? "" : `<button class="btn" id="fagain">לתרגל שוב</button>`}
         <button class="btn" id="fhome">🗺️ למפת המסע</button>
       </div>
     </div>`;
   const fp = $("fprize"); if (fp) fp.onclick = () => showTab("prize");
-  $("fagain").onclick = () => start(state.task ? "task" : "final");
+  const fa = $("fagain"); if (fa) fa.onclick = () => start("final");
+  const fx = $("ffix"); if (fx) fx.onclick = () => start("taskfix");
   $("fhome").onclick = () => showTab("map");
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -3018,7 +3048,7 @@ function studyProg(total){
 /* מד הפרס — תמיד גלוי, כדי שהמאמץ והגמול יהיו באותו מסך */
 function spinMeter(){
   const left = spinsLeft();
-  if (left > 0)
+  if (left > 0 && !gateClosed())
     return `<div class="spinmeter"><span class="sm">🎡</span><span class="st">
       <b>יש לך ${left === 1 ? "סיבוב אחד" : left + " סיבובים"} שמחכה בגלגל!</b></span>
       <button class="btn sm ncta" style="flex:none;padding:8px 14px;font-size:14px">לגלגל</button></div>`;
@@ -3047,6 +3077,7 @@ function spinMeter(){
 /* ===================== מה הלאה ===================== */
 /* אותו רכיב בסוף כל שלב: או הגלגל נפתח, או השלב הבא שחסר */
 function nextCTA(from){
+  if (gateClosed()) return "";
   const left = spinsLeft();
   if (left > 0){
     /* איזה שלב זה הגלגל שנפתח עכשיו */
@@ -3314,7 +3345,7 @@ function renderPrize(){
   /* נעול: עדיין לא הושלמו כל השלבים */
   if (!allDone()){
     renderLock($("prize"), "הגלגל עוד נעול", "🎡",
-      `אחרי שכל ארבעת השלבים ירוקים — ${QUEST.spins === 1 ? "סיבוב אחד" : QUEST.spins + " סיבובים"} בגלגל.`,
+      "בסוף כל שלב מחכה סיבוב בגלגל. קודם צריך שכל השלבים יהיו ירוקים.",
       STAGES.map(s => ({ok: stDone(s), em: s.em, t: s.name,
         c: stDone(s) ? "✓" : `${s.at()}${s.pc?"%":""} / ${s.of()}${s.pc?"%":""}`})),
       `<button class="btn pri" id="pnext">להמשיך בשלב הבא</button>`);
@@ -3848,6 +3879,23 @@ function showTab(t){
     return;
   }
 
+  /* הגלגל סגור עד שהמבחן האחרון נפתר (יעל, 22.12) */
+  const needFix = () => safeGet("taskdone") && !safeGet("taskfixed") && (safeGet("taskmiss")||[]).length > 0 && spinsLeft() === 0;
+  if (t === "prize" && gateOn() && (!safeGet("taskdone") || needFix())){
+    const fixing = !!safeGet("taskdone");
+    hideAll(); $("prize").hidden = false; $("back").hidden = false; $("prize").innerHTML = "";
+    renderLock($("prize"), "הגלגל סגור", "🎡",
+      fixing ? "הציון לא הגיע לגלגל. אבל אם תתקן את כל הטעויות — הוא ייפתח."
+             : "הוא נפתח אחרי המבחן האחרון לפני המבחן האמיתי, לפי הציון שתקבל.",
+      fixing ? [{ok:false, em:"✏️", t:"לתקן את הטעויות", c:`${(safeGet("taskmiss")||[]).length}`}]
+             : [{ok:false, em:"📄", t:"המבחן האחרון לפני המבחן", c:`${TQ.length} שאלות`}],
+      `<button class="btn pri" id="totask">${fixing ? "לתקן ←" : "להתחיל את המבחן ←"}</button>`);
+    $("totask").onclick = () => start(fixing ? "taskfix" : "task");
+    drawJourney(); drawSkip("prize");
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+
   hideAll();
   if (t === "video"){ $("video").hidden = false; renderVideo(); }
   else if (t === "map"){ $("map").hidden = false; renderMap(); }
@@ -4012,17 +4060,21 @@ try{
      את מבחן הסיכום, שהוא מה שנשאר. להורה שיודע שהילד כבר עשה הכול במכשיר אחר.
      לא נוגע בטעויות פתוחות: הכלל שלהן נשאר. ?go=... מכוון למסך אחר. */
   const MARK = /[?&]done=1\b/.test(Q);
-  if (MARK){
+  /* כניסה ראשונה במכשיר, בכתובת הרגילה — אותו דבר, בלי פרמטר */
+  const AUTO = !MARK && !WAS_RESET && Date.now() < LAST_EXAM_UNTIL && !safeGet("taskgate") && !safeGet("taskdone");
+  if (MARK || AUTO){
     /* הסימון לא מעניק גלגלים: מה שהוא מוסיף נרשם כבר-סובב. הגלגל מגיע רק
        בסיום משימת ההערכה (יעל, 22.12: "לא רוצה שיהיו לו סיבובים לפני שהוא מסיים"). */
     const before = spinsEarned();
     STAGES.forEach(s => markStage(s.id));
     const added = spinsEarned() - before;
     if (added > 0) safeSet("spins", (safeGet("spins")||0) + added);
-    bump(); toast("✓ הכול סומן כנעשה. נשארה משימת ההערכה.");
+    safeSet("taskgate", 1);              /* הגלגל נעול עד שמסיימים את המבחן האחרון */
+    bump(); toast("✓ הכול סומן כנעשה. נשאר המבחן האחרון.");
   }
   const GO = (Q.match(/[?&]go=(\w+)/) || [])[1] || (MARK ? "task" : "");
   if (MARK || GO) history.replaceState(null, "", location.pathname);
+  if ((MARK || AUTO) && !GO) showTab("map");          /* הצייר מחדש אחרי הסימון */
   if (GO === "task"){ hideAll(); start("task"); }
   else if (GO === "final"){ renderFinalIntro(); drawJourney(); window.scrollTo(0, 0); }
   else if (GO === "mock"){
