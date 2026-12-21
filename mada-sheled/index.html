@@ -2141,6 +2141,9 @@ function start(mode, topic){
     }).filter(i => i != null);
   }
   else if (mode==="final"){ list = finalList(); }
+  else if (mode==="task"){          /* כל פריטי משימת ההערכה, לפי סדר הדף, בלי ערבוב */
+    list = FQ.map((_,i)=>i).slice(FQ_B + FQ_R);
+  }
   else if (mode==="bonus"){
     /* כמו אזור: קודם מה שעוד לא נענה, כדי שחזרה לסבב תמשיך ולא תתחיל מחדש */
     const b = rdSeen(), all = rdQs(topic);
@@ -2159,7 +2162,8 @@ function start(mode, topic){
   if(!list.length){ renderHome(); return; }
   const reg = (mode==="region") ? topic : null;
   state = {mode, topic, region:reg, list, i:0, answers:[], sel:null, checked:false, tries:0,
-           exam: mode === "mock" || mode === "final", final: mode === "final",
+           exam: mode === "mock" || mode === "final" || mode === "task",
+           final: mode === "final" || mode === "task", task: mode === "task",
            bonus: mode === "bonus", round: mode === "bonus" ? topic : null,
            check: mode === "check"};
   hideAll(); $("quiz").hidden=false; $("back").hidden=false;
@@ -2619,18 +2623,22 @@ function renderFinalIntro(){
           : "הפרס נקבע לפי הפעם הראשונה. אחר כך אפשר לתרגל כמה שרוצים."}<br>
         ציון נמוך לא נורא — בסוף רואים בדיוק מה לחזור עליו.</p>
       <div class="row"><button class="btn pri" id="fgo">${t.length ? "לתרגל שוב" : "מתחילים"} ←</button></div>
+      <div class="row"><button class="btn" id="ftask">📄 כל משימת ההערכה של המשרד (${TQ.length} שאלות)</button></div>
+      <p class="note" style="margin-top:4px;text-align:start">אותן שאלות כמו בדף של המורה, לפי הסדר. לא נספר לפרס.</p>
       <div class="row"><button class="btn" id="fmap">🗺️ חזרה למפה</button></div>
     </div>`;
+  $("ftask").onclick = () => start("task");
   $("fgo").onclick = () => start("final");
   $("fmap").onclick = () => showTab("map");
 }
 
 function renderFinalResult(){
   $("quiz").hidden = true; $("result").hidden = false; $("back").hidden = false;
-  $("bartitle").textContent = "תוצאות מבחן הסיכום";
+  $("bartitle").textContent = state.task ? "תוצאות משימת ההערכה" : "תוצאות מבחן הסיכום";
   const total = state.answers.length, score = state.answers.filter(a => a).length;
   const pct = Math.round(score / total * 100);
   let counts = false, got = "";
+  if (state.task && !state.scored){ state.scored = true; state.counted = false; }
   if (!state.scored){
     state.scored = true;
     const tries = finalTries();
@@ -2651,6 +2659,7 @@ function renderFinalResult(){
   const reward = state.got === "mega"
     ? `<div class="fb good"><b>🌟 סיבוב מגה!</b><br>${MEGA_APPROVED ? "הוא מחכה בגלגל." : "הפרסים שלו עוד בהכנה, והוא שמור לך."}</div>`
     : state.got === "spin" ? `<div class="fb good"><b>🎡 סיבוב נוסף בגלגל!</b></div>`
+    : state.task ? `<div class="fb hint">זה תרגול של משימת ההערכה של המשרד — הוא לא נספר לפרס.</div>`
     : !state.counted ? `<div class="fb hint">זה תרגול — הפרס נקבע לפי הפעם הראשונה.</div>`
     : `<div class="fb hint">הפרס מתחיל מעל ${FINAL_SPIN}. הפעם לא הגעת, ובכל זאת עשית חזרה מלאה לפני המבחן.</div>`;
   $("result").innerHTML = `
@@ -2671,7 +2680,7 @@ function renderFinalResult(){
       </div>
     </div>`;
   const fp = $("fprize"); if (fp) fp.onclick = () => showTab("prize");
-  $("fagain").onclick = () => start("final");
+  $("fagain").onclick = () => start(state.task ? "task" : "final");
   $("fhome").onclick = () => showTab("map");
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -3664,7 +3673,7 @@ function askCode(then){
 
 function markStage(id){
   if (id === "video")    { safeSet("vdone", true); }
-  if (id === "study")    { safeSet("secs", Array.from({length:STUDY_SECS},(_,i)=>i)); safeSet("sdone", true); }
+  if (id === "study")    { safeSet("secs", Array.from({length:STUDY_SECS},(_,i)=>i)); safeSet("scheck", 1); safeSet("sdone", true); }
   if (id === "practice") { safeSet("qseen", BANK.map((_,i)=>i)); safeSet("pdone", true); }
   if (id === "game")     { safeSet("games", 1); }
   if (id === "mock")     { safeSet("mock", 1); }
@@ -3812,7 +3821,10 @@ function showTab(t){
 
   /* השער: בלי הסרטון שום שלב אחר לא נפתח.
      המפה עצמה פתוחה תמיד — לראות את המסע נעול זה חלק מהעניין. */
-  if (t !== "video" && t !== "map" && !stDone(stageById("video"))){
+  /* יוצא מן הכלל: גלגל שכבר הרוויח — אחרי מבדק שנעשה במכשיר שבו הסרטון לא נצפה
+     (21.12: גור פתר 20 שאלות אצל יעל במחשב, והסרטון נצפה בטלפון שלו) — נפתח. */
+  const earnedWheel = t === "prize" && spinsLeft() > 0;
+  if (t !== "video" && t !== "map" && !earnedWheel && !stDone(stageById("video"))){
     hideAll(); $("video").hidden = false;
     const pct = Math.round(vidPct()*100);
     $("video").innerHTML = "";
@@ -3985,16 +3997,19 @@ showTab("map");
    להורה שרוצה שהילד יתרגל מבדק עכשיו, בלי לעבור במסע. הפרמטר נמחק מהכתובת
    כדי שרענון לא יקפיץ שוב. לא נוגע בשום התקדמות שכבר נשמרה. */
 try{
-  /* ?go=final — מבחן הסיכום (25 שאלות, כולל משימת ההערכה של המשרד) */
-  if (/[?&]go=final\b/.test(location.search)){
-    history.replaceState(null, "", location.pathname);
-    renderFinalIntro(); drawJourney();
-    window.scrollTo(0, 0);
-  } else if (/[?&]go=mock\b/.test(location.search)){
-    history.replaceState(null, "", location.pathname);
+  const Q = location.search;
+  /* ?done=1 — מסמן את כל השלבים כנעשו (כמו "לדלג על הכול" בכלים להורים) ופותח
+     את מבחן הסיכום, שהוא מה שנשאר. להורה שיודע שהילד כבר עשה הכול במכשיר אחר.
+     לא נוגע בטעויות פתוחות: הכלל שלהן נשאר. ?go=... מכוון למסך אחר. */
+  const MARK = /[?&]done=1\b/.test(Q);
+  if (MARK){ STAGES.forEach(s => markStage(s.id)); bump(); toast("✓ הכול סומן כנעשה. נשאר מבחן הסיכום."); }
+  const GO = (Q.match(/[?&]go=(\w+)/) || [])[1] || (MARK ? "final" : "");
+  if (MARK || GO) history.replaceState(null, "", location.pathname);
+  if (GO === "task"){ hideAll(); start("task"); }
+  else if (GO === "final"){ renderFinalIntro(); drawJourney(); window.scrollTo(0, 0); }
+  else if (GO === "mock"){
     hideAll(); $("exam").hidden = false; renderExam(); $("back").hidden = false;
-    drawJourney(); drawSkip("mock");
-    window.scrollTo(0, 0);
+    drawJourney(); drawSkip("mock"); window.scrollTo(0, 0);
   }
 }catch(e){}
 if (WAS_RESET) setTimeout(() => toast("↺ ההתקדמות אופסה — מתחילים מהסרטון."), 500);
