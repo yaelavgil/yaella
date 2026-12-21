@@ -3985,7 +3985,12 @@ showTab("map");
    להורה שרוצה שהילד יתרגל מבדק עכשיו, בלי לעבור במסע. הפרמטר נמחק מהכתובת
    כדי שרענון לא יקפיץ שוב. לא נוגע בשום התקדמות שכבר נשמרה. */
 try{
-  if (/[?&]go=mock\b/.test(location.search)){
+  /* ?go=final — מבחן הסיכום (25 שאלות, כולל משימת ההערכה של המשרד) */
+  if (/[?&]go=final\b/.test(location.search)){
+    history.replaceState(null, "", location.pathname);
+    renderFinalIntro(); drawJourney();
+    window.scrollTo(0, 0);
+  } else if (/[?&]go=mock\b/.test(location.search)){
     history.replaceState(null, "", location.pathname);
     hideAll(); $("exam").hidden = false; renderExam(); $("back").hidden = false;
     drawJourney(); drawSkip("mock");
