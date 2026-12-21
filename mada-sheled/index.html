@@ -2624,7 +2624,7 @@ function renderFinalIntro(){
         ציון נמוך לא נורא — בסוף רואים בדיוק מה לחזור עליו.</p>
       <div class="row"><button class="btn pri" id="fgo">${t.length ? "לתרגל שוב" : "מתחילים"} ←</button></div>
       <div class="row"><button class="btn" id="ftask">📄 כל משימת ההערכה של המשרד (${TQ.length} שאלות)</button></div>
-      <p class="note" style="margin-top:4px;text-align:start">אותן שאלות כמו בדף של המורה, לפי הסדר. לא נספר לפרס.</p>
+      <p class="note" style="margin-top:4px;text-align:start">אותן שאלות כמו בדף של המורה, לפי הסדר. סיבוב בגלגל על הסיום הראשון.</p>
       <div class="row"><button class="btn" id="fmap">🗺️ חזרה למפה</button></div>
     </div>`;
   $("ftask").onclick = () => start("task");
@@ -2638,7 +2638,17 @@ function renderFinalResult(){
   const total = state.answers.length, score = state.answers.filter(a => a).length;
   const pct = Math.round(score / total * 100);
   let counts = false, got = "";
-  if (state.task && !state.scored){ state.scored = true; state.counted = false; }
+  if (state.task && !state.scored){
+    state.scored = true;
+    const first = !safeGet("taskdone");
+    state.counted = first;
+    if (first){
+      safeSet("taskdone", {pct, score, total, at: new Date().toISOString()});
+      safeSet("gift", (safeGet("gift")||0) + 1);       /* סיבוב אחד על סיום המשימה, בפעם הראשונה */
+      state.got = "spin";
+    }
+    bump();
+  }
   if (!state.scored){
     state.scored = true;
     const tries = finalTries();
@@ -2658,8 +2668,8 @@ function renderFinalResult(){
   const head = pct > FINAL_MEGA ? "כמעט מושלם." : pct > FINAL_SPIN ? "מצוין." : pct >= 80 ? "טוב מאוד." : pct >= 60 ? "בדרך." : "יש מה לחזק, ויש זמן.";
   const reward = state.got === "mega"
     ? `<div class="fb good"><b>🌟 סיבוב מגה!</b><br>${MEGA_APPROVED ? "הוא מחכה בגלגל." : "הפרסים שלו עוד בהכנה, והוא שמור לך."}</div>`
-    : state.got === "spin" ? `<div class="fb good"><b>🎡 סיבוב נוסף בגלגל!</b></div>`
-    : state.task ? `<div class="fb hint">זה תרגול של משימת ההערכה של המשרד — הוא לא נספר לפרס.</div>`
+    : state.got === "spin" ? `<div class="fb good"><b>🎡 ${state.task ? "סיימת את משימת ההערכה — סיבוב בגלגל מחכה לך!" : "סיבוב נוסף בגלגל!"}</b></div>`
+    : state.task ? `<div class="fb hint">זה תרגול חוזר של משימת ההערכה — הסיבוב כבר נתן.</div>`
     : !state.counted ? `<div class="fb hint">זה תרגול — הפרס נקבע לפי הפעם הראשונה.</div>`
     : `<div class="fb hint">הפרס מתחיל מעל ${FINAL_SPIN}. הפעם לא הגעת, ובכל זאת עשית חזרה מלאה לפני המבחן.</div>`;
   $("result").innerHTML = `
@@ -4002,8 +4012,16 @@ try{
      את מבחן הסיכום, שהוא מה שנשאר. להורה שיודע שהילד כבר עשה הכול במכשיר אחר.
      לא נוגע בטעויות פתוחות: הכלל שלהן נשאר. ?go=... מכוון למסך אחר. */
   const MARK = /[?&]done=1\b/.test(Q);
-  if (MARK){ STAGES.forEach(s => markStage(s.id)); bump(); toast("✓ הכול סומן כנעשה. נשאר מבחן הסיכום."); }
-  const GO = (Q.match(/[?&]go=(\w+)/) || [])[1] || (MARK ? "final" : "");
+  if (MARK){
+    /* הסימון לא מעניק גלגלים: מה שהוא מוסיף נרשם כבר-סובב. הגלגל מגיע רק
+       בסיום משימת ההערכה (יעל, 22.12: "לא רוצה שיהיו לו סיבובים לפני שהוא מסיים"). */
+    const before = spinsEarned();
+    STAGES.forEach(s => markStage(s.id));
+    const added = spinsEarned() - before;
+    if (added > 0) safeSet("spins", (safeGet("spins")||0) + added);
+    bump(); toast("✓ הכול סומן כנעשה. נשארה משימת ההערכה.");
+  }
+  const GO = (Q.match(/[?&]go=(\w+)/) || [])[1] || (MARK ? "task" : "");
   if (MARK || GO) history.replaceState(null, "", location.pathname);
   if (GO === "task"){ hideAll(); start("task"); }
   else if (GO === "final"){ renderFinalIntro(); drawJourney(); window.scrollTo(0, 0); }
