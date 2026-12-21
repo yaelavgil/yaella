@@ -205,6 +205,17 @@ const SUBJECTS = [
     reader:"english",
     exam:null,                 /* המבחן של 23.11 עבר. כשיהיה חדש — לכתוב כאן תאריך. */
     examLabel:"מבחן"
+  },
+  {
+    id:"mivne-asroni",
+    em:"🔢", tone:3,
+    title:"חשבון",
+    sub:"מבנה עשרוני — דפי העבודה",
+    url:"../mivne-asroni/",
+    key:"mivne-asroni-v2",      /* מצב התרגול. היומן יושב ב-mivne-asroni-log-v1 */
+    reader:"mivne",
+    exam:null,                 /* מבחן החשבון כבר היה. כשיהיה חדש — לכתוב כאן תאריך. */
+    examLabel:"מבחן"
   }
 ];
 
@@ -382,8 +393,52 @@ function readEnglish(KEY){
   return {pct, line, next, extra, started:true, stages:null};
 }
 
+/* ============================================================
+   חשבון — מבנה עשרוני.
+   לדף התרגול יש שני מקורות, ושניהם נקראים:
+   · היומן (mivne-asroni-log-v1) — סבב לכל ניסיון, ונשמר גם אחרי
+     איפוס. סבב שנגמר ב-"submit" הוא סבב שגור סיים ושלח לבדיקה.
+   · מצב המסך (mivne-asroni-v2) — מה שפתוח עכשיו, לפני שסיים.
+   סבב שנגמר עדיף: הוא מה שגור *עשה*, גם אם אחר כך איפס את המסך.
+   ============================================================ */
+function readMivne(KEY){
+  const cur = store(KEY);                         /* mivne-asroni-v2 */
+  const log = store("mivne-asroni-log-v1");
+  const rounds = (log && log.r) ? Object.values(log.r).filter(r => r && r.ev && r.ev.length) : [];
+
+  const sent = rounds.filter(r => r.end === "submit")
+                     .sort((a,b) => (b.t1||0) - (a.t1||0))[0];
+  if (sent){
+    const got = Math.round((sent.got||0)*10)/10, pts = sent.pts||0;
+    const stages = [{em:"✍️", lab:"דפי עבודה", name:"דפי העבודה", unit:"שאלות",
+                     at:sent.qdone||sent.qtotal||0, of:sent.qtotal||sent.qdone||0, done:true}];
+    return {pct:100, stages,
+      line: pts ? `סיימת · ${got} מתוך ${pts} נקודות` : "סיימת את דפי העבודה",
+      next: "✅ <b>סיימת את התרגול.</b> אפשר לחזור ולתרגל שוב לפני המבחן.",
+      started:true};
+  }
+
+  /* עוד לא סיים — מצב המסך. כל שורה נעולה (l) היא שורה שנסגרה. */
+  const d = (cur && Array.isArray(cur.d)) ? cur.d : [];
+  const total = d.length, closed = d.filter(x => x && x.l).length;
+  const touched = d.some(x => x && (x.t || x.l || String(x.v||"").trim()));
+  if (!touched && !rounds.length) return null;
+
+  if (!total){                                    /* יש יומן אבל המסך אופס */
+    const best = rounds.slice().sort((a,b) => (b.qdone||0) - (a.qdone||0))[0];
+    return {pct:null, stages:null,
+      line: best && best.qtotal ? `${best.qdone||0} מתוך ${best.qtotal} שאלות בניסיון האחרון` : "התחלת לתרגל",
+      next: "🔢 <b>אפשר לחזור לדפי העבודה</b> ולהשלים אותם.", started:true};
+  }
+  const pct = Math.round(100 * closed / total);
+  return {pct, stages:null,
+    line: `${closed} מתוך ${total} שורות`,
+    next: closed >= total ? "🔢 <b>כל השורות סגורות</b> — נשאר ללחוץ ״סיימתי״." : `🔢 נשארו עוד <b>${total - closed}</b> שורות.`,
+    started:true};
+}
+
 /* הקוראים, לפי שם. מקצוע חדש מוסיף כאן קורא אחד ושורה ב-SUBJECTS. */
-const READERS = { mada: readMada, english: readEnglish };
+const READERS = { mada: readMada, english: readEnglish, mivne: readMivne };
 
 /* ============================================================
    ציור הכרטיסים
@@ -469,7 +524,7 @@ function render(){
    ============================================================ */
 /* נגזר מ-SUBJECTS: המפתח של כל מקצוע, וכל מה שתלוי בו (למשל
    english-ready-v1:<מזהה ילד>). מקצוע חדש נכנס לגיבוי מעצמו. */
-const BK_EXTRA = [/^english-ready-(sfx|pdash)$/, /^gur-home-theme$/];
+const BK_EXTRA = [/^english-ready-(sfx|pdash)$/, /^gur-home-theme$/, /^mivne-asroni-log-v1$/];
 const backupable = k =>
   SUBJECTS.some(s => k === s.key || k.startsWith(s.key + ":")) ||
   BK_EXTRA.some(re => re.test(k));
@@ -493,6 +548,11 @@ function describe(data){
         const n = +((p.jour||{}).n) || 0, d = (p.days||[]).length, w = (p.wins||[]).length;
         bits.push(`${sub.title}: ${n===1?"כוכב אחד":`${n} כוכבים`} · ${
           d===1?"יום תרגול אחד":`${d} ימי תרגול`}${w ? ` · ${w===1?"פרס אחד":`${w} פרסים`}` : ""}`);
+      }
+      if (sub.reader === "mivne" && (data[sub.key] || data["mivne-asroni-log-v1"])){
+        let n = 0;
+        try { n = Object.keys((JSON.parse(data["mivne-asroni-log-v1"]||"{}").r)||{}).length; } catch(e){}
+        bits.push(`${sub.title}: ${n ? `${n} סבבי תרגול` : "התקדמות שמורה"}`);
       }
       if (sub.reader === "mada" && data[sub.key]){
         const m = JSON.parse(data[sub.key]) || {};
