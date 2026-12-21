@@ -2768,6 +2768,17 @@ function wrongPanel(s) {
     <ul class="kdbars">${rows}</ul>
     ${open ? `<h4>✗ מה נשאר לתקן</h4><ul class="kdbars kwlist">${open}</ul>${w.more ? `<p class="kdnext">ועוד ${w.more}.</p>` : ''}` : ''}`;
 }
+function finalPanel(s) {
+  const f = s.final; if (!f || !f.first) return '';
+  const mega = f.mega || 0, left = Math.max(0, mega - (f.megaUsed || 0));
+  return `<h4>🎓 מבחן הסיכום</h4>
+    <ul class="kdbars">
+      <li><span>ציון בפעם הראשונה (קובע פרס)</span><b>${f.first.pct}%</b></li>
+      <li><span>הציון הכי גבוה${f.n > 1 ? ` · ${f.n} ניסיונות` : ''}</span><b>${f.best}%</b></li>
+      <li><span>🎡 סיבוב נוסף שהורווח</span><b>${f.spin ? 'כן' : 'לא'}</b></li>
+      <li><span>🌟 סיבוב מגה</span><b>${mega ? (left ? 'מחכה' : 'נוצל') : 'לא'}</b></li>
+    </ul>`;
+}
 function subjectDetail(k, s) { // drawn from the snapshot alone, so it fits any subject
   const m = s.sum || {}, ph = m.phases || [], st = m.stages || [], g = GIRL_K(k), nm = esc(k.name);
   const nx = m.next && m.next !== 'prize' ? st.find(x => x.id === m.next) : null;
@@ -2783,6 +2794,7 @@ function subjectDetail(k, s) { // drawn from the snapshot alone, so it fits any 
       <li><span>פעיל לאחרונה</span><b>${s.at ? agoTxt(s.at).replace('פעיל לאחרונה: ', '') : 'עוד לא'}</b></li>
     </ul>
     ${wrongPanel(s)}
+    ${finalPanel(s)}
     ${s.url ? `<p class="kdnext kslink"><a href="${esc(s.url)}" target="_blank" rel="noopener">לפתוח את התרגול של ${nm} ↗</a></p>` : ''}`;
 }
 

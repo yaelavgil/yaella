@@ -1371,7 +1371,7 @@ const curPhase = () => PHASES.find(p => !phDone(p)) || PHASES[PHASES.length - 1]
 const phasesDone  = () => PHASES.filter(phDone).length;
 const corrCount   = () => safeGet("corr") || 0;
 const bonusSpins  = () => (allDone() ? Math.floor(corrCount() / QUEST.perCorrect) : 0);
-const spinsEarned = () => phasesDone() + roundsDone() + bonusSpins() + (safeGet("gift")||0);
+const spinsEarned = () => phasesDone() + roundsDone() + bonusSpins() + (safeGet("gift")||0) + (safeGet("fspin")||0);
 const spinsLeft   = () => Math.max(0, spinsEarned() - (safeGet("spins")||0));
 const toNextSpin  = () => QUEST.perCorrect - (corrCount() % QUEST.perCorrect);
 
@@ -1816,10 +1816,12 @@ function renderMap(){
         ? `<b>🏅 מאסטר בשלד, מפרקים ושרירים.</b><br>כל חמשת התקריבים נסגרו.`
         : `<b>✓ ירדת עד כפות הרגליים — אתה מוכן למבחן.</b><br>סיימת ${roundsDone()} מתוך ${ROUNDS.length} תקריבים.`)
     : `נשארו <b>${left}</b> ${left === 1 ? "שלב" : "שלבים"} עד סוף המסע.<br>בסוף כל שלב מחכה סיבוב בגלגל.`;
-  $("mapnext").innerHTML = (allDone() ? `<div class="row">
+  $("mapnext").innerHTML = (allDone() ? megaPendingHTML() + `<div class="row">
+      <button class="btn pri" id="mapfin">🎓 מבחן הסיכום${finalTries().length ? " (שוב)" : ""}</button>
       <button class="btn${spinsLeft()?"":" pri"}" id="mapbon">${
         masterDone() ? "🏅 למסך המאסטר" : "🔍 לסבבי הבונוס"}</button></div>` : "")
     + nextCTA(null);
+  const mf = $("mapfin"); if (mf) mf.onclick = renderFinalIntro;
   const mb = $("mapbon");
   if (mb) mb.onclick = () => showTab(masterDone() ? "master" : "bonus");
   wireNext();
@@ -2138,6 +2140,7 @@ function start(mode, topic){
       return pool[Math.floor(Math.random()*pool.length)];
     }).filter(i => i != null);
   }
+  else if (mode==="final"){ list = finalList(); }
   else if (mode==="bonus"){
     /* כמו אזור: קודם מה שעוד לא נענה, כדי שחזרה לסבב תמשיך ולא תתחיל מחדש */
     const b = rdSeen(), all = rdQs(topic);
@@ -2156,7 +2159,8 @@ function start(mode, topic){
   if(!list.length){ renderHome(); return; }
   const reg = (mode==="region") ? topic : null;
   state = {mode, topic, region:reg, list, i:0, answers:[], sel:null, checked:false, tries:0,
-           exam: mode === "mock", bonus: mode === "bonus", round: mode === "bonus" ? topic : null,
+           exam: mode === "mock" || mode === "final", final: mode === "final",
+           bonus: mode === "bonus", round: mode === "bonus" ? topic : null,
            check: mode === "check"};
   hideAll(); $("quiz").hidden=false; $("back").hidden=false;
   renderQ();
@@ -2323,7 +2327,7 @@ function buttons(q){
 /* ===================== CHECK =====================
    judge בודק נכון/לא נכון בלי לגעת במסך. זה מה שמאפשר לשלב
    "שאלות" לרוץ בלי לחשוף כלום: אותה שאלה, בלי צביעה ובלי הסבר. */
-const QB = () => state.bonus ? BONUS : BANK;
+const QB = () => state.final ? FQ : state.bonus ? BONUS : BANK;
 function judge(q){
   if (q.type==="mc")    return state.sel === q.a;
   if (q.type==="tf")    return state.sel === (q.a ? 1 : 0);
@@ -2333,7 +2337,7 @@ function judge(q){
   return false;
 }
 function noteWrong(correct){
-  if (state.bonus) return;     /* ״לתרגל שוב מה שטעיתי״ רץ על הבנק הראשי בלבד */
+  if (state.bonus || state.final) return;     /* ״לתרגל שוב מה שטעיתי״ רץ על הבנק הראשי בלבד; מבחן הסיכום לא נוגע ברשימה */
   const id = state.list[state.i];
   let w = safeGet("wrong")||[];
   const hadOpen = w.length > 0;
@@ -2368,7 +2372,7 @@ function check(q){
     state.answers.push(correct);
     sawQ(state.list[state.i]);
     noteWrong(correct);
-    if (correct) addCorrect();
+    if (correct && !state.final) addCorrect();     /* ופרס המבחן הוא לפי ציון, לא לפי ספירה */
     advance();
     return;
   }
@@ -2462,8 +2466,137 @@ function advance(){
   state.i++; renderQ();
 }
 
+/* ============================================================
+   🎓 מבחן הסיכום — החזרה האחרונה, 21.12.2026.
+   נבנה מאותן שאלות שכבר אומתו מול החומר של המורה (עמודים 22–27),
+   סגורות בלבד, בלי שאלות חדשות ובלי 3 השאלות ״מעבר לחומר״ (xtra).
+   אורך 25: כל שאלה שווה 4%, ולכן ״מעל 90״ = 23 ומעלה (92%),
+   ו״מעל 95״ = 24 ומעלה (96%). עם 20 שאלות 19 נכונות היו 95% בדיוק
+   ולא עוברות את הסף — וכך מי שטעה פעם אחת לא היה מרוויח כלום.
+   האורך של המבחן האמיתי של המורה לא ידוע לנו; זה לא ניחוש עליו.
+   ============================================================ */
+const FINAL_N = 25, FINAL_SPIN = 90, FINAL_MEGA = 95, FINAL_FIRST_ONLY = true;
+const FQ_B = BANK.filter(q => q.type !== "open").length;
+const FQ = BANK.filter(q => q.type !== "open")
+  .concat(BONUS.filter(q => q.type !== "open" && !q.xtra));
+function finalList(){
+  const byT = {};
+  FQ.forEach((q,i) => { const k = (i < FQ_B ? "b:" : "r:") + q.t; (byT[k] = byT[k] || []).push(i); });
+  const pick = (keys, n) => {
+    const g = shuffle(keys).map(k => shuffle(byT[k])), out = [];
+    for (let r = 0; out.length < n && g.some(a => a.length); r++){ const a = g[r % g.length]; if (a.length) out.push(a.shift()); }
+    return out;
+  };
+  const ks = Object.keys(byT);
+  /* מחצית ויותר מהבנק הראשי (נבנה ישירות מהסיכום), והשאר מהסבבים */
+  return shuffle(pick(ks.filter(k => k[0] === "b"), 16).concat(pick(ks.filter(k => k[0] === "r"), FINAL_N - 16)));
+}
+const finalTries = () => safeGet("final") || [];
+
+/* 🌟 סיבוב מגה. הרשימה היא הצעה בלבד עד שיעל מאשרת:
+   כל עוד MEGA_APPROVED=false הסיבוב נשמר, אבל הגלגל לא נפתח. */
+const MEGA_APPROVED = false;
+const MEGA_PRIZES = [
+  "🎬 יום סרט בקולנוע עם אמא או אבא",
+  "🍕 ארוחת ערב במסעדה לבחירתך",
+  "🎁 מתנה לבחירתך עד סכום שתקבעו",
+  "🎢 פארק שעשועים או טרמפולינות",
+  "👑 יום ״אני מחליט״ — שעתיים של תוכנית לבחירתך",
+  "🌙 ערב סרט ושינה מאוחרת"
+];
+const megaLeft  = () => Math.max(0, (safeGet("megaE")||0) - (safeGet("megaU")||0));
+const megaReady = () => MEGA_APPROVED && megaLeft() > 0;
+const megaPendingHTML = () => (megaLeft() > 0 && !MEGA_APPROVED)
+  ? `<div class="fb good" style="margin:0 0 12px"><b>🌟 מחכה לך סיבוב מגה!</b><br>הפרסים שלו עוד בהכנה — הוא שמור לך.</div>` : "";
+
+function finalDigest(){
+  const t = finalTries(); if (!t.length) return null;
+  const f = t[0];
+  return {n: t.length, first: {pct: f.pct, at: f.at}, best: Math.max.apply(null, t.map(x => x.pct)),
+          mega: safeGet("megaE")||0, megaUsed: safeGet("megaU")||0, spin: safeGet("fspin")||0};
+}
+
+function renderFinalIntro(){
+  hideAll(); $("result").hidden = false; $("back").hidden = false;
+  $("bartitle").textContent = "מבחן הסיכום";
+  const t = finalTries();
+  $("result").innerHTML = `
+    <div class="hero" style="padding:14px 0 10px">
+      <h1 style="font-size:25px">🎓 מבחן הסיכום</h1>
+      <p>החזרה האחרונה לפני המבחן האמיתי.<br>${FINAL_N} שאלות מכל החומר.</p>
+    </div>
+    <div class="card">
+      <div class="tlist">
+        <div class="titem"><span class="nm">בלי רמזים ובלי ניסיון שני</span></div>
+        <div class="titem"><span class="nm">🎡 מעל ${FINAL_SPIN}: סיבוב נוסף בגלגל</span></div>
+        <div class="titem"><span class="nm">🌟 מעל ${FINAL_MEGA}: סיבוב מגה, עם פרסים גדולים יותר</span></div>
+      </div>
+      <p class="note" style="margin-top:14px;text-align:start">${
+        t.length && FINAL_FIRST_ONLY
+          ? "כבר עשית אותו. אפשר לתרגל שוב, אבל הפרס נקבע לפי הפעם הראשונה."
+          : "הפרס נקבע לפי הפעם הראשונה. אחר כך אפשר לתרגל כמה שרוצים."}<br>
+        ציון נמוך לא נורא — בסוף רואים בדיוק מה לחזור עליו.</p>
+      <div class="row"><button class="btn pri" id="fgo">${t.length ? "לתרגל שוב" : "מתחילים"} ←</button></div>
+      <div class="row"><button class="btn" id="fmap">🗺️ חזרה למפה</button></div>
+    </div>`;
+  $("fgo").onclick = () => start("final");
+  $("fmap").onclick = () => showTab("map");
+}
+
+function renderFinalResult(){
+  $("quiz").hidden = true; $("result").hidden = false; $("back").hidden = false;
+  $("bartitle").textContent = "תוצאות מבחן הסיכום";
+  const total = state.answers.length, score = state.answers.filter(a => a).length;
+  const pct = Math.round(score / total * 100);
+  let counts = false, got = "";
+  if (!state.scored){
+    state.scored = true;
+    const tries = finalTries();
+    counts = !(FINAL_FIRST_ONLY && tries.length);
+    tries.push({pct, score, total, at: new Date().toISOString()});
+    safeSet("final", tries);
+    state.counted = counts;
+    if (counts){
+      if (pct > FINAL_MEGA){ safeSet("megaE", (safeGet("megaE")||0) + 1); state.got = "mega"; }
+      else if (pct > FINAL_SPIN){ safeSet("fspin", (safeGet("fspin")||0) + 1); state.got = "spin"; }
+    }
+    bump();
+  }
+  const per = {};
+  state.list.forEach((qi,k) => { const t = FQ[qi].t; per[t] = per[t] || {n:0, ok:0}; per[t].n++; if (state.answers[k]) per[t].ok++; });
+  const missed = state.list.map((qi,k) => state.answers[k] ? null : FQ[qi]).filter(Boolean);
+  const head = pct > FINAL_MEGA ? "כמעט מושלם." : pct > FINAL_SPIN ? "מצוין." : pct >= 80 ? "טוב מאוד." : pct >= 60 ? "בדרך." : "יש מה לחזק, ויש זמן.";
+  const reward = state.got === "mega"
+    ? `<div class="fb good"><b>🌟 סיבוב מגה!</b><br>${MEGA_APPROVED ? "הוא מחכה בגלגל." : "הפרסים שלו עוד בהכנה, והוא שמור לך."}</div>`
+    : state.got === "spin" ? `<div class="fb good"><b>🎡 סיבוב נוסף בגלגל!</b></div>`
+    : !state.counted ? `<div class="fb hint">זה תרגול — הפרס נקבע לפי הפעם הראשונה.</div>`
+    : `<div class="fb hint">הפרס מתחיל מעל ${FINAL_SPIN}. הפעם לא הגעת, ובכל זאת עשית חזרה מלאה לפני המבחן.</div>`;
+  $("result").innerHTML = `
+    <div class="card">
+      <div class="score"><div class="big" style="color:var(--${pct>=80?"good":pct>=60?"c3":"bad"})">${score}/${total}</div>
+        <div class="lbl">${head}</div></div>
+      ${reward}
+      <div class="tlist">${Object.entries(per).map(([t,v]) => `
+        <div class="titem"><span class="dot" style="background:var(--${v.ok===v.n?"good":"bad"})"></span>
+          <span class="nm">${t}</span>
+          <span class="sc" style="color:var(--${v.ok===v.n?"good":"bad"})">${v.ok}/${v.n}</span></div>`).join("")}</div>
+      ${missed.length ? `<div class="fb hint" style="margin-top:20px"><b>כדאי לחזור על ${missed.length === 1 ? "שאלה אחת" : missed.length + " שאלות"}:</b>
+        ${missed.map(q => `<div class="kq">✗ ${q.q}<br><b>התשובה הנכונה:</b> ${ansText(q)}</div>`).join("")}</div>` : ""}
+      <div class="row">
+        ${(state.got) ? `<button class="btn pri" id="fprize">🎡 לגלגל</button>` : ""}
+        <button class="btn" id="fagain">לתרגל שוב</button>
+        <button class="btn" id="fhome">🗺️ למפת המסע</button>
+      </div>
+    </div>`;
+  const fp = $("fprize"); if (fp) fp.onclick = () => showTab("prize");
+  $("fagain").onclick = () => start("final");
+  $("fhome").onclick = () => showTab("map");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
 /* ===================== RESULT ===================== */
 function renderResult(){
+  if (state.final) return renderFinalResult();
   /* סיום מבדק = השלב השלישי נסגר, והגלגל השלישי נפתח */
   if (state.exam && !state.scored){
     state.scored = true;
@@ -2866,6 +2999,7 @@ function sawB(id){
   if (rdDone(r)) toast(`${ROUNDS[r].em} סיימת את ${ROUNDS[r].nm} — הגלגל נפתח!`);
 }
 function sawQ(id){
+  if (state.final) return;      /* מבחן הסיכום לא מזיז מונים של שאלות שנראו */
   if (state.bonus) return sawB(id);
   const q = safeGet("qseen")||[];
   if (q.includes(id)) return;
@@ -3090,7 +3224,7 @@ function renderPrize(){
   }
 
   /* הסיבובים שהורווחו נוצלו — אבל אפשר להרוויח עוד */
-  if (spinsLeft() === 0){
+  if (spinsLeft() === 0 && !megaReady()){
     const n = toNextSpin(), pc = Math.round((QUEST.perCorrect - n) / QUEST.perCorrect * 100);
     $("prize").innerHTML = `
       <div class="hero" style="padding:14px 0 10px">
@@ -3111,6 +3245,7 @@ function renderPrize(){
           המבדק ב${QUEST.examTxt}. ״רק מה שטעיתי״ הוא התרגול הכי שווה עכשיו —
           ובדרך הוא גם מקרב אותך לסיבוב הבא.</p>
       </div>
+      ${megaPendingHTML()}
       ${wonHTML(wins)}
       ${parentLink()}`;
     $("pw").onclick = () => { showTab("practice"); start("wrong"); };
@@ -3120,11 +3255,12 @@ function renderPrize(){
   }
 
   /* פתוח — הגלגל */
-  const prizes = prizeList(), n = prizes.length;
+  const mega = megaReady();
+  const prizes = mega ? MEGA_PRIZES : prizeList(), n = prizes.length;
   prizes.forEach(p => { prizeImg(p, "card"); });   /* שהכרטיס יופיע מיד אחרי הסיבוב */
   $("prize").innerHTML = `
     <section class="wstage">
-      <p class="whead">🎡 הרווחת ${spinsLeft() > 1 ? spinsLeft()+" סיבובים!" : "סיבוב!"}</p>
+      <p class="whead">${mega ? "🌟 סיבוב מגה!" : "🎡 הרווחת " + (spinsLeft() > 1 ? spinsLeft()+" סיבובים!" : "סיבוב!")}</p>
       <div class="wheelwrap"><canvas id="wheel" aria-label="גלגל הפרסים"></canvas><canvas id="confetti" aria-hidden="true"></canvas></div>
       <div class="wlabel" id="wlabel">לחץ וגלה מה זכית ✨</div>
       <button class="spinbig" id="wspin">לסובב!</button>
@@ -3307,12 +3443,12 @@ function renderPrize(){
   }
 
   $("wspin").onclick = () => {
-    if (spinning || spinsLeft() === 0) return;
+    if (spinning || (mega ? megaLeft() === 0 : spinsLeft() === 0)) return;
     spinning = true; lastIdx = -1; winIdx = -1;
     label.textContent = "מסתובב…"; $("wspin").disabled = true;
     /* פרס שההורה קבע מראש לסיבוב הבא (יעל, 20.12). נשמר כטקסט ולא כאינדקס,
        כדי שעריכת הרשימה לא תעביר אותו לפרוסה אחרת. אם אינו ברשימה — אקראי. */
-    const forced = safeGet("nextprize"), fi = forced ? prizes.indexOf(forced) : -1;
+    const forced = mega ? null : safeGet("nextprize"), fi = forced ? prizes.indexOf(forced) : -1;
     const win = fi >= 0 ? fi : Math.floor(Math.random()*n);
     const start_ = rot, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const target = -(win*seg + seg/2 + (Math.random()-.5)*seg*.6);
@@ -3324,8 +3460,11 @@ function renderPrize(){
       if (k < 1){ requestAnimationFrame(frame); return; }
       spinning = false;
       const pz = prizes[win];
-      if (safeGet("nextprize")) safeSet("nextprize", null);   /* פעם אחת, ואז חוזר לאקראי */
-      safeSet("spins", (safeGet("spins")||0) + 1);
+      if (mega) safeSet("megaU", (safeGet("megaU")||0) + 1);
+      else {
+        if (safeGet("nextprize")) safeSet("nextprize", null);   /* פעם אחת, ואז חוזר לאקראי */
+        safeSet("spins", (safeGet("spins")||0) + 1);
+      }
       const w = safeGet("wins")||[];
       w.unshift({p:pz, at:new Date().toISOString()});
       safeSet("wins", w.slice(0,20));
@@ -3478,6 +3617,13 @@ function ansText(q){
   }catch(e){}
   return "";
 }
+function finalBox(){
+  const t = finalTries(); if (!t.length) return "";
+  const d = x => { const z = new Date(x.at); return isNaN(z) ? "" : `${z.getDate()}.${z.getMonth()+1}`; };
+  return `<div class="fb hint" style="margin:0 0 12px"><b>🎓 מבחן הסיכום</b><br>${
+    t.map((x,i) => `${i ? "תרגול" : "פעם ראשונה (קובעת פרס)"}: ${x.score}/${x.total} · ${x.pct}% · ${d(x)}`).join("<br>")
+  }${megaLeft() > 0 && !MEGA_APPROVED ? "<br>🌟 סיבוב מגה שמור — מחכה לאישור רשימת הפרסים." : ""}</div>`;
+}
 function knowBox(){
   const seen = safeGet("qseen") || [], wrong = safeGet("wrong") || [];
   const per = {};
@@ -3529,6 +3675,7 @@ function drawSkip(tab){
                <div class="row" style="margin-top:8px"><button class="btn sm" id="newprizes">להחליף לרשימה החדשה</button></div></div>` : ""; })()}
         ${safeGet("nextprize") ? `<div class="fb good" style="margin:0 0 12px"><b>🎯 פרס קבוע ממתין:</b> ${safeGet("nextprize")}<br>הסיבוב הבא בגלגל ינחת עליו. משנים בעריכת הפרסים.</div>` : ""}
         ${knowBox()}
+        ${finalBox()}
         ${wrongOpen() ? `<div class="row"><button class="btn sm" id="clrwrong">✓ חזרנו על הטעויות יחד — לסגור אותן (${wrongOpen()})</button></div>
           <p class="note" style="margin:6px 0 0;text-align:start">ברירת המחדל לילד נשארת: לענות נכון על כל טעות. זה רק למי שיושב איתו.</p>` : ""}
         <div class="row"><button class="btn sm" id="givespin">🎡 לתת לו עוד סיבוב</button></div>
@@ -3695,7 +3842,7 @@ function showTab(t){
     v: 1, at: (sum && sum.at) || Date.now(),
     em: "🔬", title: QUEST.subject, sub: QUEST.video.sub,
     url: "../mada-sheled/", exam: QUEST.exam || null, examLabel: "מבדק",
-    sum: sum, wrong: wrongDigest()
+    sum: sum, wrong: wrongDigest(), final: finalDigest()
   });
 
   let db = null, loading = null, timer = 0, dirty = false, busy = false, fails = 0;
