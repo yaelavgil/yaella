@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הפריטים שאהבתי · נושא כלים</title>
+<meta name="description" content="פריטים שאהבתי מהחנות נושא כלים: תמונה, מחיר ולינק לכל פריט, ושיוך למיקום בבית. אפשר לגרור פריט בין מיקומים.">
+<meta name="theme-color" content="#faf7f2">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/yaella/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/yaella/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/yaella/favicon.ico">
+<link rel="apple-touch-icon" href="/yaella/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="הפריטים שאהבתי · נושא כלים">
+<meta property="og:description" content="תמונה, מחיר ולינק לכל פריט, ושיוך למיקום בבית. אפשר לגרור פריט בין מיקומים.">
+<meta property="og:image" content="https://yaelavgil.github.io/yaella/designer-nosekelim/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yaelavgil.github.io/yaella/designer-nosekelim/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#faf7f2; --panel:#fff; --ink:#2a2622; --soft:#7a7168; --line:#e6dfd4;
+  --clay:#a8613a; --clay-soft:#f3e4d8; --sage:#5f7357; --sage-soft:#e6ece1;
+  --shadow:0 1px 3px rgba(60,40,20,.08),0 8px 24px rgba(60,40,20,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:'Heebo',system-ui,-apple-system,Arial,sans-serif;font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;padding-bottom:70px}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{padding:28px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--clay);font-weight:700}
+h1{margin:4px 0 6px;font-size:clamp(26px,5vw,38px);line-height:1.15;font-weight:900;text-wrap:balance}
+.lead{margin:0;color:var(--soft);max-width:60ch}
+.bar{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:14px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+.stat{font-weight:700;font-variant-numeric:tabular-nums}
+.stat small{color:var(--soft);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.save{font-size:13px;color:var(--sage);min-width:84px;text-align:start}
+.save.err{color:#b3261e;font-weight:700}
+section.grp{margin:28px 0 0}
+section.grp>h2{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:21px;font-weight:900}
+section.grp>h2 .n{font-size:14px;font-weight:500;color:var(--soft)}
+section.grp.un>h2{color:var(--clay)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;min-height:60px;padding:6px;border-radius:14px;border:2px dashed transparent;transition:background .15s,border-color .15s}
+section.grp.over .grid{background:var(--clay-soft);border-color:var(--clay)}
+.empty-hint{color:var(--soft);font-size:14px;grid-column:1/-1;align-self:center;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;user-select:none;-webkit-user-select:none}
+.card.dragging{opacity:.35}
+.card .pic{aspect-ratio:1;background:#f1ece3;position:relative}
+.card .pic img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.card .grip{position:absolute;top:8px;inset-inline-start:8px;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.92);border:1px solid var(--line);display:grid;place-items:center;font-size:18px;color:var(--soft);cursor:grab;touch-action:none;line-height:1}
+.card .kind{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(255,255,255,.92);border-radius:99px;padding:1px 9px;font-size:12px;color:var(--soft)}
+.card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:15.5px;line-height:1.3;font-weight:700;text-wrap:balance}
+.price{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
+.price small{font-weight:400;color:var(--soft);font-size:12px;margin-inline-start:4px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.lnk{font-size:14px;color:var(--clay);font-weight:700;text-decoration:none}
+.lnk:hover{text-decoration:underline}
+select.loc{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%;margin-top:4px}
+select.loc.un{border-color:var(--clay)}
+button.nb{font:inherit;font-size:13px;background:none;border:none;color:var(--soft);cursor:pointer;padding:0;margin-inline-start:auto}
+.note{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:58px;resize:vertical}
+.ghost{position:fixed;z-index:60;pointer-events:none;width:170px;transform:rotate(-2deg);box-shadow:0 14px 40px rgba(0,0,0,.28);opacity:.96}
+.dock{position:fixed;inset-inline:0;top:0;z-index:50;background:var(--ink);color:#fff;padding:10px 12px;display:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.dock.on{display:block}
+.dock b{display:block;font-size:13px;margin-bottom:6px;font-weight:500;opacity:.8}
+.dock .ds{display:flex;flex-wrap:wrap;gap:6px}
+.dock .d{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;font-size:14px;background:transparent}
+.dock .d.over{background:var(--clay);border-color:var(--clay)}
+footer{margin:44px 0 0;color:var(--soft);font-size:13px}
+.msg{padding:30px 0;color:var(--soft)}
+@media (max-width:520px){ .bar{position:static} .grid{grid-template-columns:repeat(2,1fr);gap:10px} .card h3{font-size:14px} .price{font-size:16px} }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">נושא כלים · חנות לעיצוב הבית</div>
+  <h1>הפריטים שאהבתי</h1>
+  <p class="lead">כל פריט עם תמונה, מחיר ולינק לחנות. אפשר לשייך כל פריט למיקום בבית, בבחירה מהרשימה או בגרירה (גוררים בעזרת הידית בפינת התמונה). ההחלטות נשמרות אוטומטית ונראות לכולם.</p>
+</div></header>
+<div class="bar"><div class="wrap">
+  <span class="stat" id="stat"></span>
+  <span class="save" id="save"></span>
+  <div class="chips" id="kinds" role="group" aria-label="סינון לפי סוג"></div>
+</div></div>
+<main class="wrap" id="main"><div class="msg">טוען את הפריטים…</div></main>
+<div class="dock" id="dock" aria-hidden="true"><b>שחררי על מיקום</b><div class="ds" id="dockList"></div></div>
+<footer class="wrap">המחירים הם מחירי המדף באתר נושא כלים בעת הבדיקה, וכוללים מע״מ. מחיר בטווח אומר שהוא משתנה לפי גודל או דגם. הלינק מוביל לדף המוצר באתר.</footer>
+
+<script>
+const DB='https://home-picks-47450-default-rtdb.europe-west1.firebasedatabase.app';
+const B=DB+'/picks/_designer';
+let S={items:{},loc:{},note:{},places:[]};
+let kindF='';           // active kind filter
+let dragging=null;      // {id,ghost,over}
+let editingNote=null;
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+const money=n=>'₪'+Number(n).toLocaleString('he-IL');
+const saveEl=$('#save');
+let saveTimer;
+function status(t,err){ saveEl.textContent=t; saveEl.className='save'+(err?' err':''); clearTimeout(saveTimer); if(!err) saveTimer=setTimeout(()=>saveEl.textContent='',2500); }
+
+async function api(path,method,body){
+  const r=await fetch(B+path+'.json',{method,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+async function load(){
+  const d=await api('','GET');
+  if(!d||!d.items) throw new Error('empty');
+  S.items=d.items; S.loc=d.loc||{}; S.note=d.note||{};
+  S.places=Array.isArray(d.places)?d.places:Object.values(d.places||{});
+}
+async function setLoc(id,place){
+  if(place) S.loc[id]=place; else delete S.loc[id];
+  render(); status('שומר…');
+  try{ await api('/loc/'+encodeURIComponent(id), place?'PUT':'DELETE', place||undefined); status('נשמר ✓'); }
+  catch(e){ status('לא נשמר — בדקי חיבור ונסי שוב',true); }
+}
+async function setNote(id,txt){
+  txt=txt.trim(); if(txt) S.note[id]=txt; else delete S.note[id];
+  status('שומר…');
+  try{ await api('/note/'+encodeURIComponent(id), txt?'PUT':'DELETE', txt||undefined); status('נשמר ✓'); }
+  catch(e){ status('לא נשמר — בדקי חיבור ונסי שוב',true); }
+}
+
+function kinds(){ return [...new Set(Object.values(S.items).map(i=>i.kind))]; }
+function renderBar(){
+  const ids=Object.keys(S.items), placed=ids.filter(i=>S.loc[i]).length;
+  $('#stat').innerHTML=ids.length+' פריטים <small>· '+placed+' שויכו למיקום</small>';
+  const box=$('#kinds'); box.textContent='';
+  const mk=(k,l)=>{const b=el('button','chip',l); b.type='button'; b.setAttribute('aria-pressed',String(kindF===k)); b.onclick=()=>{kindF=k;render();}; box.append(b);};
+  mk('','הכול'); kinds().forEach(k=>mk(k,k));
+}
+function priceEl(it){
+  const p=el('div','price');
+  const num=el('bdi','',it.min===it.max?money(it.min):money(it.min)+'–'+it.max.toLocaleString('he-IL')); num.dir='ltr'; p.append(num);
+  if(it.min!==it.max) p.append(el('small','','לפי גודל/דגם'));
+  return p;
+}
+function card(id){
+  const it=S.items[id], c=el('div','card'); c.dataset.id=id;
+  const pic=el('div','pic'); const im=el('img'); im.src=it.img; im.alt=it.title; im.loading='lazy'; im.draggable=false; pic.append(im);
+  const g=el('div','grip','⠿'); g.title='גרירה למיקום'; g.setAttribute('aria-label','גרירה למיקום'); pic.append(g);
+  pic.append(el('span','kind',it.kind));
+  const b=el('div','body'); b.append(el('h3','',it.title), priceEl(it));
+  const sel=el('select','loc'+(S.loc[id]?'':' un')); sel.setAttribute('aria-label','מיקום בבית');
+  sel.append(new Option('— בחרי מיקום —',''));
+  S.places.forEach(p=>sel.append(new Option(p,p))); sel.value=S.loc[id]||'';
+  sel.onchange=()=>setLoc(id,sel.value);
+  const row=el('div','row'); const a=el('a','lnk','לדף המוצר ↗'); a.href=it.url; a.target='_blank'; a.rel='noopener';
+  const nb=el('button','nb',S.note[id]?'✎ הערה':'+ הערה'); nb.type='button';
+  const ta=el('textarea','note'); ta.hidden=!(S.note[id]||editingNote===id); ta.value=S.note[id]||''; ta.placeholder='הערה לפריט…';
+  nb.onclick=()=>{ ta.hidden=!ta.hidden; if(!ta.hidden) {editingNote=id; ta.focus();} };
+  ta.onfocus=()=>{editingNote=id;}; ta.onblur=()=>{ if(editingNote===id) editingNote=null; if((S.note[id]||'')!==ta.value.trim()) setNote(id,ta.value); nb.textContent=ta.value.trim()?'✎ הערה':'+ הערה'; };
+  row.append(a,nb); b.append(sel,row,ta); c.append(pic,b);
+  c.addEventListener('pointerdown',e=>armDrag(e,id,c));
+  return c;
+}
+function group(title,place,ids,cls){
+  const s=el('section','grp'+(cls?' '+cls:'')); s.dataset.place=place;
+  const h=el('h2','',title); h.append(el('span','n',ids.length+' פריטים')); s.append(h);
+  const g=el('div','grid'); s.append(g);
+  if(!ids.length) g.append(el('div','empty-hint','אין פריטים כאן עדיין'));
+  ids.forEach(i=>g.append(card(i)));
+  return s;
+}
+function render(){
+  if(dragging) return;
+  renderBar();
+  const main=$('#main'); main.textContent='';
+  const ids=Object.keys(S.items).sort((a,b)=>S.items[a].ord-S.items[b].ord).filter(i=>!kindF||S.items[i].kind===kindF);
+  const un=ids.filter(i=>!S.loc[i]||!S.places.includes(S.loc[i]));
+  if(un.length) main.append(group('עוד לא שויכו למיקום','',un,'un'));
+  S.places.forEach(p=>{ const here=ids.filter(i=>S.loc[i]===p); if(here.length) main.append(group(p,p,here)); });
+  if(!ids.length) main.append(el('div','msg','אין פריטים בסוג הזה.'));
+}
+
+/* ---------- drag & drop: mouse anywhere on card, touch/pen from the grip ---------- */
+let arm=null;
+function armDrag(e,id,card){
+  if(e.button>0) return;
+  if(e.target.closest('a,select,textarea,button')) return;
+  const fromGrip=!!e.target.closest('.grip');
+  if(e.pointerType!=='mouse' && !fromGrip) return;
+  arm={id,card,x:e.clientX,y:e.clientY,pid:e.pointerId};
+  if(fromGrip) e.preventDefault();
+}
+addEventListener('pointermove',e=>{
+  if(arm && !dragging && Math.hypot(e.clientX-arm.x,e.clientY-arm.y)>6) startDrag(e);
+  if(dragging) moveDrag(e);
+});
+addEventListener('pointerup',e=>{ if(dragging) endDrag(e,true); arm=null; });
+addEventListener('pointercancel',e=>{ if(dragging) endDrag(e,false); arm=null; });
+function startDrag(e){
+  const {id,card}=arm; arm=null;
+  const ghost=card.cloneNode(true); ghost.className='card ghost'; ghost.querySelectorAll('textarea,select').forEach(x=>x.remove());
+  document.body.append(ghost);
+  card.classList.add('dragging');
+  dragging={id,ghost,card,over:null};
+  const dl=$('#dockList'); dl.textContent='';
+  S.places.concat(['']).forEach(p=>{ const d=el('span','d',p||'ללא שיוך'); d.dataset.drop=p; dl.append(d); });
+  $('#dock').classList.add('on');
+  document.body.style.userSelect='none';
+  moveDrag(e);
+}
+function moveDrag(e){
+  const g=dragging.ghost; g.style.left=(e.clientX-85)+'px'; g.style.top=(e.clientY-60)+'px';
+  if(e.clientY>innerHeight-70) scrollBy(0,14); else if(e.clientY<150 && e.clientY>90) scrollBy(0,-10);
+  g.style.display='none'; const t=document.elementFromPoint(e.clientX,e.clientY); g.style.display='';
+  document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+  let target=null, place=null;
+  const d=t&&t.closest('.d'); const s=t&&t.closest('section.grp');
+  if(d){ d.classList.add('over'); place=d.dataset.drop; target=d; }
+  else if(s){ s.classList.add('over'); place=s.dataset.place; target=s; }
+  dragging.over=target?place:null;
+}
+function endDrag(e,commit){
+  const {id,ghost,card,over}=dragging; dragging=null;
+  ghost.remove(); card.classList.remove('dragging');
+  $('#dock').classList.remove('on'); document.body.style.userSelect='';
+  document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+  if(commit && over!==null && over!==(S.loc[id]||'')) setLoc(id,over); else render();
+}
+
+async function boot(){
+  try{ await load(); render(); }
+  catch(e){ $('#main').innerHTML='<div class="msg">לא הצלחתי לטעון את הפריטים. נסי לרענן את הדף בעוד רגע.</div>'; return; }
+  setInterval(async()=>{
+    if(dragging||arm||editingNote||document.hidden) return;
+    try{ const before=JSON.stringify([S.loc,S.note,S.items]); await load(); if(JSON.stringify([S.loc,S.note,S.items])!==before && !dragging && !editingNote) render(); }catch(e){}
+  },20000);
+}
+boot();
+</script>
+</body>
+</html>
