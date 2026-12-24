@@ -77,6 +77,10 @@ section.grp.over .grid{background:var(--clay-soft);border-color:var(--clay)}
 .card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{margin:0;font-size:15.5px;line-height:1.3;font-weight:700;text-wrap:balance}
 .price{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
+.store{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(42,38,34,.82);color:#fff;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:500}
+.noprice{font-size:15px;font-weight:700;color:var(--clay)}
+.pnote{font-size:12.5px;color:var(--soft);line-height:1.35}
+.dims{font-size:13px;color:var(--ink);direction:rtl;unicode-bidi:plaintext}
 .price small{font-weight:400;color:var(--soft);font-size:12px;margin-inline-start:4px}
 .stars{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
 .stars button{background:none;border:none;padding:0 1px;font-size:24px;line-height:1;color:#d8d0c4;cursor:pointer}
@@ -141,7 +145,7 @@ footer{margin:40px 0 0;color:var(--soft);font-size:13px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">נושא כלים · החנות עושה את ההצעות, אנחנו מחליטים</div>
+  <div class="eyebrow">מועמדים מכמה חנויות · החנויות מציעות, אנחנו מחליטים</div>
   <h1>הבית ביקש עיצוב. אלה המועמדים</h1>
   <p class="lead">לכל מועמד אפשר לתת כוכבים, לקבוע אם הוא נכנס לעגלה, ולהחליט באיזה חדר הוא יגור ולמה הוא ישמש. מי שמחליט כאן רואה גם מה כל אחד אחר חשב. הכול נשמר מעצמו.</p>
   <div class="who" id="who"></div>
@@ -160,7 +164,7 @@ footer{margin:40px 0 0;color:var(--soft);font-size:13px}
 </div></div>
 <main class="wrap" id="main"><div class="msg">טוענים את המועמדים…</div></main>
 <div class="dock" id="dock" aria-hidden="true"><b id="dockT">משחררים על היעד</b><div class="ds" id="dockList"></div></div>
-<footer class="wrap">המחירים הם מחירי המדף באתר נושא כלים בעת הבדיקה, כולל מע״מ. מחיר בטווח אומר שהוא משתנה לפי גודל או דגם. הלינק מוביל לדף המוצר באתר. פריט שנמחק לא נעלם: הוא מחכה בסוף הדף ואפשר להחזיר אותו.</footer>
+<footer class="wrap">המחירים הם מחירי המדף באתר של כל חנות (שמה מופיע על התמונה) בעת הבדיקה, כולל מע״מ. משלוח לא כלול אלא אם נכתב אחרת. מחיר בטווח אומר שהוא משתנה לפי גודל או דגם. הלינק מוביל לדף המוצר באתר. פריט שנמחק לא נעלם: הוא מחכה בסוף הדף ואפשר להחזיר אותו.</footer>
 
 <script>
 const DB='https://home-picks-47450-default-rtdb.europe-west1.firebasedatabase.app';
@@ -286,9 +290,14 @@ function openPicker(title,list,kind,id,addPlaceholder){
 
 /* ---------- cards ---------- */
 function priceEl(it){
-  const p=el('div','price'); const num=el('bdi','',it.min===it.max?money(it.min):money(it.min)+'–'+it.max.toLocaleString('he-IL')); num.dir='ltr'; p.append(num);
-  if(it.min!==it.max) p.append(el('small','','לפי גודל/דגם'));
-  return p;
+  const w=el('div');
+  const p=el('div','price');
+  if(typeof it.min==='number'){ const num=el('bdi','',it.min===it.max?money(it.min):money(it.min)+'–'+it.max.toLocaleString('he-IL')); num.dir='ltr'; p.append(num); if(it.min!==it.max) p.append(el('small','','לפי גודל/דגם')); }
+  else p.append(el('span','noprice','מחיר לפי הצעה'));
+  w.append(p);
+  if(it.priceNote) w.append(el('div','pnote',it.priceNote));
+  if(it.dims) w.append(el('div','dims','📐 '+it.dims));
+  return w;
 }
 function tagRow(label,cls,kind,id,list,btnText){
   const r=el('div','tags'); r.append(el('span','lbl',label));
@@ -301,6 +310,7 @@ function card(id,canDrag){
   const it=S.items[id], mine=myVote(id), c=el('div','card'+(mine.st?' st-'+mine.st:'')); c.dataset.id=id;
   const pic=el('div','pic'); const im=el('img'); im.src=it.img; im.alt=it.title; im.loading='lazy'; im.draggable=false; pic.append(im);
   if(canDrag){ const g=el('div','mini grip','⠿'); g.title='גרירה'; g.setAttribute('aria-label','גרירה'); pic.append(g); }
+  const sb=el('span','store',it.store||'נושא כלים'); pic.append(sb);
   const d=el('button','mini del','🗑'); d.type='button'; d.title='מחיקה (אפשר להחזיר מסוף הדף)'; d.setAttribute('aria-label','מחיקת הפריט'); d.onclick=()=>hide(id); pic.append(d);
   const b=el('div','body'); b.append(el('h3','',it.title), priceEl(it));
   const sr=el('div','stars');
